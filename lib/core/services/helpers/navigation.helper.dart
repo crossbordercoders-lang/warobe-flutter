@@ -1,0 +1,28 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
+
+///
+/// [NavigationHelper]
+///
+class NavigationHelper {
+  ///
+  /// Navigate to home
+  ///
+  static void navigateToHome(BuildContext context) {
+    context.router.root.pushAndPopUntil(
+      const RootRoute(),
+      predicate: (_) => false,
+    );
+  }
+
+  ///
+  /// Navigate to Login
+  ///
+  static void navigateToLogin(BuildContext context) {
+    context.router.root.pushAndPopUntil(AuthRoute(), predicate: (_) => false);
+  }
+
+  static void navigateFromNotification() {}
+}

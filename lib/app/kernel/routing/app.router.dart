@@ -1,0 +1,32 @@
+// ignore_for_file: unused_element, public_member_api_docs
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
+
+import 'app.guard.dart';
+
+part 'app.router.gr.dart';
+
+@AutoRouterConfig()
+class AppRouter extends RootStackRouter {
+  @override
+  List<AdaptiveRoute> get routes => [
+    AdaptiveRoute(
+      page: RootRoute.page,
+      path: '/',
+      initial: true,
+      guards: [AuthGuard()],
+    ),
+    AdaptiveRoute(page: AuthRoute.page, path: '/login'),
+    AdaptiveRoute(page: SetupRoute.page, path: '/setup-screen'),
+    AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
+    AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
+    AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
+  ];
+}

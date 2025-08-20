@@ -1,0 +1,185 @@
+// dart format width=80
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+// **************************************************************************
+// AutoRouterGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+part of 'app.router.dart';
+
+/// generated route for
+/// [AddExpenseScreen]
+class AddExpenseRoute extends PageRouteInfo<void> {
+  const AddExpenseRoute({List<PageRouteInfo>? children})
+    : super(AddExpenseRoute.name, initialChildren: children);
+
+  static const String name = 'AddExpenseRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddExpenseScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [AuthScreen]
+class AuthRoute extends PageRouteInfo<AuthRouteArgs> {
+  AuthRoute({
+    Key? key,
+    void Function()? onAuthenticated,
+    bool? toRegistration,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AuthRoute.name,
+         args: AuthRouteArgs(
+           key: key,
+           onAuthenticated: onAuthenticated,
+           toRegistration: toRegistration,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'AuthRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AuthRouteArgs>(
+        orElse: () => const AuthRouteArgs(),
+      );
+      return AuthScreen(
+        key: args.key,
+        onAuthenticated: args.onAuthenticated,
+        toRegistration: args.toRegistration,
+      );
+    },
+  );
+}
+
+class AuthRouteArgs {
+  const AuthRouteArgs({this.key, this.onAuthenticated, this.toRegistration});
+
+  final Key? key;
+
+  final void Function()? onAuthenticated;
+
+  final bool? toRegistration;
+
+  @override
+  String toString() {
+    return 'AuthRouteArgs{key: $key, onAuthenticated: $onAuthenticated, toRegistration: $toRegistration}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AuthRouteArgs) return false;
+    return key == other.key && toRegistration == other.toRegistration;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ toRegistration.hashCode;
+}
+
+/// generated route for
+/// [ExpListScreen]
+class ExpListRoute extends PageRouteInfo<ExpListRouteArgs> {
+  ExpListRoute({
+    Key? key,
+    required String title,
+    required String type,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ExpListRoute.name,
+         args: ExpListRouteArgs(key: key, title: title, type: type),
+         initialChildren: children,
+       );
+
+  static const String name = 'ExpListRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ExpListRouteArgs>();
+      return ExpListScreen(key: args.key, title: args.title, type: args.type);
+    },
+  );
+}
+
+class ExpListRouteArgs {
+  const ExpListRouteArgs({this.key, required this.title, required this.type});
+
+  final Key? key;
+
+  final String title;
+
+  final String type;
+
+  @override
+  String toString() {
+    return 'ExpListRouteArgs{key: $key, title: $title, type: $type}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ExpListRouteArgs) return false;
+    return key == other.key && title == other.title && type == other.type;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ title.hashCode ^ type.hashCode;
+}
+
+/// generated route for
+/// [ProfileScreen]
+class ProfileRoute extends PageRouteInfo<void> {
+  const ProfileRoute({List<PageRouteInfo>? children})
+    : super(ProfileRoute.name, initialChildren: children);
+
+  static const String name = 'ProfileRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ProfileScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [RootScreen]
+class RootRoute extends PageRouteInfo<void> {
+  const RootRoute({List<PageRouteInfo>? children})
+    : super(RootRoute.name, initialChildren: children);
+
+  static const String name = 'RootRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const RootScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [SetupScreen]
+class SetupRoute extends PageRouteInfo<void> {
+  const SetupRoute({List<PageRouteInfo>? children})
+    : super(SetupRoute.name, initialChildren: children);
+
+  static const String name = 'SetupRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SetupScreen();
+    },
+  );
+}
