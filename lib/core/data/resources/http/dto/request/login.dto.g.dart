@@ -7,10 +7,10 @@ part of 'login.dto.dart';
 // **************************************************************************
 
 LoginRequestDTO _$LoginRequestDTOFromJson(Map<String, dynamic> json) =>
-    LoginRequestDTO(json['login_id'] as String, json['login_pwd'] as String);
+    LoginRequestDTO(json['phone_number'] as String, json['password'] as String);
 
 Map<String, dynamic> _$LoginRequestDTOToJson(LoginRequestDTO instance) =>
     <String, dynamic>{
-      'login_id': instance.userId,
-      'login_pwd': instance.password,
+      'phone_number': instance.phone,
+      'password': instance.password,
     };

@@ -1,4 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:wardrobe_flutter/core/data/resources/converters/gender.onverter.dart';
+import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 
 part 'user.model.g.dart';
 
@@ -13,12 +15,40 @@ class User {
   /// Connect the generated [_$UserToJson] function to the `toJson` method.
   Map<String, dynamic> toJson() => _$UserToJson(this);
 
-  @JsonKey(name: 'Emp_Id')
-  String? empId;
+  @JsonKey(name: 'id')
+  late int id;
 
-  @JsonKey(name: 'Emp_Name')
-  String? empName;
+  @JsonKey(name: 'first_name')
+  String? firstName;
 
-  @JsonKey(name: 'Status')
-  String? status;
+  @JsonKey(name: 'last_name')
+  String? lastName;
+
+  @JsonKey(name: 'email')
+  String? email;
+
+  @JsonKey(name: 'phone_number')
+  String? phone;
+
+  @JsonKey(name: 'country_code')
+  String? countryCode;
+
+  @JsonKey(name: 'username')
+  String? userName;
+
+  @GenderConverter()
+  @JsonKey(name: 'gender')
+  Gender? gender;
+
+  @JsonKey(name: 'is_phone_verified')
+  bool? isPhoneVerified;
+
+  @JsonKey(name: 'birth_year')
+  String? birthYear;
+
+  @JsonKey(name: 'terms_agree')
+  int? terms;
+
+  @JsonKey(name: 'avatar')
+  String? avatar;
 }

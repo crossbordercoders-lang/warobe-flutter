@@ -51,6 +51,7 @@ dependencies:
   shared_preferences: ^2.5.3
   intl: ^0.20.2
   image_picker: ^1.2.0
+  intl_mobile_field: ^2.1.2
 
 dev_dependencies:
   flutter_test:

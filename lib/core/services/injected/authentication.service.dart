@@ -1,7 +1,7 @@
-import 'dart:collection';
+import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:injectable/injectable.dart';
@@ -10,10 +10,13 @@ import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/models/setup.model.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/login.dto.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/token.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/token.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/resources/storage/dao/auth.dao.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
@@ -85,49 +88,72 @@ class AuthenticationService {
     try {
       EasyLoading.show(status: 'Login...');
 
-      final List<User> user = await authEndpoint.login(
-        List.generate(1, (index) => LoginRequestDTO(userId, password)),
+      final DataResponse response = await authEndpoint.login(
+        LoginRequestDTO(userId, password),
       );
 
-      if (user.isNotEmpty == true && user.first.status != 'Fail') {
+      LoginResponseDTO? login = response.data(LoginResponseDTO.fromJson);
+      bool isSuccess =
+          login?.accessToken != null &&
+          login?.refreshToken != null &&
+          login?.expiresIn != null &&
+          await _processAuthentication(
+            login!.accessToken!,
+            login.refreshToken!,
+            login.expiresIn!,
+          );
+
+      if (isSuccess) {
         EasyLoading.showSuccess('Login successful...');
-        final currentUser = user.first;
-        await _processAuthentication(currentUser.empId, currentUser);
         if (context.mounted) NavigationHelper.navigateToHome(context);
       } else {
         EasyLoading.showError('Invalid user id or password');
+      }
+    } on DioException catch (e) {
+      if (e.response?.data is Map<String, dynamic> &&
+          (e.response?.data as Map<String, dynamic>).containsValue(
+            'invalid_grant',
+          )) {
+        EasyLoading.showError('Invalid user id or password');
+      } else if (e.error is SocketException) {
+        if (context.mounted) {
+          EasyLoading.showError('Please check your Internet');
+        }
+      } else {
+        EasyLoading.showError('${e.message}');
       }
     } catch (e) {
       EasyLoading.showError('Error $e');
     }
   }
 
-  Future<void> getAccessToken() async {
-    try {
-      final setup = await authDAO.getSetup();
-
-      HashMap<String, String> map = HashMap<String, String>();
-      map['grant_type'] = 'client_credentials';
-      map['scope'] = 'https://api.businesscentral.dynamics.com/.default';
-      map['client_id'] = '${setup?.clientId.toString()}';
-      map['client_secret'] = '${setup?.clientSecret.toString()}';
-
-      final TokenResponseDTO response = await tokenEndpoint.getAccessToken(
-        map,
-        setup?.envId.toString(),
-      );
-      if (response.accessToken != null) {
-        int expireTime =
-            DateTime.now().add(const Duration(hours: 1)).millisecondsSinceEpoch;
-        await authDAO.saveApiTokens(response.accessToken, null, expireTime);
-        authState.fill(accessToken: response.accessToken);
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
-    }
-  }
+  // Future<void> getAccessToken() async {
+  //   try {
+  //     final setup = await authDAO.getSetup();
+  //
+  //     HashMap<String, String> map = HashMap<String, String>();
+  //     map['grant_type'] = 'client_credentials';
+  //     map['scope'] = 'https://api.businesscentral.dynamics.com/.default';
+  //     map['client_id'] = '${setup?.clientId.toString()}';
+  //     map['client_secret'] = '${setup?.clientSecret.toString()}';
+  //
+  //     final TokenResponseDTO response = await tokenEndpoint.getAccessToken(
+  //       map,
+  //       setup?.envId.toString(),
+  //     );
+  //     if (response.accessToken != null) {
+  //       int expireTime = DateTime.now()
+  //           .add(const Duration(days: 15))
+  //           .millisecondsSinceEpoch;
+  //       await authDAO.saveApiTokens(response.accessToken, null, expireTime);
+  //       authState.fill(accessToken: response.accessToken);
+  //     }
+  //   } catch (e) {
+  //     if (kDebugMode) {
+  //       print(e);
+  //     }
+  //   }
+  // }
 
   ///
   /// Register
@@ -161,8 +187,7 @@ class AuthenticationService {
   ///
   Future<void> initialize() async {
     await reset(clear: false);
-    final User? user = await authDAO.getUser();
-    reload(user);
+    reload();
   }
 
   ///
@@ -268,7 +293,6 @@ class AuthenticationService {
 
       final User? user = await authDAO.getUser();
       final String? accessToken = await authDAO.getAccessToken();
-      // final String? refreshToken = await authDAO.getRefreshToken();
       final String? userId = await authDAO.getCustomerVehicleId();
 
       authState.fill(customerId: userId, user: user, accessToken: accessToken);
@@ -278,75 +302,64 @@ class AuthenticationService {
   }
 
   /// reload user from api
-  Future<void> reload(User? user) async {
-    if (await authDAO.hasCustomerEmpId()) {
+  Future<bool> reload() async {
+    if (authState.accessToken != null) {
       try {
-        if (await authDAO.getExpiresTimestamp() != null) {
-          _checkRefreshToken();
+        final DataResponse response = await userEndpoint.me();
+        _checkRefreshToken();
+        final User? data = response.data<User>(User.fromJson);
+        if (data != null) {
+          authState.setUser(data);
+          await authDAO.saveUser(data);
+          return true;
         }
-        // final setup = await authDAO.getSetup();
-        final User? daoUser = await authDAO.getUser();
-
-        // final LoginResponseDTO response = await authEndpoint.login(
-        //   'MPOD_Key eq \'${user?.MPOD_Key ?? daoUser?.MPOD_Key}\'',
-        //   setup?.api_env_id.toString(),
-        //   setup?.api_company_id.toString(),
-        // );
-
-        // if (response.value?.isNotEmpty == true) {
-        authDAO.saveUser(daoUser ?? user!);
-        authState.setUser(daoUser ?? user!);
-        // }
       } catch (e) {
-        // if (e is ErrorResponse) {
-        //   // Handle error from server
-        // }
+        debugPrint(e.toString());
+        if (e is ErrorResponse) {
+          // Handle error from server
+        }
       }
     }
+    return false;
   }
 
   /// refresh user tokens
   Future<bool> refreshToken() async {
-    try {
-      final setup = await authDAO.getSetup();
+    final String? refreshToken = await authDAO.getRefreshToken();
+    if (refreshToken != null) {
+      try {
+        LoginResponseDTO? loginResponseDTO = await authEndpoint.refreshToken(
+          RefreshRequestDTO(refreshToken),
+        );
 
-      HashMap<String, String> map = HashMap<String, String>();
-      map['grant_type'] = 'client_credentials';
-      map['scope'] = 'https://api.businesscentral.dynamics.com/.default';
-      map['client_id'] = '${setup?.clientId.toString()}';
-      map['client_secret'] = '${setup?.clientSecret.toString()}';
-
-      final TokenResponseDTO response = await tokenEndpoint.getAccessToken(
-        map,
-        setup?.envId.toString(),
-      );
-      if (response.accessToken != null) {
-        int expireTime =
-            DateTime.now().add(const Duration(hours: 1)).millisecondsSinceEpoch;
-        await authDAO.saveApiTokens(response.accessToken, null, expireTime);
+        return _processAuthentication(
+          loginResponseDTO.accessToken!,
+          loginResponseDTO.refreshToken!,
+          loginResponseDTO.expiresIn!,
+        );
+      } catch (e) {
+        debugPrint(e.toString());
+        if (e is ErrorResponse) {
+          // Handle error from server
+        }
       }
-      final String? userId = await authDAO.getCustomerVehicleId();
-      final User? user = await authDAO.getUser();
-      _processAuthentication(userId, user);
-      return true;
-    } catch (e) {
-      // if (e is ErrorResponse) {
-      //   // Handle error from server
-      // }
-      return false;
     }
+    return false;
   }
 
   void _checkRefreshToken() async {
     try {
       final int? expiresTimestamp = await authDAO.getExpiresTimestamp();
-      if (expiresTimestamp != null &&
-          expiresTimestamp < (DateTime.now().millisecondsSinceEpoch)) {
-        // the tokens will expire in less than 1 hour so we try to refresh them
-        await refreshToken();
+      if (expiresTimestamp != null) {
+        final DateTime expirationTime = DateTime.fromMillisecondsSinceEpoch(
+          expiresTimestamp,
+        );
+        if (DateTime.now().isAfter(expirationTime)) {
+          await refreshToken();
+        }
       }
     } catch (e) {
-      //
+      debugPrint(e.toString());
     }
   }
 
@@ -361,14 +374,27 @@ class AuthenticationService {
     return checked;
   }
 
-  Future<void> _processAuthentication(String? empId, User? user) async {
+  Future<bool> _processAuthentication(
+    String accessToken,
+    String refreshToken,
+    int expiresIn,
+  ) async {
     try {
-      await authDAO.saveCustomerEmpId(empId);
+      final expireDay = expiresIn / 86400;
+      debugPrint('expireDay $expireDay');
+      await authDAO.saveApiTokens(
+        accessToken,
+        refreshToken,
+        DateTime.now()
+            .add(Duration(days: expireDay.toInt()))
+            .millisecondsSinceEpoch,
+      );
       await reset();
-      await reload(user);
+      return await reload();
     } catch (e) {
-      //
+      debugPrint(e.toString());
     }
+    return false;
   }
 
   ///

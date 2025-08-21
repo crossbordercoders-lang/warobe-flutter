@@ -7,6 +7,8 @@ import 'package:retrofit/http.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/user/user.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
 part 'user.endpoint.g.dart';
 
@@ -21,36 +23,20 @@ abstract class UserEndpoint {
   }
 
   /// Authentication
-  @PATCH(
-    'v2.0/{env_id}/Production/api/ML/app1/v2.0/companies%28{company_id}%29/salesML%28{id}%29/DeliveryPic',
-  )
-  @Headers(<String, dynamic>{
-    'Content-Type':
-        'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
+  @GET('users/me')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
   })
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<dynamic> patchImage(
-    @Path('id') String? id,
-    @Header('If-Match') String? ifMatch,
-    @Body() Uint8List dto,
-    @Path('env_id') String? envId,
-    @Path('company_id') String? companyId,
-  );
+  Future<DataResponse> me();
 
-  /// Authentication
-  @PATCH(
-    'v2.0/{env_id}/Production/api/ML/app1/v2.0/companies%28{company_id}%29/salesML%28{id}%29/Signature',
-  )
-  @Headers(<String, dynamic>{
-    'Content-Type':
-        'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
+  /// Update
+  @PUT('users/me')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
   })
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<dynamic> patchSignature(
-    @Path('id') String? id,
-    @Header('If-Match') String? ifMatch,
-    @Body() Uint8List dto,
-    @Path('env_id') String? envId,
-    @Path('company_id') String? companyId,
-  );
+  Future<DataResponse> update(@Body() UserUpdateDTO updateDTO);
 }

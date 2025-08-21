@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/resources/converters/string.to.int.converter.dart';
 
 part 'login.dto.g.dart';
 
@@ -15,10 +15,27 @@ class LoginResponseDTO {
   /// Connect the generated [_$LoginResponseDTOToJson] function to the `toJson` method.
   Map<String, dynamic> toJson() => _$LoginResponseDTOToJson(this);
 
-  final List<User>? value;
+  ///
+  /// accessToken
+  ///
+  @JsonKey(name: 'access_token')
+  String? accessToken;
+
+  ///
+  /// refreshToken
+  ///
+  @JsonKey(name: 'refresh_token')
+  String? refreshToken;
+
+  ///
+  /// expiresIn
+  ///
+  @StringOrIntToIntConverter()
+  @JsonKey(name: 'expires_in')
+  int? expiresIn;
 
   ///
   /// Constructor
   ///
-  LoginResponseDTO(this.value);
+  LoginResponseDTO();
 }

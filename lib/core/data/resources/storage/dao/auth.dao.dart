@@ -97,7 +97,7 @@ class AuthDAO extends DAO {
     int? expiresTimestamp,
   ) async {
     await storage.save(getKey(_accessTokenKey), accessToken);
-    /*await storage.save(getKey(_refreshTokenKey), refreshToken);*/
+    await storage.save(getKey(_refreshTokenKey), refreshToken);
     await storage.save(getKey(_expiresTimestampKey), expiresTimestamp);
   }
 

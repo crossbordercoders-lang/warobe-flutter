@@ -7,7 +7,9 @@ import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/login.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
 part 'auth.endpoint.g.dart';
 
@@ -25,7 +27,7 @@ abstract class AuthEndpoint {
   @POST('login')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<List<User>> login(@Body() List<LoginRequestDTO> dto);
+  Future<DataResponse> login(@Body() LoginRequestDTO dto);
 
   /// Recover
   // @POST('/v1/auth/forgotten-password')
@@ -44,12 +46,10 @@ abstract class AuthEndpoint {
   // Future<ResetResponseDTO> reset(@Body() ResetRequestDTO dto);
 
   /// Reset
-  @POST('/v1/auth/refresh-token/{refresh_token}')
+  @POST('refresh-token')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  Future<LoginResponseDTO> refreshToken(
-    @Path('refresh_token') String refreshToken,
-  );
+  Future<LoginResponseDTO> refreshToken(@Body() RefreshRequestDTO dto);
 
   /// Logout
   @POST('/v1/auth/logout')

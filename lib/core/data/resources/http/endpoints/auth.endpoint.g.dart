@@ -18,13 +18,14 @@ class _AuthEndpoint implements AuthEndpoint {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<List<User>> login(List<LoginRequestDTO> dto) async {
+  Future<DataResponse> login(LoginRequestDTO dto) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
-    final _data = dto.map((e) => e.toJson()).toList();
-    final _options = _setStreamType<List<User>>(
+    final _data = <String, dynamic>{};
+    _data.addAll(dto.toJson());
+    final _options = _setStreamType<DataResponse>(
       Options(
             method: 'POST',
             headers: _headers,
@@ -39,12 +40,10 @@ class _AuthEndpoint implements AuthEndpoint {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<User> _value;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse _value;
     try {
-      _value = _result.data!
-          .map((dynamic i) => User.fromJson(i as Map<String, dynamic>))
-          .toList();
+      _value = DataResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -53,12 +52,13 @@ class _AuthEndpoint implements AuthEndpoint {
   }
 
   @override
-  Future<LoginResponseDTO> refreshToken(String refreshToken) async {
+  Future<LoginResponseDTO> refreshToken(RefreshRequestDTO dto) async {
     final _extra = <String, dynamic>{'authenticate': false};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(dto.toJson());
     final _options = _setStreamType<LoginResponseDTO>(
       Options(
             method: 'POST',
@@ -68,7 +68,7 @@ class _AuthEndpoint implements AuthEndpoint {
           )
           .compose(
             _dio.options,
-            '/v1/auth/refresh-token/${refreshToken}',
+            'refresh-token',
             queryParameters: queryParameters,
             data: _data,
           )

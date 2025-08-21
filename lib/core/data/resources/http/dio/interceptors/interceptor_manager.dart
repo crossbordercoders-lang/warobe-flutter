@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/dio/interceptors/dynamic.baseurl.interceptor.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/interceptors/error.interceptor.dart';
 import 'package:wardrobe_flutter/core/data/resources/storage/dao/auth.dao.dart';
 
 import '../dio.client.dart';
-import 'authorization_basic.interceptor.dart';
 import 'authorization_bearer.interceptor.dart';
 import 'refresh_token.interceptor.dart';
 
@@ -108,23 +106,14 @@ class InterceptorManager {
   }
 
   void _initalizeInterceptors() {
-    _interceptors.add(
-      _checkAndInit<DynamicBaseUrlInterceptor>(
-        DynamicBaseUrlInterceptor(authDAO, dioClient),
-      ),
-    );
+    // InstallationTokenInterceptor
+    // _interceptors.add(_checkAndInit<InstallationInterceptor>(
+    //     InstallationInterceptor(dioClient, installationDAO)));
 
-    // AuthoriztionBearerInterceptor
+    // AuthorizationBearerInterceptor
     _interceptors.add(
       _checkAndInit<AuthorizationBearerInterceptor>(
         AuthorizationBearerInterceptor(authDAO, dioClient),
-      ),
-    );
-
-    // AuthorizationBasicInterceptor
-    _interceptors.add(
-      _checkAndInit<AuthorizationBasicInterceptor>(
-        AuthorizationBasicInterceptor(dioClient),
       ),
     );
 

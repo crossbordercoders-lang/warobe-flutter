@@ -73,7 +73,7 @@ class UserDAO extends DAO {
   /// Get key for data saved or to save
   ///
   String getKeyFromUser(User user) {
-    return getKey(UtilsHelper.hashString(user.empId.toString()));
+    return getKey(UtilsHelper.hashString(user.id.toString()));
   }
 
   @override

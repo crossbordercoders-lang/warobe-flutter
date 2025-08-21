@@ -21,7 +21,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    empName = AuthenticationService.injected().authState.user?.empName ?? '-';
+    empName = AuthenticationService.injected().authState.user?.userName ?? '-';
     _loadAppVersion();
   }
 

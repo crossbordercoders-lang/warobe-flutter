@@ -7,11 +7,24 @@ part of 'login.dto.dart';
 // **************************************************************************
 
 LoginResponseDTO _$LoginResponseDTOFromJson(Map<String, dynamic> json) =>
-    LoginResponseDTO(
-      (json['value'] as List<dynamic>?)
-          ?.map((e) => User.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+    LoginResponseDTO()
+      ..accessToken = json['access_token'] as String?
+      ..refreshToken = json['refresh_token'] as String?
+      ..expiresIn = const StringOrIntToIntConverter().fromJson(
+        json['expires_in'],
+      );
 
 Map<String, dynamic> _$LoginResponseDTOToJson(LoginResponseDTO instance) =>
-    <String, dynamic>{'value': instance.value?.map((e) => e.toJson()).toList()};
+    <String, dynamic>{
+      'access_token': instance.accessToken,
+      'refresh_token': instance.refreshToken,
+      'expires_in': _$JsonConverterToJson<Object?, int>(
+        instance.expiresIn,
+        const StringOrIntToIntConverter().toJson,
+      ),
+    };
+
+Json? _$JsonConverterToJson<Json, Value>(
+  Value? value,
+  Json? Function(Value value) toJson,
+) => value == null ? null : toJson(value);

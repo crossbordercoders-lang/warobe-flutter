@@ -17,17 +17,16 @@ class LoginRequestDTO {
   ///
   /// userId
   ///
-  @JsonKey(name: 'login_id')
-  final String userId;
+  @JsonKey(name: 'phone_number')
+  final String phone;
 
   ///
   /// password
   ///
-  @JsonKey(name: 'login_pwd')
   final String password;
 
   ///
   /// Constructor
   ///
-  LoginRequestDTO(this.userId, this.password);
+  LoginRequestDTO(this.phone, this.password);
 }

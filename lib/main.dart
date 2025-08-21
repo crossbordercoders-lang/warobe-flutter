@@ -9,7 +9,7 @@ void main() async {
   await Application.initialize(
     parameters: const Parameters(
       appName: 'Bref Wardrobe',
-      serverUrl: '',
+      serverUrl: 'https://warobe.org/api/',
       tokenUrl: '',
       keysUrl: '',
       environement: Environment.development,

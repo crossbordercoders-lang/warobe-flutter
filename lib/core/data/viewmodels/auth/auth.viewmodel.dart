@@ -1,6 +1,10 @@
 // ignore_for_file: public_member_api_docs
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:intl_mobile_field/countries.dart';
+import 'package:intl_mobile_field/mobile_number.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/setup.model.dart';
@@ -34,12 +38,10 @@ class AuthViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<ConnectivityState, AuthViewModel>(
-      create:
-          (BuildContext context) =>
-              AuthViewModel(AuthEndpoint())..init(context),
-      update:
-          (context, value, previous) =>
-              previous!..updateConnectivityState(context, value),
+      create: (BuildContext context) =>
+          AuthViewModel(AuthEndpoint())..init(context),
+      update: (context, value, previous) =>
+          previous!..updateConnectivityState(context, value),
       builder: builder,
       lazy: false,
       child: child,
@@ -66,29 +68,29 @@ class AuthViewModel extends BlockableViewModel {
         SnackBar(content: Text('Please check your internet connection')),
       );
     } else {
-      if (setupApi != null) {
-        String message = "";
-        ValidatorState validVehicle = ValidatorHelper.validateRequired(
-          userIdController.text,
-        );
-        if (validVehicle.isNotValid) {
-          message += validVehicle.message.toString();
-        }
-        if (validVehicle.isValid) {
-          FocusScope.of(context).unfocus();
-          await authenticationService.authenticate(
-            context,
-            userIdController.text,
-            passwordController.text,
-          );
-        } else {
-          DialogService.of(context).showError(message);
-        }
-      } else {
-        DialogService.of(
-          context,
-        ).showError('Kindly setup your environment for further process');
+      // if (setupApi != null) {
+      String message = "";
+      ValidatorState validVehicle = ValidatorHelper.validateRequired(
+        userIdController.text,
+      );
+      if (validVehicle.isNotValid) {
+        message += validVehicle.message.toString();
       }
+      if (validVehicle.isValid) {
+        FocusScope.of(context).unfocus();
+        await authenticationService.authenticate(
+          context,
+          '${country?.code}${userIdController.text}',
+          passwordController.text,
+        );
+      } else {
+        DialogService.of(context).showError(message);
+      }
+      // } else {
+      //   DialogService.of(
+      //     context,
+      //   ).showError('Kindly setup your environment for further process');
+      // }
     }
   }
 
@@ -106,6 +108,27 @@ class AuthViewModel extends BlockableViewModel {
 
   void updateVisibility(bool visibility) {
     _obscureText = visibility;
+    notifyListeners();
+  }
+
+  Country? country;
+
+  void selectedCountry(Country value) {
+    country = value;
+    notifyListeners();
+  }
+
+  void completeMobile(MobileNumber mobile) {
+    country ??= Country(
+      name: '',
+      flag: '',
+      code: mobile.countryCode,
+      dialCode: mobile.countryISOCode,
+      nameTranslations: <String, String>{},
+      minLength: 0,
+      maxLength: 0,
+    );
+    log(mobile.completeNumber);
     notifyListeners();
   }
 }

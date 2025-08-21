@@ -18,80 +18,75 @@ class _UserEndpoint implements UserEndpoint {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<dynamic> patchImage(
-    String? id,
-    String? ifMatch,
-    Uint8List dto,
-    String? envId,
-    String? companyId,
-  ) async {
-    final _extra = <String, dynamic>{'authenticate': true};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{
-      r'Content-Type':
-          'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
-      r'If-Match': ifMatch,
+  Future<DataResponse> me() async {
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
     };
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
-    final _data = dto;
-    final _options = _setStreamType<dynamic>(
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<DataResponse>(
       Options(
-            method: 'PATCH',
+            method: 'GET',
             headers: _headers,
             extra: _extra,
-            contentType:
-                'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
+            contentType: 'application/json',
           )
           .compose(
             _dio.options,
-            'v2.0/${envId}/Production/api/ML/app1/v2.0/companies%28${companyId}%29/salesML%28${id}%29/DeliveryPic',
+            'users/me',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch(_options);
-    final _value = _result.data;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse _value;
+    try {
+      _value = DataResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
     return _value;
   }
 
   @override
-  Future<dynamic> patchSignature(
-    String? id,
-    String? ifMatch,
-    Uint8List dto,
-    String? envId,
-    String? companyId,
-  ) async {
-    final _extra = <String, dynamic>{'authenticate': true};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{
-      r'Content-Type':
-          'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
-      r'If-Match': ifMatch,
+  Future<DataResponse> update(UserUpdateDTO updateDTO) async {
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
     };
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
-    final _data = dto;
-    final _options = _setStreamType<dynamic>(
+    final _data = <String, dynamic>{};
+    _data.addAll(updateDTO.toJson());
+    final _options = _setStreamType<DataResponse>(
       Options(
-            method: 'PATCH',
+            method: 'PUT',
             headers: _headers,
             extra: _extra,
-            contentType:
-                'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false',
+            contentType: 'application/json',
           )
           .compose(
             _dio.options,
-            'v2.0/${envId}/Production/api/ML/app1/v2.0/companies%28${companyId}%29/salesML%28${id}%29/Signature',
+            'users/me',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch(_options);
-    final _value = _result.data;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse _value;
+    try {
+      _value = DataResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
     return _value;
   }
 
