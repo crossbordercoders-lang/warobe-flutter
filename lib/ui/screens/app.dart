@@ -94,3 +94,10 @@ class _AppState extends State<App> {
     });
   }
 }
+
+
+enum IntroScreenType {
+  defaultConfig,
+  customConfig,
+  customLayout,
+}
