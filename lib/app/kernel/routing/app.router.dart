@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
@@ -28,5 +29,6 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
     AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
     AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
+    AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
   ];
 }

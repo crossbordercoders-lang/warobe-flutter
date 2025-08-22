@@ -137,6 +137,22 @@ class ExpListRouteArgs {
 }
 
 /// generated route for
+/// [ImageCombinationScreen]
+class ImageCombinationRoute extends PageRouteInfo<void> {
+  const ImageCombinationRoute({List<PageRouteInfo>? children})
+    : super(ImageCombinationRoute.name, initialChildren: children);
+
+  static const String name = 'ImageCombinationRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ImageCombinationScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [ProfileScreen]
 class ProfileRoute extends PageRouteInfo<void> {
   const ProfileRoute({List<PageRouteInfo>? children})

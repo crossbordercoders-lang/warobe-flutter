@@ -45,7 +45,7 @@ class _LoginBody extends StatelessWidget {
               actions: [
                 TextButton.icon(
                   onPressed: () {
-                    AutoRouter.of(context).push(SetupRoute());
+                    AutoRouter.of(context).push(ImageCombinationRoute());
                   },
                   icon: Icon(Icons.settings),
                   label: TextVariant(
