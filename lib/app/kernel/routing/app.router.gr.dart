@@ -137,17 +137,17 @@ class ExpListRouteArgs {
 }
 
 /// generated route for
-/// [ImageCombinationScreen]
-class ImageCombinationRoute extends PageRouteInfo<void> {
-  const ImageCombinationRoute({List<PageRouteInfo>? children})
-    : super(ImageCombinationRoute.name, initialChildren: children);
+/// [OnBoardingScreen]
+class OnBoardingRoute extends PageRouteInfo<void> {
+  const OnBoardingRoute({List<PageRouteInfo>? children})
+    : super(OnBoardingRoute.name, initialChildren: children);
 
-  static const String name = 'ImageCombinationRoute';
+  static const String name = 'OnBoardingRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const ImageCombinationScreen();
+      return const OnBoardingScreen();
     },
   );
 }
@@ -196,6 +196,22 @@ class SetupRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SetupScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [LandingScreen]
+class LandingRoute extends PageRouteInfo<void> {
+  const LandingRoute({List<PageRouteInfo>? children})
+      : super(LandingRoute.name, initialChildren: children);
+
+  static const String name = 'LandingRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const LandingScreen();
     },
   );
 }

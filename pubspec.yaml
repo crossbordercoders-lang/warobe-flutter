@@ -53,6 +53,10 @@ dependencies:
   image_picker: ^1.2.0
   intl_mobile_field: ^2.1.2
 
+  flutter_native_splash: ^2.4.6
+  intro_slider: ^4.2.5
+  lottie: ^3.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -78,6 +82,8 @@ flutter:
 
   assets:
     - assets/icon/icon.png
+    - assets/onboarding/
+    - assets/lottie/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

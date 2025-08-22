@@ -24,5 +24,9 @@ class NavigationHelper {
     context.router.root.pushAndPopUntil(AuthRoute(), predicate: (_) => false);
   }
 
+  static void navigateToOnBoarding(BuildContext context) {
+    context.router.root.pushAndPopUntil(OnBoardingRoute(), predicate: (_) => false);
+  }
+
   static void navigateFromNotification() {}
 }

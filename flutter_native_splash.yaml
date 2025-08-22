@@ -1,16 +1,16 @@
 flutter_native_splash:
   # Fond uni (évite l'étirement/pixelisation)
   color: "#FFFFFF"
-  background_image: "assets/images/splashscreen.png"
-  image: assets/images/splashscreen.png
+  background_image: "assets/splash/splash.png"
+  image: assets/splash/splash.png
 
   # iOS: plein écran (utiliser une image 4x, très large, pas pixélisée)
-  background_image_ios: assets/images/splashscreen.png
+  background_image_ios: assets/splash/splash.png
   ios_content_mode: scaleAspectFill
 
   android_12:
     # Icône/visuel central (doit respecter les guidelines cercle Android 12)
-    image: assets/images/splash_icon.png
+    image: assets/splash/splash.png
     color: "#FFFFFF"
 
   android: true
