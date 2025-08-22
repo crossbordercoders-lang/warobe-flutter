@@ -87,7 +87,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     // ✅ Title color white
                     fontSize: 26.0,
                     fontWeight: FontWeight.bold,
-                    fontFamily: 'RobotoMono',
+                    fontFamily: 'Lora',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -96,13 +96,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 Text(
                   item.description,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70, fontSize: 18.0),
+                  style: const TextStyle(
+                      color: Colors.white70,
+                      fontFamily: 'Lora',
+                      fontWeight: FontWeight.normal,
+                      fontSize: 18.0),
                 ),
                 const SizedBox(height: 20),
 
                 /// Button
                 SizedBox(
                   width: double.infinity,
+                  height: 56,
                   child: ElevatedButton(
                     onPressed: () {
                       AutoRouter.of(context).push(AuthRoute());
@@ -125,7 +130,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     child: const Text(
                       "Continue",
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 20,
+                        fontFamily: 'Lora',
                         fontWeight: FontWeight.bold,
                       ),
                     ),
