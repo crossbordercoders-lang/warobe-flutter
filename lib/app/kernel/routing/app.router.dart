@@ -4,8 +4,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
+import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
@@ -20,14 +20,14 @@ part 'app.router.gr.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AdaptiveRoute> get routes => [
+    AdaptiveRoute(page: RootRoute.page, path: '/main'),
+    AdaptiveRoute(page: AuthRoute.page, path: '/login'),
     AdaptiveRoute(
-      page: RootRoute.page,
+      page: LandingRoute.page,
       path: '/',
       initial: true,
-      guards: [AuthGuard()],
+      // guards: [AuthGuard()],
     ),
-    AdaptiveRoute(page: AuthRoute.page, path: '/login'),
-    AdaptiveRoute(page: LandingRoute.page, path: '/landing', initial: true),
     AdaptiveRoute(page: OnBoardingRoute.page, path: '/onboard'),
     AdaptiveRoute(page: SetupRoute.page, path: '/setup-screen'),
     AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
@@ -36,4 +36,3 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
   ];
 }
-

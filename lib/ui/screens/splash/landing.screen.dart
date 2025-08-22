@@ -1,7 +1,12 @@
+import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:wardrobe_flutter/app/injections/injector.dart';
+import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 
+@RoutePage()
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
 
@@ -10,16 +15,15 @@ class LandingScreen extends StatefulWidget {
 }
 
 class _LandingScreenState extends State<LandingScreen> {
+  final StorageInterface _localStorage = injector<StorageInterface>();
+  final AuthenticationService _authenticationService =
+      injector<AuthenticationService>();
+
   @override
   void initState() {
     super.initState();
 
-    // Add delay before redirecting
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        NavigationHelper.navigateToOnBoarding(context);
-      }
-    });
+    init();
   }
 
   @override
@@ -34,5 +38,24 @@ class _LandingScreenState extends State<LandingScreen> {
       ),
     );
   }
-}
 
+  void init() async {
+    bool isTutorialVisited =
+        await _localStorage.retrieveBool('isTutorialVisited') ?? false;
+
+    // Add delay before redirecting
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        if (isTutorialVisited) {
+          if (_authenticationService.authenticated) {
+            NavigationHelper.navigateToHome(context);
+          } else {
+            NavigationHelper.navigateToLogin(context);
+          }
+        } else {
+          NavigationHelper.navigateToOnBoarding(context);
+        }
+      }
+    });
+  }
+}
