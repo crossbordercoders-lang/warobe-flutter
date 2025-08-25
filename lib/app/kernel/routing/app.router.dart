@@ -2,10 +2,10 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:wardrobe_flutter/ui/screens/Home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/addItem.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
