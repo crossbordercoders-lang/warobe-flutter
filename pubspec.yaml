@@ -56,6 +56,7 @@ dependencies:
   flutter_native_splash: ^2.4.6
   intro_slider: ^4.2.5
   lottie: ^3.1.0
+  keyboard_actions: ^4.2.0
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +85,8 @@ flutter:
     - assets/icon/icon.png
     - assets/onboarding/
     - assets/lottie/
+    - assets/login/
+    - assets/home/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -117,6 +120,28 @@ flutter:
           weight: 600
         - asset: assets/fonts/Lora/Lora-Bold.ttf
           weight: 700
+
+    - family: PlaywriteUSTrad
+      fonts:
+          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-ExtraLight.ttf
+            weight: 200
+          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Light.ttf
+            weight: 300
+          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Regular.ttf
+            weight: 400
+          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Thin.ttf
+            weight: 100
+
+    - family: PlaywriteUSModern
+      fonts:
+        - asset: assets/fonts/PlaywriteUSModern/PlaywriteUSModern-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/PlaywriteUSModern/PlaywriteUSModern-Light.ttf
+          weight: 300
+        - asset: assets/fonts/PlaywriteUSModern/PlaywriteUSModern-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlaywriteUSModern/PlaywriteUSModern-Thin.ttf
+          weight: 100
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

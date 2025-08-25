@@ -27,6 +27,22 @@ class AddExpenseRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AddItemScreen]
+class AddItemRoute extends PageRouteInfo<void> {
+  const AddItemRoute({List<PageRouteInfo>? children})
+    : super(AddItemRoute.name, initialChildren: children);
+
+  static const String name = 'AddItemRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddItemScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [AuthScreen]
 class AuthRoute extends PageRouteInfo<AuthRouteArgs> {
   AuthRoute({
@@ -137,6 +153,22 @@ class ExpListRouteArgs {
 }
 
 /// generated route for
+/// [HomeScreen]
+class HomeRoute extends PageRouteInfo<void> {
+  const HomeRoute({List<PageRouteInfo>? children})
+    : super(HomeRoute.name, initialChildren: children);
+
+  static const String name = 'HomeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const HomeScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [ImageCombinationScreen]
 class ImageCombinationRoute extends PageRouteInfo<void> {
   const ImageCombinationRoute({List<PageRouteInfo>? children})
@@ -228,6 +260,22 @@ class SetupRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SetupScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [SignupScreen]
+class SignupRoute extends PageRouteInfo<void> {
+  const SignupRoute({List<PageRouteInfo>? children})
+    : super(SignupRoute.name, initialChildren: children);
+
+  static const String name = 'SignupRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SignupScreen();
     },
   );
 }

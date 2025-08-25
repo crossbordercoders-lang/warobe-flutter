@@ -28,5 +28,17 @@ class NavigationHelper {
     context.router.root.pushAndPopUntil(OnBoardingRoute(), predicate: (_) => false);
   }
 
+  static void navigateToSignUp(BuildContext context) {
+    context.router.root.push(SignupRoute());
+  }
+
+  static void navigateToHomeScreen(BuildContext context) {
+    context.router.root.pushAndPopUntil(HomeRoute(), predicate: (_) => false);
+  }
+
+  static void navigateToAddItemScreen(BuildContext context) {
+    context.router.root.push(AddItemRoute());
+  }
+
   static void navigateFromNotification() {}
 }

@@ -158,10 +158,10 @@ class AuthenticationService {
   ///
   /// Register
   ///
-  // Future<void> register(BuildContext context, RegisterRequestDTO data) async {
+  // Future<void> signup(BuildContext context, RegisterRequestDTO data) async {
   //   try {
   //     DialogService.of(context).showLoadingDialog();
-  //     final List<LoginResponseDTO> response = await authEndpoint.register(
+  //     final List<LoginResponseDTO> response = await authEndpoint.signup(
   //       data,
   //       "",
   //     );

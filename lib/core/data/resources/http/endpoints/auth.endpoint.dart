@@ -67,7 +67,7 @@ abstract class AuthEndpoint {
   //   'Content-Type': 'application/json',
   // })
   // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  // Future<List<LoginResponseDTO>> register(
+  // Future<List<LoginResponseDTO>> signup(
   //     @Body() RegisterRequestDTO dto, @Query('code') String? code);
 
   /// userRegotp
