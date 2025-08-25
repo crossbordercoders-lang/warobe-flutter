@@ -42,14 +42,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     return Icon(Icons.skip_next, color: primaryColor);
   }
 
-  ButtonStyle myButtonStyle() {
-    return ButtonStyle(
-      shape: WidgetStateProperty.all<OutlinedBorder>(const StadiumBorder()),
-      backgroundColor: WidgetStateProperty.all<Color>(const Color(0x33ffcc5c)),
-      overlayColor: WidgetStateProperty.all<Color>(const Color(0x33ffcc5c)),
-    );
-  }
-
   List<Widget> generateListCustomTabs() {
     return List.generate(onboardingItems.length, (index) {
       final item = onboardingItems[index];
@@ -62,13 +54,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             height: double.infinity,
             fit: BoxFit.cover,
           ),
-          Image.asset(
-            "assets/onboarding/onboard-gradient.png",
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.cover,
-          ),
-
           /// Bottom content
           Positioned(
             bottom: 40,
@@ -82,12 +67,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 Text(
                   item.title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    // ✅ Title color white
+                  style: TextStyle(
+                    color: item.titleColor,
                     fontSize: 26.0,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Lora',
+                    fontWeight: FontWeight.normal,
+                    fontFamily: 'PlaywriteUSTrad',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -96,11 +80,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 Text(
                   item.description,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: Colors.white70,
-                      fontFamily: 'Lora',
-                      fontWeight: FontWeight.normal,
-                      fontSize: 18.0),
+                  style: TextStyle(
+                    color: item.descriptionColor,
+                    fontFamily: 'PlaywriteUSModern',
+                    fontWeight: FontWeight.normal,
+                    fontSize: 18.0,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -113,31 +98,27 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       AutoRouter.of(context).push(AuthRoute());
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      // ✅ Button background white
-                      foregroundColor: Colors.black,
-                      // ✅ Text/icon inside button is black
+                      backgroundColor: Color(0xFFF5C587),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          30,
-                        ), // ✅ Rounded corners
+                        borderRadius: BorderRadius.circular(30),
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 20, // ✅ Left & right padding = 20
+                        horizontal: 20,
                         vertical: 12,
                       ),
                     ),
-                    child: const Text(
-                      "Continue",
+                    child: Text(
+                      item.buttonTitle,
                       style: TextStyle(
                         fontSize: 20,
-                        fontFamily: 'Lora',
+                        fontFamily: 'PlaywriteUSModern',
                         fontWeight: FontWeight.bold,
+                        color: Colors.white, // 👈 dynamic
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: 35),
+                const SizedBox(height: 35),
               ],
             ),
           ),
@@ -146,21 +127,34 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
     return IntroSlider(
       // Skip button
-      renderSkipBtn: renderSkipBtn(),
-      skipButtonStyle: myButtonStyle(),
+      renderSkipBtn: SizedBox(),
+      skipButtonStyle: const ButtonStyle(
+        overlayColor: WidgetStatePropertyAll(Colors.transparent),
+        backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+        shadowColor: WidgetStatePropertyAll(Colors.transparent),
+      ),
 
       // Next button
-      renderNextBtn: renderNextBtn(),
-      nextButtonStyle: myButtonStyle(),
+      renderNextBtn: SizedBox(),
+      nextButtonStyle: const ButtonStyle(
+        overlayColor: WidgetStatePropertyAll(Colors.transparent),
+        backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+        shadowColor: WidgetStatePropertyAll(Colors.transparent),
+      ),
+      onNextPress: null,
 
       // Done button
-      renderDoneBtn: renderDoneBtn(),
-      onDonePress: onDonePress,
-      doneButtonStyle: myButtonStyle(),
+      renderDoneBtn: SizedBox(),
+      doneButtonStyle: const ButtonStyle(
+      overlayColor: WidgetStatePropertyAll(Colors.transparent),
+      backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+      shadowColor: WidgetStatePropertyAll(Colors.transparent),
+      ),
 
       // Indicator
       indicatorConfig: const IndicatorConfig(
@@ -187,11 +181,19 @@ class OnboardingData {
   final String imagePath;
   final String title;
   final String description;
+  final String buttonTitle;
+
+  final Color? titleColor;
+  final Color? descriptionColor;
+
 
   OnboardingData({
     required this.imagePath,
     required this.title,
     required this.description,
+    required this.buttonTitle,
+    required this.titleColor,
+    required this.descriptionColor,
   });
 }
 
@@ -199,18 +201,25 @@ final List<OnboardingData> onboardingItems = [
   OnboardingData(
     imagePath: "assets/onboarding/onboard-0.png",
     title: "Still can’t find your perfect dress style?",
-    description:
-        "Let our AI analyze your wardrobe and match you with the best looks.",
+    description: "Let our AI analyze your wardrobe and match you with the best looks.",
+    buttonTitle: "Continue",
+    titleColor: Color(0xFFFFFFFF),
+    descriptionColor: Color(0xFFE5E5E5),
   ),
   OnboardingData(
     imagePath: "assets/onboarding/onboard-1.png",
     title: "Organize Your Style",
-    description:
-        "Keep track of your clothing and discover new outfit combinations.",
+    description: "Keep track of your clothing and discover new outfit combinations.",
+    buttonTitle: "Continue",
+    titleColor: Color(0xFF333333),
+    descriptionColor: Color(0xFF6B7280),
   ),
   OnboardingData(
     imagePath: "assets/onboarding/onboard-2.png",
-    title: "Combine Your Outfits",
-    description: "See how your clothes look together instantly.",
+    title: "AI-Powered Style",
+    description: "Get personalized outfit recommendations based on your wardrobe and preferences.",
+    buttonTitle: "Get Started",
+    titleColor: Color(0xFF333333),
+    descriptionColor: Color(0xFF6B7280),
   ),
 ];
