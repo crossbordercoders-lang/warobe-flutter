@@ -1,0 +1,56 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'add.item.dto.g.dart';
+
+///
+/// [AddItemDTO]
+///
+@JsonSerializable(createToJson: true, explicitToJson: true)
+class AddItemDTO {
+  ///
+  static AddItemDTO fromJson(Map<String, dynamic> json) =>
+      _$AddItemDTOFromJson(json);
+
+  /// Connect the generated [_$AddItemDTOToJson] function to the `toJson` method.
+  Map<String, dynamic> toJson() => _$AddItemDTOToJson(this);
+
+  ///
+  /// name
+  ///
+  final String name;
+
+  ///
+  /// category
+  ///
+  @JsonKey(name: 'category_id')
+  final int category;
+
+  ///
+  /// pattern
+  ///
+  @JsonKey(name: 'pattern_id')
+  final int? pattern;
+
+  ///
+  /// season
+  ///
+  @JsonKey(name: 'season_id')
+  final int? season;
+
+  ///
+  /// occasion
+  ///
+  @JsonKey(name: 'occasion_id')
+  final int? occasion;
+
+  ///
+  /// Constructor
+  ///
+  AddItemDTO({
+    required this.name,
+    required this.category,
+    this.pattern,
+    this.season,
+    this.occasion,
+  });
+}
