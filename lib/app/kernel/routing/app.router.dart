@@ -6,13 +6,13 @@ import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/outfit.builder.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
-
-import 'app.guard.dart';
 
 part 'app.router.gr.dart';
 
@@ -34,5 +34,7 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
     AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
     AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
+    AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
+    AdaptiveRoute(page: OutfitBuilderRoute.page, path: '/image-builder'),
   ];
 }
