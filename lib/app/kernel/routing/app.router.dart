@@ -14,7 +14,6 @@ import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
-
 import 'app.guard.dart';
 
 part 'app.router.gr.dart';

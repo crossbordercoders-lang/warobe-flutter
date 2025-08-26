@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+@RoutePage()
 class AddItemScreen extends StatefulWidget {
   const AddItemScreen({super.key});
 
