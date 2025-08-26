@@ -311,3 +311,19 @@ class SignupRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [WardrobeScreen]
+class WardrobeRoute extends PageRouteInfo<void> {
+  const WardrobeRoute({List<PageRouteInfo>? children})
+    : super(WardrobeRoute.name, initialChildren: children);
+
+  static const String name = 'WardrobeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const WardrobeScreen();
+    },
+  );
+}

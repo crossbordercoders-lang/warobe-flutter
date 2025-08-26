@@ -32,6 +32,15 @@ class MainViewModel extends BlockableViewModel {
 
   final titles = const <String>['Dashboard'];
 
+  int _currentIndex = 0;
+
+  int get currentIndex => _currentIndex;
+
+  void setIndex(int index) {
+    _currentIndex = index;
+    notifyListeners();
+  }
+
   ///
   /// Build this ViewModel
   ///
@@ -42,9 +51,8 @@ class MainViewModel extends BlockableViewModel {
   }) {
     return ChangeNotifierProxyProvider<AuthState, MainViewModel>(
       create: (BuildContext context) => MainViewModel()..getPackageInfo(),
-      update:
-          (_, AuthState state, MainViewModel? previous) =>
-              previous!..update(state),
+      update: (_, AuthState state, MainViewModel? previous) =>
+          previous!..update(state),
       builder: builder,
       lazy: false,
       child: child,
@@ -59,7 +67,7 @@ class MainViewModel extends BlockableViewModel {
   }
 
   ///
-  update(AuthState state) {
+  void update(AuthState state) {
     user = state.user;
     notifyListeners();
   }

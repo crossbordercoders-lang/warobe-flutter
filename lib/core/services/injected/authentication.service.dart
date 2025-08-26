@@ -211,7 +211,7 @@ class AuthenticationService {
             // if (context.mounted) DialogService.of(context).showLoadingDialog();
             await authDAO.drop();
             authState.clearAll();
-            EasyLoading.show(status: 'Logged out successful...');
+            EasyLoading.showSuccess('Logged out successful...');
             // if (context.mounted) DialogService.of(context).closeLoadingDialog();
             callback(true);
           },

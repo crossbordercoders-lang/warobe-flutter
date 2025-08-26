@@ -1,52 +1,25 @@
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/home.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-
-  final List<Widget> _screens = [
-    const HomeContent(),
-    const Center(child: Text("Add Screen")),
-    const Center(child: Text("Wardrobe Screen")),
-    const Center(child: Text("Profile Screen")),
-  ];
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _screens[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() => _currentIndex = index);
-        },
-        selectedItemColor: Colors.orange.shade300,
-        unselectedItemColor: Colors.grey,
-        showUnselectedLabels: true,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "home"),
-          BottomNavigationBarItem(icon: Icon(Icons.add_circle_outline), label: "Add"),
-          BottomNavigationBarItem(icon: Icon(Icons.wallet), label: "Wardrobe"),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: "Profile"),
-        ],
-      ),
+    return HomeViewModel.buildWithProvider(
+      builder: (_, _) {
+        return Home();
+      },
     );
   }
 }
 
-class HomeContent extends StatelessWidget {
-  const HomeContent({super.key});
+class Home extends StatelessWidget {
+  const Home({super.key});
 
   Widget _buildOutfitCard(String assetPath) {
     return Container(
@@ -85,7 +58,9 @@ class HomeContent extends StatelessWidget {
         children: [
           Expanded(
             child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
               child: Image.asset(
                 assetPath,
                 fit: BoxFit.cover,
@@ -123,7 +98,8 @@ class HomeContent extends StatelessWidget {
               const Text(
                 "Your Outfit for Today 👗✨",
                 style: TextStyle(
-                  fontFamily: "PlaywriteUSTrad", // headline font
+                  fontFamily: "PlaywriteUSTrad",
+                  // headline font
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -167,7 +143,11 @@ class HomeContent extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.cloud_outlined, size: 18, color: Colors.grey),
+                  const Icon(
+                    Icons.cloud_outlined,
+                    size: 18,
+                    color: Colors.grey,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     "Wednesday | Perfect for today’s weather 👌",
@@ -201,13 +181,34 @@ class HomeContent extends StatelessWidget {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-                    _buildAlternativeLook("Casual Day", "assets/home/outfit-1.png"),
-                    _buildAlternativeLook("Summer Vibes", "assets/home/outfit-2.png"),
-                    _buildAlternativeLook("Stylish Look", "assets/home/outfit-3.png"),
-                    _buildAlternativeLook("Casual Day", "assets/home/outfit-1.png"),
-                    _buildAlternativeLook("Summer Vibes", "assets/home/outfit-2.png"),
-                    _buildAlternativeLook("Stylish Look", "assets/home/outfit-3.png"),
-                    _buildAlternativeLook("Casual Day", "assets/home/outfit-1.png"),
+                    _buildAlternativeLook(
+                      "Casual Day",
+                      "assets/home/outfit-1.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Summer Vibes",
+                      "assets/home/outfit-2.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Stylish Look",
+                      "assets/home/outfit-3.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Casual Day",
+                      "assets/home/outfit-1.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Summer Vibes",
+                      "assets/home/outfit-2.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Stylish Look",
+                      "assets/home/outfit-3.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Casual Day",
+                      "assets/home/outfit-1.png",
+                    ),
                   ],
                 ),
               ),

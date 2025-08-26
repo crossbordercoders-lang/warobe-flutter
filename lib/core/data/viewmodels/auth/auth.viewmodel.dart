@@ -80,7 +80,7 @@ class AuthViewModel extends BlockableViewModel {
         FocusScope.of(context).unfocus();
         await authenticationService.authenticate(
           context,
-          '${country?.code}${userIdController.text}',
+          '${country?.code ?? ''}${userIdController.text}',
           passwordController.text,
         );
       } else {
@@ -94,7 +94,7 @@ class AuthViewModel extends BlockableViewModel {
     }
   }
 
-  init(BuildContext context) async {
+  void init(BuildContext context) async {
     setupApi = await authenticationService.authDAO.getSetup();
     notifyListeners();
   }

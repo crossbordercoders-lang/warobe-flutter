@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:intro_slider/intro_slider.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
-import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
@@ -54,6 +53,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             height: double.infinity,
             fit: BoxFit.cover,
           ),
+
           /// Bottom content
           Positioned(
             bottom: 40,
@@ -94,9 +94,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   width: double.infinity,
                   height: 56,
                   child: ElevatedButton(
-                    onPressed: () {
-                      AutoRouter.of(context).push(AuthRoute());
-                    },
+                    onPressed: onDonePress,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xFFF5C587),
                       shape: RoundedRectangleBorder(
@@ -127,7 +125,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
     return IntroSlider(
@@ -151,9 +148,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       // Done button
       renderDoneBtn: SizedBox(),
       doneButtonStyle: const ButtonStyle(
-      overlayColor: WidgetStatePropertyAll(Colors.transparent),
-      backgroundColor: WidgetStatePropertyAll(Colors.transparent),
-      shadowColor: WidgetStatePropertyAll(Colors.transparent),
+        overlayColor: WidgetStatePropertyAll(Colors.transparent),
+        backgroundColor: WidgetStatePropertyAll(Colors.transparent),
+        shadowColor: WidgetStatePropertyAll(Colors.transparent),
       ),
 
       // Indicator
@@ -186,7 +183,6 @@ class OnboardingData {
   final Color? titleColor;
   final Color? descriptionColor;
 
-
   OnboardingData({
     required this.imagePath,
     required this.title,
@@ -201,7 +197,8 @@ final List<OnboardingData> onboardingItems = [
   OnboardingData(
     imagePath: "assets/onboarding/onboard-0.png",
     title: "Still can’t find your perfect dress style?",
-    description: "Let our AI analyze your wardrobe and match you with the best looks.",
+    description:
+        "Let our AI analyze your wardrobe and match you with the best looks.",
     buttonTitle: "Continue",
     titleColor: Color(0xFFFFFFFF),
     descriptionColor: Color(0xFFE5E5E5),
@@ -209,7 +206,8 @@ final List<OnboardingData> onboardingItems = [
   OnboardingData(
     imagePath: "assets/onboarding/onboard-1.png",
     title: "Organize Your Style",
-    description: "Keep track of your clothing and discover new outfit combinations.",
+    description:
+        "Keep track of your clothing and discover new outfit combinations.",
     buttonTitle: "Continue",
     titleColor: Color(0xFF333333),
     descriptionColor: Color(0xFF6B7280),
@@ -217,7 +215,8 @@ final List<OnboardingData> onboardingItems = [
   OnboardingData(
     imagePath: "assets/onboarding/onboard-2.png",
     title: "AI-Powered Style",
-    description: "Get personalized outfit recommendations based on your wardrobe and preferences.",
+    description:
+        "Get personalized outfit recommendations based on your wardrobe and preferences.",
     buttonTitle: "Get Started",
     titleColor: Color(0xFF333333),
     descriptionColor: Color(0xFF6B7280),

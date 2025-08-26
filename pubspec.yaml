@@ -58,6 +58,8 @@ dependencies:
   lottie: ^3.1.0
   keyboard_actions: ^4.2.0
 
+  flutter_svg:
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -87,6 +89,7 @@ flutter:
     - assets/lottie/
     - assets/login/
     - assets/home/
+    - assets/images/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
