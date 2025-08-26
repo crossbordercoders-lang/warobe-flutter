@@ -44,62 +44,18 @@ class AddItemRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [AuthScreen]
-class AuthRoute extends PageRouteInfo<AuthRouteArgs> {
-  AuthRoute({
-    Key? key,
-    void Function()? onAuthenticated,
-    bool? toRegistration,
-    List<PageRouteInfo>? children,
-  }) : super(
-         AuthRoute.name,
-         args: AuthRouteArgs(
-           key: key,
-           onAuthenticated: onAuthenticated,
-           toRegistration: toRegistration,
-         ),
-         initialChildren: children,
-       );
+class AuthRoute extends PageRouteInfo<void> {
+  const AuthRoute({List<PageRouteInfo>? children})
+    : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<AuthRouteArgs>(
-        orElse: () => const AuthRouteArgs(),
-      );
-      return AuthScreen(
-        key: args.key,
-        onAuthenticated: args.onAuthenticated,
-        toRegistration: args.toRegistration,
-      );
+      return const AuthScreen();
     },
   );
-}
-
-class AuthRouteArgs {
-  const AuthRouteArgs({this.key, this.onAuthenticated, this.toRegistration});
-
-  final Key? key;
-
-  final void Function()? onAuthenticated;
-
-  final bool? toRegistration;
-
-  @override
-  String toString() {
-    return 'AuthRouteArgs{key: $key, onAuthenticated: $onAuthenticated, toRegistration: $toRegistration}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! AuthRouteArgs) return false;
-    return key == other.key && toRegistration == other.toRegistration;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ toRegistration.hashCode;
 }
 
 /// generated route for
