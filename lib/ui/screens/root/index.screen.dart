@@ -113,7 +113,7 @@ class RootScreenBody extends StatelessWidget {
                   BlendMode.srcIn,
                 ),
               ),
-              label: "Profile",
+              label: "Account",
             ),
           ],
         );

@@ -1,57 +1,44 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
-import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
-import 'package:wardrobe_flutter/ui/widgets/custom/text_variant.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/profile.viewmodel.dart';
 
 @RoutePage()
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  Widget build(BuildContext context) {
+    return ProfileViewModel.buildWithProvider(
+      builder: (_, _) {
+        return _Profile();
+      },
+    );
+  }
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
-  String empName = "-";
-  String appVersion = "";
-
-  @override
-  void initState() {
-    super.initState();
-    empName = AuthenticationService.injected().authState.user?.userName ?? '-';
-    _loadAppVersion();
-  }
-
-  Future<void> _loadAppVersion() async {
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    setState(() {
-      appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
-    });
-  }
-
-  void handleLogout(BuildContext context) async {
-    await AuthenticationService.injected().logout(context, (p0) {
-      if (p0) NavigationHelper.navigateToLogin(context);
-    });
-  }
-
+class _Profile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    ProfileViewModel model = ProfileViewModel.provide(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xfff6f6f6),
+      backgroundColor: const Color(0xfff8f3ef),
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.black),
         systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarBrightness: Brightness.light,
         ),
-        title: const TextVariant(
-          'Profile',
-          color: Colors.white,
-          fontSize: 20.0,
-          fontWeight: FontWeight.bold,
+        backgroundColor: Colors.transparent,
+        centerTitle: true,
+        title: const Text(
+          "Account",
+          style: TextStyle(
+            fontFamily: "PlaywriteUSModern",
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF121417),
+          ),
         ),
       ),
       body: Padding(
@@ -59,81 +46,113 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            // Profile Avatar
-            CircleAvatar(
-              radius: 50,
-              backgroundColor: Colors.blueAccent,
-              child: Text(
-                empName.isNotEmpty ? empName[0].toUpperCase() : '?',
-                style: const TextStyle(fontSize: 40, color: Colors.white),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Name
-            Text(
-              empName,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-
-            // App Version
-            if (appVersion.isNotEmpty)
-              Text(
-                "App Version: $appVersion",
-                style: const TextStyle(color: Colors.grey),
-              ),
-            const SizedBox(height: 40),
-
-            // Profile Options
-            Visibility(
-              visible: false,
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+            /// Profile Row
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 24,
+                  backgroundImage: NetworkImage(
+                    model.user?.avatar ?? '',
+                  ), // your image
                 ),
-                elevation: 3,
-                child: Column(
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ListTile(
-                      leading: const Icon(
-                        Icons.person_outline,
-                        color: Colors.blueAccent,
+                    Text(
+                      "${model.user?.firstName} ${model.user?.lastName}",
+                      style: TextStyle(
+                        fontFamily: "PlaywriteUSModern",
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        color: Color(0xFF121417),
                       ),
-                      title: const Text("Edit Profile"),
-                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                      onTap: () {},
                     ),
-                    const Divider(height: 1),
-                    ListTile(
-                      leading: const Icon(
-                        Icons.settings,
-                        color: Colors.blueAccent,
+                    Text(
+                      "${model.user?.email}",
+                      style: TextStyle(
+                        fontFamily: "PlaywriteUSModern",
+                        fontSize: 13,
+                        color: Colors.grey,
                       ),
-                      title: const Text("Settings"),
-                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                      onTap: () {},
                     ),
                   ],
                 ),
-              ),
+              ],
             ),
+
+            const SizedBox(height: 24),
+
+            /// Menu Items
+            _buildMenuItem(Icons.lock_outline, "Update Password"),
+            _buildMenuItem(Icons.notifications_none, "Notifications"),
+            _buildMenuItem(Icons.settings_outlined, "Preferences"),
+            _buildMenuItem(Icons.shield_outlined, "Privacy"),
+            _buildMenuItem(Icons.help_outline, "Help"),
+            _buildMenuItem(Icons.info_outline, "About"),
+
             const Spacer(),
 
-            // Logout Button
+            // App Version
+            if (model.appVersion.isNotEmpty)
+              Text(
+                "App Version: ${model.appVersion}",
+                style: const TextStyle(color: Colors.grey),
+              ),
+
+            const Spacer(),
+
+            /// Logout Button
             SizedBox(
               width: double.infinity,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.redAccent,
+              child: ElevatedButton(
+                onPressed: () => model.handleLogout(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFF2B77A),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                   padding: const EdgeInsets.symmetric(vertical: 14),
+                  elevation: 0,
                 ),
-                onPressed: () => handleLogout(context),
-                icon: const Icon(Icons.logout, color: Colors.white),
-                label: const Text(
+                child: const Text(
                   "Logout",
-                  style: TextStyle(color: Colors.white, fontSize: 16),
+                  style: TextStyle(
+                    fontFamily: "PlaywriteUSTrad",
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMenuItem(IconData icon, String title, {VoidCallback? onTap}) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: Color(0xFF121417), size: 20),
+            const SizedBox(width: 12),
+            Text(
+              title,
+              style: const TextStyle(
+                fontFamily: "PlaywriteUSModern",
+                fontSize: 15,
+                color: Color(0xFF121417),
               ),
             ),
           ],

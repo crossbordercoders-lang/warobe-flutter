@@ -41,6 +41,7 @@ class TextVariant extends StatelessWidget {
     this.fontSize,
     this.fontWeight,
     this.fontStyle,
+    this.textStyle,
   });
 
   /// text
@@ -94,6 +95,9 @@ class TextVariant extends StatelessWidget {
   /// fontStyle
   final FontStyle? fontStyle;
 
+  /// textStyle
+  final TextStyle? textStyle;
+
   @override
   Widget build(BuildContext context) {
     return Text(
@@ -102,7 +106,7 @@ class TextVariant extends StatelessWidget {
       maxLines: maxLines,
       overflow: overflow,
       softWrap: softWrap,
-      style: _getTextStyle(context),
+      style: textStyle ?? _getTextStyle(context),
       semanticsLabel: semanticsLabel,
       textAlign: textAlign,
       textDirection: textDirection,
