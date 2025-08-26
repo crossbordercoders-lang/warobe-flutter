@@ -8,8 +8,6 @@ import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/outfit/outfit.builder.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
@@ -17,6 +15,7 @@ import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/warobe/wardrobe.screen.dart';
+import 'app.guard.dart';
 
 part 'app.router.gr.dart';
 
