@@ -377,14 +377,16 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   void _handleSignup() {
-    if (_formKey.currentState?.validate() ?? false) {
-      if (!_termsAgreed) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("You must agree to terms")),
-        );
-        return;
-      }
-      NavigationHelper.navigateToHomeScreen(context);
-    }
+    NavigationHelper.navigateToHomeScreen(context);
   }
+  //   if (_formKey.currentState?.validate() ?? false) {
+  //     if (!_termsAgreed) {
+  //       ScaffoldMessenger.of(context).showSnackBar(
+  //         const SnackBar(content: Text("You must agree to terms")),
+  //       );
+  //       return;
+  //     }
+  //     NavigationHelper.navigateToHomeScreen(context);
+  //   }
+  // }
 }

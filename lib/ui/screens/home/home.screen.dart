@@ -17,101 +17,40 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
 class Home extends StatelessWidget {
   const Home({super.key});
-
-  Widget _buildOutfitCard(String assetPath) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Image.asset(
-          assetPath,
-          width: 80,
-          height: 80,
-          fit: BoxFit.contain,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAlternativeLook(String title, String assetPath) {
-    return Container(
-      width: 120,
-      margin: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.15),
-            blurRadius: 6,
-            offset: const Offset(2, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(16),
-              ),
-              child: Image.asset(
-                assetPath,
-                fit: BoxFit.cover,
-                width: double.infinity,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(6.0),
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontFamily: "Lora", // custom font
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xfff8f3ef),
+      appBar: AppBar(
+        backgroundColor: const Color(0xfff8f3ef),
+        elevation: 0,
+        centerTitle: true,
+        title: const Text(
+          "Your Outfit for Today 👗✨",
+          style: TextStyle(
+            fontFamily: "PlaywriteUSTrad",
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 12),
-              const Text(
-                "Your Outfit for Today 👗✨",
-                style: TextStyle(
-                  fontFamily: "PlaywriteUSTrad",
-                  // headline font
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(height: 6),
+              // Subtitle moved under AppBar
               Text(
                 "Based on your wardrobe and today’s weather",
                 style: TextStyle(
-                  fontFamily: "Lora",
+                  fontFamily: "PlaywriteUSModern",
                   color: Colors.grey.shade700,
-                  fontSize: 13,
+                  fontSize: 16,
                 ),
               ),
               const SizedBox(height: 20),
@@ -140,24 +79,34 @@ class Home extends StatelessWidget {
               ),
 
               const SizedBox(height: 14),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.cloud_outlined,
-                    size: 18,
-                    color: Colors.grey,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    "Wednesday | Perfect for today’s weather 👌",
-                    style: TextStyle(
-                      fontFamily: "Lora",
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
+
+              // Weather info inside a rounded white card
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.cloud_outlined,
+                      size: 18,
+                      color: Colors.grey,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 6),
+                    Text(
+                      "${_getCurrentDay()} | Perfect for today’s weather 👌",
+                      style: TextStyle(
+                        fontFamily: "PlaywriteUSModern",
+                        fontSize: 13,
+                        color: Colors.grey.shade700,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
 
               const SizedBox(height: 26),
@@ -181,34 +130,9 @@ class Home extends StatelessWidget {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-                    _buildAlternativeLook(
-                      "Casual Day",
-                      "assets/home/outfit-1.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Summer Vibes",
-                      "assets/home/outfit-2.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Stylish Look",
-                      "assets/home/outfit-3.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Casual Day",
-                      "assets/home/outfit-1.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Summer Vibes",
-                      "assets/home/outfit-2.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Stylish Look",
-                      "assets/home/outfit-3.png",
-                    ),
-                    _buildAlternativeLook(
-                      "Casual Day",
-                      "assets/home/outfit-1.png",
-                    ),
+                    _buildAlternativeLook("Casual Day", "assets/home/outfit-1.png"),
+                    _buildAlternativeLook("Summer Vibes", "assets/home/outfit-2.png"),
+                    _buildAlternativeLook("Stylish Look", "assets/home/outfit-3.png"),
                   ],
                 ),
               ),
@@ -270,4 +194,81 @@ class Home extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildOutfitCard(String assetPath) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Image.asset(
+          assetPath,
+          width: 80,
+          height: 80,
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAlternativeLook(String title, String assetPath) {
+    return Container(
+      width: 120,
+      margin: const EdgeInsets.only(right: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.15),
+            blurRadius: 6,
+            offset: const Offset(2, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
+              child: Image.asset(
+                assetPath,
+                fit: BoxFit.cover,
+                width: double.infinity,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(6.0),
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontFamily: "PlaywriteUSModern",
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String _getCurrentDay() {
+  final now = DateTime.now();
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ];
+  return days[now.weekday % 7]; // weekday goes 1 (Mon) → 7 (Sun)
 }
