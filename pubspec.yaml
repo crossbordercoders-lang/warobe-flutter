@@ -58,7 +58,9 @@ dependencies:
   lottie: ^3.1.0
   keyboard_actions: ^4.2.0
 
-  flutter_svg:
+  flutter_svg: ^2.2.0
+
+  floaty_nav_bar:
 
 dev_dependencies:
   flutter_test:

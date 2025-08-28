@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:floaty_nav_bar/floaty_nav_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
 
@@ -23,7 +23,6 @@ class RootScreenBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    MainViewModel model = MainViewModel.provide(context);
     return AutoTabsScaffold(
       routes: const [
         HomeRoute(),
@@ -32,92 +31,95 @@ class RootScreenBody extends StatelessWidget {
         ProfileRoute(),
       ],
       bottomNavigationBuilder: (context, tabsRouter) {
-        return BottomNavigationBar(
-          currentIndex: model.currentIndex,
-          onTap: (index) {
-            model.setIndex(index);
-            tabsRouter.setActiveIndex(index);
-          },
-          type: BottomNavigationBarType.fixed,
-          selectedItemColor: Colors.orange.shade300,
-          unselectedItemColor: Colors.grey,
-          showUnselectedLabels: true,
-          selectedLabelStyle: TextStyle(
-            fontWeight: FontWeight.normal,
-            fontFamily: 'PlaywriteUSTrad',
-          ),
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/images/home.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.grey,
-                  BlendMode.srcIn,
-                ),
+        return FloatyNavBar(
+          selectedTab: tabsRouter.activeIndex,
+          tabs: [
+            FloatyTab(
+              selectedColor: const Color(0xFFF3B772),
+              isSelected: tabsRouter.activeIndex == 0,
+              title: 'Home',
+              icon: Icon(Icons.search),
+              onTap: () => tabsRouter.setActiveIndex(0),
+              floatyActionButton: FloatyActionButton(
+                icon: Icon(Icons.add),
+                onTap: () {
+                  // Add action for search tab
+                },
               ),
-              activeIcon: SvgPicture.asset(
-                'assets/images/home.svg',
-                colorFilter: ColorFilter.mode(
-                  Colors.orange.shade300,
-                  BlendMode.srcIn,
-                ),
-              ),
-              label: "Home",
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/images/add_item.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.grey,
-                  BlendMode.srcIn,
-                ),
+            FloatyTab(
+              isSelected: tabsRouter.activeIndex == 1,
+              title: 'My Wardrobe',
+              icon: Icon(Icons.search),
+              onTap: () => tabsRouter.setActiveIndex(1),
+              floatyActionButton: FloatyActionButton(
+                icon: Icon(Icons.add),
+                onTap: () {
+                  // Add action for search tab
+                },
               ),
-              activeIcon: SvgPicture.asset(
-                'assets/images/add_item.svg',
-                colorFilter: ColorFilter.mode(
-                  Colors.orange.shade300,
-                  BlendMode.srcIn,
-                ),
-              ),
-              label: "Add Items",
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/images/wardrobe.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.grey,
-                  BlendMode.srcIn,
-                ),
+            FloatyTab(
+              isSelected: tabsRouter.activeIndex == 2,
+              title: 'My Outfits',
+              icon: Icon(Icons.search),
+              onTap: () => tabsRouter.setActiveIndex(2),
+              floatyActionButton: FloatyActionButton(
+                icon: Icon(Icons.add),
+                onTap: () {
+                  // Add action for search tab
+                },
               ),
-              activeIcon: SvgPicture.asset(
-                'assets/images/wardrobe.svg',
-                colorFilter: ColorFilter.mode(
-                  Colors.orange.shade300,
-                  BlendMode.srcIn,
-                ),
-              ),
-              label: "Wardrobe",
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                'assets/images/profile.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.grey,
-                  BlendMode.srcIn,
-                ),
+            FloatyTab(
+              isSelected: tabsRouter.activeIndex == 3,
+              title: 'Profile',
+              icon: Icon(Icons.search),
+              onTap: () => tabsRouter.setActiveIndex(3),
+              floatyActionButton: FloatyActionButton(
+                icon: Icon(Icons.add),
+                onTap: () {
+                  // Add action for search tab
+                },
               ),
-              activeIcon: SvgPicture.asset(
-                'assets/images/profile.svg',
-                colorFilter: ColorFilter.mode(
-                  Colors.orange.shade300,
-                  BlendMode.srcIn,
-                ),
-              ),
-              label: "Account",
             ),
           ],
         );
+        ;
       },
+    );
+  }
+
+  Widget _buildTabItem(
+    IconData icon,
+    String label,
+    int index,
+    TabsRouter tabsRouter,
+  ) {
+    final isSelected = tabsRouter.activeIndex == index;
+    final primaryColor = Colors.red.shade400;
+    final greyColor = Colors.grey.shade400;
+
+    return InkWell(
+      onTap: () {
+        tabsRouter.setActiveIndex(index);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: isSelected ? primaryColor : greyColor),
+          const SizedBox(height: 4),
+          // The label text
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: isSelected ? primaryColor : greyColor,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

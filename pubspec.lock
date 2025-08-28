@@ -345,6 +345,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  floaty_nav_bar:
+    dependency: "direct main"
+    description:
+      name: floaty_nav_bar
+      sha256: f7c6ac723d326b3dc3990eb6632663a88d9a6363ab230ee71fc59076e96838c7
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.2"
   flutter:
     dependency: "direct main"
     description: flutter
