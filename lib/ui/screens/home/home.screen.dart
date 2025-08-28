@@ -155,7 +155,7 @@ class Home extends StatelessWidget {
                   child: const Text(
                     "Generate Outfit",
                     style: TextStyle(
-                      fontFamily: "Lora",
+                      fontFamily: "PlaywriteUSModern",
                       fontSize: 16,
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
@@ -180,7 +180,7 @@ class Home extends StatelessWidget {
                   child: Text(
                     "My wardrobe",
                     style: TextStyle(
-                      fontFamily: "Lora",
+                      fontFamily: "PlaywriteUSModern",
                       fontSize: 16,
                       color: Colors.orange.shade300,
                       fontWeight: FontWeight.w600,
