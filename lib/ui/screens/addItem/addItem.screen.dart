@@ -62,10 +62,6 @@ class _AddItemScreenState extends State<AddItemScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
         centerTitle: true,
         title: const Text(
           "Add Item",
@@ -111,7 +107,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(25),
                           ),
-                          side: const BorderSide(color: Colors.orange),
+                          side: const BorderSide(color: Color(0xFFF7C27D)),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 24, vertical: 14),
                         ),
@@ -119,11 +115,16 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           _duplicateSection(sections.length - 1);
                         },
                         child: const Text("Duplicate",
-                            style: TextStyle(color: Colors.orange)),
+                            style: TextStyle(color: Color(0xFFF7C27D),
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "PlaywriteUSModern"
+                            )
+                        ),
                       ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.orange,
+                          backgroundColor: Color(0xFFF7C27D),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(25),
                           ),
@@ -133,7 +134,11 @@ class _AddItemScreenState extends State<AddItemScreen> {
                         onPressed: _saveItems,
                         child: const Text(
                           "Save to Wardrobe",
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "PlaywriteUSModern"
+                          ),
                         ),
                       ),
                     ],
@@ -163,7 +168,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               child: Container(
                 height: 140,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Color(0xFFF7C27D),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Center(
@@ -171,11 +176,11 @@ class _AddItemScreenState extends State<AddItemScreen> {
                       ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: const [
-                      Icon(Icons.camera_alt, size: 40, color: Colors.black54),
+                      Icon(Icons.camera_alt, size: 40, color: Colors.white),
                       SizedBox(height: 8),
-                      Text("Picture",
+                      Text("Take a Photo",
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w500)),
+                              fontSize: 16, fontWeight: FontWeight.bold, fontFamily: "PlaywriteUSModern", color: Colors.white)),
                     ],
                   )
                       : ClipRRect(
@@ -246,7 +251,11 @@ class _AddItemScreenState extends State<AddItemScreen> {
             children: [
               Icon(icon, color: Colors.black54),
               const SizedBox(width: 12),
-              Text(placeholder, style: const TextStyle(color: Colors.black87)),
+              Text(placeholder, style: const TextStyle(color: Colors.black87,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: "PlaywriteUSModern")
+              ),
             ],
           ),
           items: items
@@ -257,7 +266,10 @@ class _AddItemScreenState extends State<AddItemScreen> {
                   children: [
                     Icon(icon, color: Colors.black54, size: 20),
                     const SizedBox(width: 12),
-                    Text(e, style: const TextStyle(fontSize: 16)),
+                    Text(e, style: const TextStyle(fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        fontFamily: "PlaywriteUSModern")
+                    ),
                   ],
                 ),
               ))

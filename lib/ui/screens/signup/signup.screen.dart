@@ -269,7 +269,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         TextSpan(
                           text: "Login",
                           style: const TextStyle(
-                            color: Colors.orange,
+                            color: Color(0xFFF7C27D),
                             decoration: TextDecoration.underline,
                             fontFamily: "PlaywriteUSModern",
                           ),

@@ -38,7 +38,18 @@ class RootScreenBody extends StatelessWidget {
               selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 0,
               title: 'Home',
-              icon: Icon(Icons.search),
+              titleStyle: TextStyle(
+                color: tabsRouter.activeIndex == 0
+                    ? const Color(0xFFF3B772)  // selected
+                    : Colors.black,
+                // unselected
+              ),
+              icon: Image.asset(
+                "assets/tabbar/home_icon.png",
+                color: tabsRouter.activeIndex == 0
+                    ? Colors.white
+                    : Colors.black,
+              ),
               onTap: () => tabsRouter.setActiveIndex(0),
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
@@ -48,9 +59,20 @@ class RootScreenBody extends StatelessWidget {
               ),
             ),
             FloatyTab(
+              selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 1,
               title: 'My Wardrobe',
-              icon: Icon(Icons.search),
+              titleStyle: TextStyle(
+                color: tabsRouter.activeIndex == 1
+                    ? const Color(0xFFF3B772)  // selected
+                    : Colors.black,            // unselected
+              ),
+              icon: Image.asset(
+                "assets/tabbar/add_icon.png",
+                color: tabsRouter.activeIndex == 1
+                    ? Colors.white
+                    : Colors.black,
+              ),
               onTap: () => tabsRouter.setActiveIndex(1),
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
@@ -60,9 +82,20 @@ class RootScreenBody extends StatelessWidget {
               ),
             ),
             FloatyTab(
+              selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 2,
               title: 'My Outfits',
-              icon: Icon(Icons.search),
+              titleStyle: TextStyle(
+                color: tabsRouter.activeIndex == 2
+                    ? const Color(0xFFF3B772)  // selected
+                    : Colors.black,            // unselected
+              ),
+              icon: Image.asset(
+                "assets/tabbar/wardrobe_icon.png",
+                color: tabsRouter.activeIndex == 2
+                    ? Colors.white
+                    : Colors.black,
+              ),
               onTap: () => tabsRouter.setActiveIndex(2),
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
@@ -72,9 +105,20 @@ class RootScreenBody extends StatelessWidget {
               ),
             ),
             FloatyTab(
+              selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 3,
               title: 'Profile',
-              icon: Icon(Icons.search),
+              titleStyle: TextStyle(
+                color: tabsRouter.activeIndex == 3
+                    ? const Color(0xFFF3B772)  // selected
+                    : Colors.black,            // unselected
+              ),
+              icon: Image.asset(
+                "assets/tabbar/profile_icon.png",
+                color: tabsRouter.activeIndex == 3
+                    ? Colors.white
+                    : Colors.black,
+              ),
               onTap: () => tabsRouter.setActiveIndex(3),
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
