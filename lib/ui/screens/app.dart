@@ -35,39 +35,43 @@ class _AppState extends State<App> {
       providers: Application().providerInjection.provided(),
       child: Builder(
         builder: (BuildContext context) {
-          return MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(1)),
-            child: MaterialApp.router(
-              routeInformationParser: _appRouter.defaultRouteParser(),
-              routerDelegate: _appRouter.delegate(
-                navigatorObservers: () => <NavigatorObserver>[],
+          return MaterialApp.router(
+            routeInformationParser: _appRouter.defaultRouteParser(),
+            routerDelegate: _appRouter.delegate(
+              navigatorObservers: () => <NavigatorObserver>[],
+            ),
+            title: Application().parameters.appName!,
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              primaryColor: Color(0xFF0E6C93),
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Color(0xFF0E6C93),
+                primary: Color(0xFF0E6C93),
+                secondary: Colors.tealAccent,
               ),
-              title: Application().parameters.appName!,
-              debugShowCheckedModeBanner: false,
-              theme: ThemeData(
-                primaryColor: Color(0xFF0E6C93),
-                colorScheme: ColorScheme.fromSeed(
-                  seedColor: Color(0xFF0E6C93),
-                  primary: Color(0xFF0E6C93),
-                  secondary: Colors.tealAccent,
+              appBarTheme: AppBarTheme(
+                backgroundColor: Color(0xFF0E6C93),
+                titleTextStyle: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
                 ),
-                appBarTheme: AppBarTheme(
-                  backgroundColor: Color(0xFF0E6C93),
-                  titleTextStyle: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  iconTheme: IconThemeData(color: Colors.white),
-                ),
-                buttonTheme: ButtonThemeData(
-                  buttonColor: Color(0xFF0E6C93),
-                  textTheme: ButtonTextTheme.primary,
-                ),
+                iconTheme: IconThemeData(color: Colors.white),
               ),
-              builder: EasyLoading.init(),
+              buttonTheme: ButtonThemeData(
+                buttonColor: Color(0xFF0E6C93),
+                textTheme: ButtonTextTheme.primary,
+              ),
+            ),
+            builder: EasyLoading.init(
+              builder: (context, child) {
+                return MediaQuery(
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: const TextScaler.linear(1.0)),
+                  child: child!,
+                );
+              },
             ),
           );
         },
@@ -95,9 +99,4 @@ class _AppState extends State<App> {
   }
 }
 
-
-enum IntroScreenType {
-  defaultConfig,
-  customConfig,
-  customLayout,
-}
+enum IntroScreenType { defaultConfig, customConfig, customLayout }

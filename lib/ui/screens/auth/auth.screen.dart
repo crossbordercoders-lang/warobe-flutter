@@ -164,7 +164,13 @@ class _LoginBody extends StatelessWidget {
                       child: TextFormField(
                         controller: model.passwordController,
                         obscureText: model.obscureText,
-                        keyboardType: TextInputType.phone,
+                        // hides/shows password
+                        keyboardType: TextInputType.text,
+                        // ✅ use text, not visiblePassword
+                        enableSuggestions: false,
+                        // prevent auto-suggestions
+                        autocorrect: false,
+                        // prevent autocorrect
                         decoration: InputDecoration(
                           hintText: "Password",
                           hintStyle: const TextStyle(

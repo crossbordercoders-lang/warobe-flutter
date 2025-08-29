@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,7 +17,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   /// Multiple sections (each with image + style + occasion + season)
   List<Map<String, dynamic>> sections = [
-    {"image": null, "style": null, "occasion": null, "season": null}
+    {"image": null, "style": null, "occasion": null, "season": null},
   ];
 
   final picker = ImagePicker();
@@ -26,8 +27,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
   final List<String> seasons = ["Summer", "Winter", "Spring", "Autumn"];
 
   Future<void> _pickImage(int index) async {
-    final pickedFile =
-    await picker.pickImage(source: ImageSource.gallery); // gallery for now
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+    ); // gallery for now
     if (pickedFile != null) {
       setState(() {
         sections[index]["image"] = File(pickedFile.path);
@@ -49,9 +51,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
   void _saveItems() {
     if (_formKey.currentState!.validate()) {
       // Business logic to save wardrobe items
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Items saved to wardrobe!")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Items saved to wardrobe!")));
     }
   }
 
@@ -72,8 +74,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            fontFamily: "PlaywriteUSTrad", // ✅ Custom font
-            color: Colors.black,
+            fontFamily: "PlaywriteUSTrad",
+            color: Color(0xFF3B2E2E),
           ),
         ),
       ),
@@ -113,13 +115,17 @@ class _AddItemScreenState extends State<AddItemScreen> {
                           ),
                           side: const BorderSide(color: Colors.orange),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 14),
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
                         ),
                         onPressed: () {
                           _duplicateSection(sections.length - 1);
                         },
-                        child: const Text("Duplicate",
-                            style: TextStyle(color: Colors.orange)),
+                        child: const Text(
+                          "Duplicate",
+                          style: TextStyle(color: Colors.orange),
+                        ),
                       ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
@@ -128,7 +134,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
                             borderRadius: BorderRadius.circular(25),
                           ),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 14),
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
                         ),
                         onPressed: _saveItems,
                         child: const Text(
@@ -137,7 +145,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                         ),
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
@@ -152,7 +160,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 0,
-      color: const Color(0xFFF7F3F0), // ✅ Light beige background
+      color: const Color(0xFFF7F3F0),
+      // ✅ Light beige background
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -169,24 +178,32 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 child: Center(
                   child: sections[index]["image"] == null
                       ? Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Icon(Icons.camera_alt, size: 40, color: Colors.black54),
-                      SizedBox(height: 8),
-                      Text("Picture",
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w500)),
-                    ],
-                  )
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(
+                              Icons.camera_alt,
+                              size: 40,
+                              color: Colors.black54,
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              "Picture",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        )
                       : ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.file(
-                      sections[index]["image"],
-                      height: 140,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Image.file(
+                            sections[index]["image"],
+                            height: 140,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -250,17 +267,18 @@ class _AddItemScreenState extends State<AddItemScreen> {
             ],
           ),
           items: items
-              .map((e) =>
-              DropdownMenuItem(
-                value: e,
-                child: Row(
-                  children: [
-                    Icon(icon, color: Colors.black54, size: 20),
-                    const SizedBox(width: 12),
-                    Text(e, style: const TextStyle(fontSize: 16)),
-                  ],
+              .map(
+                (e) => DropdownMenuItem(
+                  value: e,
+                  child: Row(
+                    children: [
+                      Icon(icon, color: Colors.black54, size: 20),
+                      const SizedBox(width: 12),
+                      Text(e, style: const TextStyle(fontSize: 16)),
+                    ],
+                  ),
                 ),
-              ))
+              )
               .toList(),
           onChanged: onChanged,
         ),

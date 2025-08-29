@@ -43,5 +43,9 @@ class NavigationHelper {
     context.router.root.push(AddItemRoute());
   }
 
+  static void navigateToCreateOutfit(BuildContext context) {
+    context.router.root.push(OutfitChooserRoute());
+  }
+
   static void navigateFromNotification() {}
 }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
-import 'package:dio/dio.dart' show Dio, FormData, MultipartFile, Options, RequestOptions, ResponseType;
+import 'package:dio/dio.dart'
+    show Dio, FormData, MultipartFile, Options, RequestOptions, ResponseType;
 import 'package:retrofit/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -57,8 +58,9 @@ abstract class AddItemEndpoint {
   @GET('items')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<DataResponse> getItems({
+  Future<DataResponse> getItems(
+    @Query('category_id') int categoryId, {
     @Query('page') int page = 1,
-    @Query('per_page') int perPage = 5,
+    @Query('per_page') int perPage = 15,
   });
 }

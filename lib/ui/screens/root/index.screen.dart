@@ -3,6 +3,7 @@ import 'package:floaty_nav_bar/floaty_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
 class RootScreen extends StatelessWidget {
@@ -43,7 +44,7 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  // Add action for search tab
+                  NavigationHelper.navigateToCreateOutfit(context);
                 },
               ),
             ),
@@ -55,7 +56,7 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  // Add action for search tab
+                  NavigationHelper.navigateToCreateOutfit(context);
                 },
               ),
             ),
@@ -67,7 +68,7 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  // Add action for search tab
+                  NavigationHelper.navigateToCreateOutfit(context);
                 },
               ),
             ),
@@ -79,7 +80,7 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  // Add action for search tab
+                  NavigationHelper.navigateToCreateOutfit(context);
                 },
               ),
             ),

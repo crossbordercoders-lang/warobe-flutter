@@ -1,0 +1,33 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'item.g.dart';
+
+///
+/// [Item]
+///
+@JsonSerializable(createToJson: true, explicitToJson: true)
+class Item {
+  ///
+  static Item fromJson(Map<String, dynamic> json) {
+    // Normalize first_name and name → map both to 'first_name'
+    final normalizedJson = Map<String, dynamic>.from(json);
+    if (json['first_name'] == null && json['name'] != null) {
+      normalizedJson['first_name'] = json['name'];
+    }
+    return _$ItemFromJson(normalizedJson);
+  }
+
+  /// Connect the generated [_$ItemToJson] function to the `toJson` method.
+  Map<String, dynamic> toJson() => _$ItemToJson(this);
+
+  @JsonKey(name: 'id')
+  final int? id;
+
+  @JsonKey(name: 'first_name')
+  final String? name;
+
+  @JsonKey(name: 'is_required')
+  final bool? isRequired;
+
+  Item(this.id, this.name, this.isRequired);
+}

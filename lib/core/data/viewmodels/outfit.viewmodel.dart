@@ -1,0 +1,271 @@
+import 'dart:math';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/models/item.dart';
+import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
+
+///
+/// [OutfitViewModel]
+///
+class OutfitViewModel extends BlockableViewModel {
+  ///
+  /// Constructor
+  ///
+  OutfitViewModel() {
+    user = authenticationService.user;
+  }
+
+  final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
+  final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
+
+  AuthenticationService authenticationService =
+      AuthenticationService.injected();
+
+  ///
+  User? user;
+
+  // For animations
+  AnimationInfo? currentAnimation;
+
+  // Private fields
+  int? _selectedCategory;
+  final List<Wardrobe> _selectedItems = [];
+  final Map<int, GlobalKey> _itemKeys = {};
+  final GlobalKey _centralAreaKey = GlobalKey();
+
+  // ✅ Public getters
+  int? get selectedCategory => _selectedCategory;
+
+  List<Wardrobe> get selectedItems => _selectedItems;
+
+  Map<int, GlobalKey> get itemKeys => _itemKeys;
+
+  GlobalKey get centralAreaKey => _centralAreaKey;
+
+  ///
+  /// Build this ViewModel
+  ///
+  static ChangeNotifierProxyProvider<AuthState, OutfitViewModel>
+  buildWithProvider({
+    required Widget Function(BuildContext context, Widget? child)? builder,
+    Widget? child,
+  }) {
+    return ChangeNotifierProxyProvider<AuthState, OutfitViewModel>(
+      create: (BuildContext context) => OutfitViewModel()..getCategories(),
+      update: (_, AuthState state, OutfitViewModel? previous) =>
+          previous!..update(state),
+      builder: builder,
+      lazy: false,
+      child: child,
+    );
+  }
+
+  ///
+  /// Provide a built ViewModel
+  ///
+  static OutfitViewModel provide(BuildContext context, {bool listen = true}) {
+    return Provider.of<OutfitViewModel>(context, listen: listen);
+  }
+
+  ///
+  void update(AuthState state) async {
+    user = state.user;
+    notifyListeners();
+  }
+
+  final GlobalKey<ScaffoldMessengerState> scaffoldKey =
+      GlobalKey<ScaffoldMessengerState>();
+
+  void handleLogout(BuildContext context) async {
+    await AuthenticationService.injected().logout(context, (p0) {
+      if (p0) NavigationHelper.navigateToLogin(context);
+    });
+  }
+
+  List<Item> categories = <Item>[];
+
+  void getCategories() async {
+    toggleBlocking(block: true, notify: true);
+    try {
+      final response = await _categoriesEndpoint.categories();
+      categories = response.manyData(Item.fromJson) ?? [];
+
+      /**
+       * add items based on category
+       */
+      for (var e in categories) {
+        clothingData[e.id!] = [];
+      }
+
+      /**
+       * first category selected by default
+       */
+      _selectedCategory = clothingData.keys.first;
+    } on DioException catch (e) {
+    } catch (e) {
+    } finally {
+      toggleBlocking(block: false, notify: true);
+    }
+
+    if (_selectedCategory != null) {
+      await fetchItemsByCategory(_selectedCategory!);
+    }
+  }
+
+  final Map<int, List<Wardrobe>> clothingData = <int, List<Wardrobe>>{};
+
+  // Method to handle category selection
+  void onCategorySelected(int category) async {
+    _selectedCategory = category;
+    notifyListeners();
+
+    await fetchItemsByCategory(category);
+  }
+
+  // Method to handle item selection/deselection
+  void onItemTapped(Wardrobe item) {
+    if (_selectedItems.any((selected) => selected.id == item.id)) {
+      _selectedItems.removeWhere((selected) => selected.id == item.id);
+    } else {
+      _startFlyAnimation(item);
+    }
+    notifyListeners();
+  }
+
+  void _startFlyAnimation(Wardrobe item) {
+    final RenderBox? startBox =
+        _itemKeys[item.id]?.currentContext?.findRenderObject() as RenderBox?;
+    final RenderBox? centralBox =
+        _centralAreaKey.currentContext?.findRenderObject() as RenderBox?;
+
+    if (startBox == null || centralBox == null) return;
+
+    final startPosition = startBox.localToGlobal(Offset.zero);
+    final centralPosition = centralBox.localToGlobal(Offset.zero);
+    final centralSize = centralBox.size;
+
+    final startRect = Rect.fromLTWH(
+      startPosition.dx,
+      startPosition.dy,
+      startBox.size.width,
+      startBox.size.height,
+    );
+
+    // Calculate final position in the orbit
+    final double radius = 130.0;
+    final int count = _selectedItems.length + 1;
+    final double angle = (2 * pi * (_selectedItems.length)) / count;
+    final double endX =
+        centralPosition.dx +
+        (centralSize.width / 2) -
+        35 +
+        (radius * cos(angle));
+    final double endY =
+        centralPosition.dy +
+        (centralSize.height / 2) -
+        35 +
+        (radius * sin(angle));
+
+    final endRect = Rect.fromLTWH(endX, endY, 70, 70);
+
+    /**
+     * Update item and notify
+     */
+    currentAnimation = AnimationInfo(
+      item: item,
+      startRect: startRect,
+      endRect: endRect,
+    );
+    // Temporarily add item to calculate its end position correctly
+    _selectedItems.add(item);
+    notifyListeners();
+
+    // After animation, clear the animation object
+    Future.delayed(const Duration(milliseconds: 500), () {
+      currentAnimation = null;
+      notifyListeners();
+    });
+  }
+
+  Future<void> fetchItemsByCategory(int selectedCategory) async {
+    toggleBlocking(block: true, notify: true);
+    try {
+      final response = await _addItemEndpoint.getItems(selectedCategory);
+      final wardrobeItems = response.manyData(Wardrobe.fromJson) ?? [];
+
+      /**
+       * add items based on category
+       */
+      clothingData[selectedCategory] = wardrobeItems;
+    } on DioException catch (e) {
+    } catch (e) {
+    } finally {
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  void generateOutfit(BuildContext context) async {
+
+  }
+}
+
+// A helper class to hold information for the animation
+class AnimationInfo {
+  final Wardrobe item;
+  final Rect startRect;
+  final Rect endRect;
+
+  AnimationInfo({
+    required this.item,
+    required this.startRect,
+    required this.endRect,
+  });
+}
+
+class DottedCirclePainter extends CustomPainter {
+  final Color color;
+  final double strokeWidth;
+  final double gap;
+
+  DottedCirclePainter({
+    this.color = Colors.red,
+    this.strokeWidth = 1,
+    this.gap = 6,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+
+    final double radius = size.width / 2;
+    const double dashLength = 6;
+    double circum = 2 * pi * radius;
+    double dashCount = circum / (dashLength + gap);
+
+    for (int i = 0; i < dashCount; i++) {
+      double startAngle = (i * (dashLength + gap)) / radius;
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(radius, radius), radius: radius),
+        startAngle,
+        dashLength / radius,
+        false,
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}

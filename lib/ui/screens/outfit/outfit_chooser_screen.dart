@@ -1,204 +1,299 @@
 // lib/outfit_builder_screen.dart
 
-import 'package:auto_route/annotations.dart';
+import 'dart:math' show cos, pi, sin;
+
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:wardrobe_flutter/core/data/clothing_data.dart';
-import 'dart:math';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/outfit.viewmodel.dart';
 
 @RoutePage()
-class OutfitChooserScreen extends StatefulWidget {
+class OutfitChooserScreen extends StatelessWidget {
   const OutfitChooserScreen({super.key});
 
   @override
-  State<OutfitChooserScreen> createState() => _OutfitChooserScreenState();
+  Widget build(BuildContext context) {
+    return OutfitViewModel.buildWithProvider(
+      builder: (_, _) {
+        return _Outfit();
+      },
+    );
+  }
 }
 
-class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
-  // State variables
-  String _selectedCategory = 'Tops';
-  final List<ClothingItem> _selectedItems = [];
-
-  // For animations
-  final Map<String, GlobalKey> _itemKeys = {};
-  final GlobalKey _centralAreaKey = GlobalKey();
-  AnimationInfo? _currentAnimation;
-
-  // Method to handle category selection
-  void _onCategorySelected(String category) {
-    setState(() {
-      _selectedCategory = category;
-    });
-  }
-
-  // Method to handle item selection/deselection
-  void _onItemTapped(ClothingItem item) {
-    setState(() {
-      if (_selectedItems.any((selected) => selected.id == item.id)) {
-        _selectedItems.removeWhere((selected) => selected.id == item.id);
-      } else {
-        _startFlyAnimation(item);
-      }
-    });
-  }
-
-  void _startFlyAnimation(ClothingItem item) {
-    final RenderBox? startBox = _itemKeys[item.id]?.currentContext?.findRenderObject() as RenderBox?;
-    final RenderBox? centralBox = _centralAreaKey.currentContext?.findRenderObject() as RenderBox?;
-
-    if (startBox == null || centralBox == null) return;
-
-    final startPosition = startBox.localToGlobal(Offset.zero);
-    final centralPosition = centralBox.localToGlobal(Offset.zero);
-    final centralSize = centralBox.size;
-
-    final startRect = Rect.fromLTWH(startPosition.dx, startPosition.dy, startBox.size.width, startBox.size.height);
-
-    // Calculate final position in the orbit
-    final double radius = 130.0;
-    final int count = _selectedItems.length + 1;
-    final double angle = (2 * pi * (_selectedItems.length)) / count;
-    final double endX = centralPosition.dx + (centralSize.width / 2) - 35 + (radius * cos(angle));
-    final double endY = centralPosition.dy + (centralSize.height / 2) - 35 + (radius * sin(angle));
-
-    final endRect = Rect.fromLTWH(endX, endY, 70, 70);
-
-    setState(() {
-      _currentAnimation = AnimationInfo(item: item, startRect: startRect, endRect: endRect);
-      // Temporarily add item to calculate its end position correctly
-      _selectedItems.add(item);
-    });
-
-    // After animation, clear the animation object
-    Future.delayed(const Duration(milliseconds: 500), () {
-      setState(() {
-        _currentAnimation = null;
-      });
-    });
-  }
-
+class _Outfit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final List<ClothingItem> currentList = clothingData[_selectedCategory] ?? [];
-    _itemKeys.clear();
-    for (var item in currentList) {
-      _itemKeys[item.id] = GlobalKey();
-    }
+    OutfitViewModel model = OutfitViewModel.provide(context);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF0F0F8),
+
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => AutoRouter.of(context).maybePop(),
+        ),
+        centerTitle: true,
+        title: Text(
+          'Style Generator',
+          style: TextStyle(
+            fontSize: 20.0,
+            color: Color(0xFF3B2E2E),
+            fontWeight: FontWeight.normal,
+            fontFamily: 'PlaywriteUSTrad',
+          ),
+        ),
+      ),
+
       body: Stack(
         children: [
           SafeArea(
             child: Column(
               children: [
-                _buildCategorySelector(),
-                Expanded(child: _buildCentralDisplayArea()),
-                _buildItemList(currentList),
+                if (model.categories.isNotEmpty) _Category(),
+
+                if (model.clothingData.isNotEmpty)
+                  Expanded(child: _CentralDisplayArea()),
+
+                if (model.clothingData.isNotEmpty) _WardrobeItem(),
+
+                const SizedBox(height: 64),
               ],
             ),
           ),
+
+          // Stick CreditSection to bottom
+          Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
+
           // This widget handles the flying animation on top of the UI
-          if (_currentAnimation != null) _buildFlyingItem(),
+          if (model.currentAnimation != null) _FlyingItem(),
         ],
       ),
     );
   }
+}
 
-  Widget _buildCategorySelector() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: clothingData.keys.map((category) {
-          final isSelected = category == _selectedCategory;
+class _Category extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    OutfitViewModel model = OutfitViewModel.provide(context);
+
+    return SizedBox(
+      height: 72,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        primary: false,
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
+        itemCount: model.clothingData.keys.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        // space between pills
+        itemBuilder: (context, index) {
+          final category = model.clothingData.keys.elementAt(index);
+          final isSelected = category == model.selectedCategory;
+
           return GestureDetector(
-            onTap: () => _onCategorySelected(category),
+            onTap: () => model.onCategorySelected(category),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFF6A67E8) : Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: [
-                  if (isSelected) BoxShadow(
-                    color: const Color(0xFF6A67E8).withOpacity(0.5),
-                    blurRadius: 10, offset: const Offset(0, 4),
-                  ),
-                ],
+                color: isSelected
+                    ? const Color(0xFFF5C587) // filled background
+                    : Colors.transparent, // no fill
+                borderRadius: BorderRadius.circular(30), // pill shape
+                border: isSelected
+                    ? null
+                    : Border.all(
+                        color: const Color(0xFF8D8181), // stroke color
+                        width: 1.2,
+                      ),
               ),
-              child: Text(
-                category,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : Colors.black54,
-                  fontWeight: FontWeight.bold,
+              alignment: Alignment.center,
+              child: Center(
+                child: Text(
+                  model.categories.firstWhere((e) => e.id == category).name ??
+                      '',
+                  style: TextStyle(
+                    color: isSelected
+                        ? const Color(0xFF3B2E2E) // dark text when selected
+                        : const Color(0xFF8D8181),
+                    fontWeight: FontWeight.normal,
+                    fontSize: 15.0,
+                    fontFamily: 'PlaywriteUSModern',
+                  ),
                 ),
               ),
             ),
           );
-        }).toList(),
+        },
       ),
     );
   }
+}
 
-  Widget _buildCentralDisplayArea() {
+class _CentralDisplayArea extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    OutfitViewModel model = OutfitViewModel.provide(context);
+
+    final double centerSize = 160; // Central circle size
+    final double orbitRadius = 180; // Orbit guide circle
+
+    // ✅ Check if a top or bottom item exists
+    bool hasEssential = model.selectedItems.any(
+      (item) => item.category?.isRequired == true,
+    );
+
     return Padding(
-      padding: const EdgeInsets.all(32.0),
+      padding: const EdgeInsets.all(16.0),
       child: AspectRatio(
         aspectRatio: 1.0,
         child: Stack(
-          key: _centralAreaKey,
+          key: model.centralAreaKey,
           alignment: Alignment.center,
           children: [
-            Container(
-              width: 150, height: 150,
-              decoration: BoxDecoration(
-                color: const Color(0xFF6A67E8), shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(color: const Color(0xFF6A67E8).withOpacity(0.6), blurRadius: 20, spreadRadius: 5)
-                ],
+            // Dotted orbit guide circle
+            CustomPaint(
+              size: Size(
+                orbitRadius + (orbitRadius / 2),
+                orbitRadius + (orbitRadius / 2),
               ),
-              child: const Center(
-                child: Text('Generate\nOutfit ✨', textAlign: TextAlign.center, style: TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18,
-                )),
+              painter: DottedCirclePainter(
+                color: Colors.grey.shade400,
+                strokeWidth: 1.2,
+                gap: 6,
               ),
             ),
-            if (_selectedItems.isEmpty && _currentAnimation == null)
-              Image.network('https://i.imgur.com/uLSHwD5.png', color: Colors.grey.shade400, width: 70)
-            else ..._buildOrbitingItems(),
+
+            // ✅ Conditional display
+            if (hasEssential) ...[
+              // Central Generate Outfit button
+              GestureDetector(
+                onTap: () {
+                  model.generateOutfit(context);
+                }, // your handler
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.9, end: 1.05),
+                  duration: const Duration(seconds: 1),
+                  curve: Curves.easeInOut,
+                  builder: (context, scale, child) {
+                    return Transform.scale(scale: scale, child: child);
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    width: centerSize,
+                    height: centerSize,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFF5C587),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0xFFF5C587),
+                          blurRadius: 20,
+                          spreadRadius: 5,
+                        ),
+                      ],
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'Generate\nOutfit',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          color: Colors.black,
+                          fontWeight: FontWeight.normal,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ] else ...[
+              // ⚡ Animated "Pick items to begin!"
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.8, end: 1.2),
+                duration: const Duration(seconds: 1),
+                curve: Curves.easeInOut,
+                builder: (context, scale, child) {
+                  return Transform.scale(scale: scale, child: child);
+                },
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.touch_app,
+                      color: Colors.grey.shade500,
+                      size: 32,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      "Pick items to begin!",
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+
+            // Dynamic orbiting items
+            ..._buildOrbitingItems(model),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _buildOrbitingItems() {
+  List<Widget> _buildOrbitingItems(OutfitViewModel model) {
     final List<Widget> orbitingItems = [];
-    final double radius = 130.0;
-    final int count = _selectedItems.length;
+    final double radius = 140.0;
+    final int count = model.selectedItems.length;
 
     for (int i = 0; i < count; i++) {
       final double angle = (2 * pi * i) / count;
       final double x = radius * cos(angle);
       final double y = radius * sin(angle);
-      final item = _selectedItems[i];
+      final item = model.selectedItems[i];
 
-      bool isAnimatingItem = _currentAnimation?.item.id == item.id;
+      bool isAnimatingItem = model.currentAnimation?.item.id == item.id;
 
       orbitingItems.add(
         Transform.translate(
           offset: Offset(x, y),
           child: AnimatedOpacity(
             duration: const Duration(milliseconds: 200),
-            opacity: isAnimatingItem ? 0.0 : 1.0, // Hide item while it's flying
+            opacity: isAnimatingItem ? 0.0 : 1.0,
+            // Hide item while it's flying
             child: Container(
-              width: 70, height: 70, padding: const EdgeInsets.all(5),
+              width: 64,
+              height: 64,
+              padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                  color: Colors.white, shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 4))]
+                color: Colors.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
-              child: ClipOval(child: Image.network(item.imageUrl, fit: BoxFit.contain)),
+              child: ClipOval(
+                child: Image.network(
+                  item.images?.thumb ?? '',
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
         ),
@@ -206,11 +301,30 @@ class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
     }
     return orbitingItems;
   }
+}
 
-  // ##### WIDGET UPDATED HERE #####
-  Widget _buildItemList(List<ClothingItem> items) {
+class _WardrobeItem extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    OutfitViewModel model = OutfitViewModel.provide(context);
+
+    final items = model.clothingData[model.selectedCategory] ?? [];
+
+    model.itemKeys.clear();
+    for (Wardrobe item in items) {
+      model.itemKeys[item.id!] = GlobalKey();
+    }
+
+    // Define border colors (cycle through or based on index)
+    final List<Color> borderColors = [
+      Colors.orange,
+      Colors.blue,
+      Colors.pink,
+      Colors.green,
+    ];
+
     return Container(
-      height: 140, // Adjusted height for circles
+      height: 140,
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -218,50 +332,51 @@ class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
         itemCount: items.length,
         itemBuilder: (context, index) {
           final item = items[index];
-          final isSelected = _selectedItems.any((selected) => selected.id == item.id);
+          final isSelected = model.selectedItems.any(
+            (selected) => selected.id == item.id,
+          );
+
+          final borderColor = borderColors[index % borderColors.length];
 
           return TweenAnimationBuilder<double>(
-            key: _itemKeys[item.id],
+            key: model.itemKeys[item.id],
             tween: Tween(begin: 1.0, end: isSelected ? 0.95 : 1.0),
             duration: const Duration(milliseconds: 200),
             builder: (context, scale, child) {
-              return Transform.scale(
-                scale: scale,
-                child: child,
-              );
+              return Transform.scale(scale: scale, child: child);
             },
             child: GestureDetector(
-              onTap: () => _onItemTapped(item),
+              onTap: () => model.onItemTapped(item),
               child: Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
                 children: [
-                  // Main circular container for the item
+                  // Circular container with colored border
                   Container(
-                    width: 120,
-                    height: 120, // Make height equal to width for a circle
+                    width: 96,
+                    height: 96,
                     margin: const EdgeInsets.symmetric(horizontal: 8),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      shape: BoxShape.circle, // Use circle shape
-                      border: isSelected
-                          ? Border.all(color: Colors.green.shade400, width: 3)
-                          : null,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: borderColor,
+                        width: 4, // Thicker border like in your screenshot
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
+                          color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 5),
-                        )
+                        ),
                       ],
                     ),
-                    child: ClipOval( // Clip the image to an oval (circle)
+                    child: ClipOval(
                       child: Padding(
-                        padding: const EdgeInsets.all(5.0), // Optional padding inside the circle
+                        padding: const EdgeInsets.all(8.0),
                         child: Image.network(
-                          item.imageUrl,
+                          item.images?.thumb ?? '',
                           fit: BoxFit.contain,
-                          // Error builder for image loading issues
                           errorBuilder: (context, error, stackTrace) {
                             return const Icon(Icons.error, color: Colors.red);
                           },
@@ -269,17 +384,24 @@ class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
                       ),
                     ),
                   ),
-                  // Checkmark icon for selected items
+
+                  // ✅ Checkmark for selected items
                   if (isSelected)
                     Positioned(
-                      top: 0,
-                      right: 0,
+                      top: 4,
+                      right: 4,
                       child: Container(
                         padding: const EdgeInsets.all(4),
                         decoration: const BoxDecoration(
-                            color: Colors.green, shape: BoxShape.circle),
-                        child:
-                        const Icon(Icons.check, color: Colors.white, size: 16),
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.check_circle,
+                          color: borderColor,
+                          // ✅ Checkmark matches border color
+                          size: 20,
+                        ),
                       ),
                     ),
                 ],
@@ -290,26 +412,39 @@ class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
       ),
     );
   }
+}
 
-  Widget _buildFlyingItem() {
+class _FlyingItem extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    OutfitViewModel model = OutfitViewModel.provide(context);
+
     return TweenAnimationBuilder<Rect?>(
       duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOutCubic,
-      tween: RectTween(begin: _currentAnimation!.startRect, end: _currentAnimation!.endRect),
+      tween: RectTween(
+        begin: model.currentAnimation!.startRect,
+        end: model.currentAnimation!.endRect,
+      ),
       builder: (context, rect, child) {
         if (rect == null) return const SizedBox.shrink();
         return Positioned(
-          top: rect.top, left: rect.left,
-          width: rect.width, height: rect.height,
+          top: rect.top,
+          left: rect.left,
+          width: rect.width,
+          height: rect.height,
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              // Animate border radius from circle to circle
+              color:
+                  Colors.white, // Animate border radius from circle to circle
               borderRadius: BorderRadius.circular(16),
             ),
             child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.network(_currentAnimation!.item.imageUrl, fit: BoxFit.cover)
+              borderRadius: BorderRadius.circular(16),
+              child: Image.network(
+                model.currentAnimation?.item.images?.thumb ?? '',
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         );
@@ -318,11 +453,41 @@ class _OutfitChooserScreenState extends State<OutfitChooserScreen> {
   }
 }
 
-// A helper class to hold information for the animation
-class AnimationInfo {
-  final ClothingItem item;
-  final Rect startRect;
-  final Rect endRect;
-
-  AnimationInfo({required this.item, required this.startRect, required this.endRect});
+class _CreditSection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF9CF4B5), Color(0xFFF5C587)], // green → orange
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(30), // pill shape
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'Credits Left',
+            style: const TextStyle(
+              fontSize: 16,
+              color: Color(0xFF3B2E2E),
+              fontFamily: 'PlaywriteUSModern',
+            ),
+          ),
+          Text(
+            '32', // you can replace with dynamic value from model
+            style: const TextStyle(
+              fontSize: 16,
+              color: Color(0xFF3B2E2E),
+              fontFamily: 'PlaywriteUSModern',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

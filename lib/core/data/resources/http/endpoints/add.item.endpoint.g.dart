@@ -160,9 +160,14 @@ class _AddItemEndpoint implements AddItemEndpoint {
   }
 
   @override
-  Future<DataResponse> getItems({int page = 1, int perPage = 5}) async {
+  Future<DataResponse> getItems(
+    int categoryId, {
+    int page = 1,
+    int perPage = 15,
+  }) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{
+      r'category_id': categoryId,
       r'page': page,
       r'per_page': perPage,
     };
