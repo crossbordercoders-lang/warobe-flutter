@@ -4,6 +4,7 @@ import 'dart:math' show cos, pi, sin;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.viewmodel.dart';
 
@@ -70,6 +71,19 @@ class _Outfit extends StatelessWidget {
 
           // This widget handles the flying animation on top of the UI
           if (model.currentAnimation != null) _FlyingItem(),
+
+          if (model.isCreatingOutfit)
+            SizedBox(
+              width: double.infinity,
+              height: double.infinity,
+              child: Center(
+                child: Lottie.asset(
+                  'assets/lottie/sewing.json',
+                  fit: BoxFit.contain,
+                  repeat: true,
+                ),
+              ),
+            ),
         ],
       ),
     );
