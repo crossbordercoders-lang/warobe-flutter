@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/profile.viewmodel.dart';
 
 @RoutePage()
@@ -85,6 +86,13 @@ class _Profile extends StatelessWidget {
 
             /// Menu Items
             _buildMenuItem(Icons.lock_clock_outlined, "Update Password"),
+            _buildMenuItem(
+              Icons.wallet_outlined,
+              "My Credits",
+              onTap: () {
+                context.router.push(MyCreditsRoute());
+              },
+            ),
             _buildMenuItem(Icons.notifications_none, "Notifications"),
             _buildMenuItem(Icons.shield_outlined, "Privacy"),
             _buildMenuItem(Icons.help_outline, "Help"),
