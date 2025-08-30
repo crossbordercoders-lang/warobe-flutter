@@ -84,12 +84,12 @@ class _Profile extends StatelessWidget {
             const SizedBox(height: 24),
 
             /// Menu Items
-            _buildMenuItem(Icons.lock_outline, "Update Password"),
+            _buildMenuItem(Icons.lock_clock_outlined, "Update Password"),
             _buildMenuItem(Icons.notifications_none, "Notifications"),
-            _buildMenuItem(Icons.settings_outlined, "Preferences"),
             _buildMenuItem(Icons.shield_outlined, "Privacy"),
             _buildMenuItem(Icons.help_outline, "Help"),
             _buildMenuItem(Icons.info_outline, "About"),
+            _buildMenuItem(Icons.delete_outlined, "Delete Account"),
 
             const Spacer(),
 
@@ -97,7 +97,9 @@ class _Profile extends StatelessWidget {
             if (model.appVersion.isNotEmpty)
               Text(
                 "App Version: ${model.appVersion}",
-                style: const TextStyle(color: Colors.grey),
+                style: const TextStyle(color: Colors.grey, fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: "PlaywriteUSModern"),
               ),
 
             const Spacer(),
@@ -118,7 +120,7 @@ class _Profile extends StatelessWidget {
                 child: const Text(
                   "Logout",
                   style: TextStyle(
-                    fontFamily: "PlaywriteUSTrad",
+                    fontFamily: "PlaywriteUSModern",
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
