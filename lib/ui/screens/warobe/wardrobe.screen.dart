@@ -14,6 +14,11 @@ class WardrobeScreen extends StatelessWidget {
       {"title": "Classic Elegance", "image": "https://cdn.pixabay.com/photo/2021/03/26/11/40/fashion-6125689_960_720.jpg"},
       {"title": "Retro Glam", "image": "https://cdn.pixabay.com/photo/2020/08/04/13/47/woman-5462895_1280.jpg"},
       {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2015/07/09/00/29/woman-837156_1280.jpg"},
+      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2023/12/23/22/15/teen-photo-8466399_1280.jpg"},
+      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2017/03/01/19/34/man-2109428_1280.jpg"},
+      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2022/08/22/11/04/skate-7403432_1280.jpg"},
+      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2025/03/03/13/49/little-girl-9444205_1280.jpg"},
+      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2015/04/24/20/58/girl-738303_1280.jpg"},
     ];
 
     return Scaffold(
