@@ -132,12 +132,23 @@ class OutfitViewModel extends BlockableViewModel {
   }
 
   // Method to handle item selection/deselection
-  void onItemTapped(Wardrobe item) {
+  void onItemTapped(Wardrobe item, BuildContext context) {
     if (_selectedItems.any((selected) => selected.id == item.id)) {
       _selectedItems.removeWhere((selected) => selected.id == item.id);
     } else {
-      _startFlyAnimation(item);
+      if (_selectedItems.length < 10) {
+        _startFlyAnimation(item);
+      } else {
+        // ⚡ show feedback (e.g. Snackbar / Toast)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("You can select up to 10 items only."),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
     }
+
     notifyListeners();
   }
 
@@ -213,8 +224,28 @@ class OutfitViewModel extends BlockableViewModel {
     }
   }
 
-  void generateOutfit(BuildContext context) async {
+  void generateOutfit(BuildContext context) async {}
 
+  bool getEssential() {
+    // Get required category IDs
+    final requiredCategoryIds = categories
+        .where((cat) => cat.isRequired == true)
+        .map((cat) => cat.id)
+        .whereType<int>()
+        .toList();
+
+    // Get selected category IDs
+    final selectedCategoryIds = selectedItems
+        .map((item) => item.category?.id)
+        .whereType<int>()
+        .toSet();
+
+    // Check if all required category IDs are in selected
+    final allRequiredSelected = requiredCategoryIds.every(
+      (reqId) => selectedCategoryIds.contains(reqId),
+    );
+
+    return allRequiredSelected;
   }
 }
 

@@ -145,9 +145,7 @@ class _CentralDisplayArea extends StatelessWidget {
     final double orbitRadius = 180; // Orbit guide circle
 
     // ✅ Check if a top or bottom item exists
-    bool hasEssential = model.selectedItems.any(
-      (item) => item.category?.isRequired == true,
-    );
+    bool hasEssential = model.getEssential();
 
     return Padding(
       padding: const EdgeInsets.all(16.0),
@@ -346,7 +344,7 @@ class _WardrobeItem extends StatelessWidget {
               return Transform.scale(scale: scale, child: child);
             },
             child: GestureDetector(
-              onTap: () => model.onItemTapped(item),
+              onTap: () => model.onItemTapped(item, context),
               child: Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
