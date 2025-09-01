@@ -118,7 +118,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
   }
 
   @override
-  Future<DataResponse> getOutfits({int page = 1, int perPage = 5}) async {
+  Future<DataResponse> getOutfits({int page = 1, int perPage = 15}) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{
       r'page': page,

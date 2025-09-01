@@ -30,6 +30,8 @@ class OutfitListViewModel extends BlockableViewModel {
   ///
   User? user;
 
+  ScrollController scrollController = ScrollController();
+
   ///
   /// Build this ViewModel
   ///
@@ -39,8 +41,9 @@ class OutfitListViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitListViewModel>(
-      create: (BuildContext context) =>
-          OutfitListViewModel()..getOutfits(context),
+      create: (BuildContext context) => OutfitListViewModel()
+        ..init(context)
+        ..getOutfits(context),
       update: (_, AuthState state, OutfitListViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -65,22 +68,24 @@ class OutfitListViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  final GlobalKey<ScaffoldMessengerState> scaffoldKey =
-      GlobalKey<ScaffoldMessengerState>();
-
-  void handleLogout(BuildContext context) async {
-    await AuthenticationService.injected().logout(context, (p0) {
-      if (p0) NavigationHelper.navigateToLogin(context);
-    });
-  }
-
   List<Outfit> outfits = <Outfit>[];
 
+  var totalPage = 1;
+
+  var currentPage = 1;
+
+  var loading = false;
+
   void getOutfits(BuildContext context) async {
+    totalPage = 1;
+    currentPage = 1;
+
     toggleBlocking(block: true, notify: true);
     try {
-      final response = await _outfitEndpoint.getOutfits();
+      outfits.clear();
+      final response = await _outfitEndpoint.getOutfits(page: currentPage);
       outfits = response.manyData(Outfit.fromJson) ?? [];
+      totalPage = response.meta?.pagination.totalPages ?? 1;
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(
@@ -89,7 +94,44 @@ class OutfitListViewModel extends BlockableViewModel {
       }
     } catch (e) {
     } finally {
+      loading = false;
       toggleBlocking(block: false, notify: true);
     }
+  }
+
+  init(BuildContext context) {
+    scrollController.addListener(() {
+      if (scrollController.position.pixels >=
+          scrollController.position.maxScrollExtent - 200) {
+        if (!loading && currentPage < totalPage) {
+          loading = true;
+          currentPage++;
+          loadMore(context);
+        }
+      }
+    });
+  }
+
+  void loadMore(BuildContext context) async {
+    toggleBlocking(block: true, notify: true);
+    try {
+      final response = await _outfitEndpoint.getOutfits(page: currentPage);
+      outfits.addAll(response.manyData(Outfit.fromJson) ?? []);
+      totalPage = response.meta?.pagination.totalPages ?? 1;
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } catch (e) {
+    } finally {
+      loading = false;
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  void navigateToDetail(BuildContext context, Outfit outfit) {
+    NavigationHelper.navigateToOutfit(context, outfit);
   }
 }

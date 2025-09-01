@@ -10,7 +10,7 @@ import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/outfit/outfit.builder.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';

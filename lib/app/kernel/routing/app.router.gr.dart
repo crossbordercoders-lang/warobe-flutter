@@ -189,22 +189,6 @@ class OnBoardingRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [OutfitBuilderScreen]
-class OutfitBuilderRoute extends PageRouteInfo<void> {
-  const OutfitBuilderRoute({List<PageRouteInfo>? children})
-    : super(OutfitBuilderRoute.name, initialChildren: children);
-
-  static const String name = 'OutfitBuilderRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const OutfitBuilderScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [OutfitChooserScreen]
 class OutfitChooserRoute extends PageRouteInfo<void> {
   const OutfitChooserRoute({List<PageRouteInfo>? children})
@@ -324,6 +308,22 @@ class SignupRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SignupScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [WardrobeScreen]
+class WardrobeRoute extends PageRouteInfo<void> {
+  const WardrobeRoute({List<PageRouteInfo>? children})
+    : super(WardrobeRoute.name, initialChildren: children);
+
+  static const String name = 'WardrobeRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const WardrobeScreen();
     },
   );
 }

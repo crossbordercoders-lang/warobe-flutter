@@ -44,6 +44,6 @@ abstract class OutfitEndpoint {
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> getOutfits({
     @Query('page') int page = 1,
-    @Query('per_page') int perPage = 5,
+    @Query('per_page') int perPage = 15,
   });
 }

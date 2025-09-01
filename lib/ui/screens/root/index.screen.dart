@@ -28,7 +28,7 @@ class RootScreenBody extends StatelessWidget {
     return AutoTabsScaffold(
       routes: const [
         HomeRoute(),
-        AddItemRoute(),
+        WardrobeRoute(),
         MyOutfitRoute(),
         ProfileRoute(),
       ],
