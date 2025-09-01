@@ -2,15 +2,16 @@
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/addItem.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit.builder.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
-import 'package:wardrobe_flutter/ui/screens/profile/mycredits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
@@ -18,7 +19,6 @@ import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/warobe/wardrobe.screen.dart';
-import 'app.guard.dart';
 
 part 'app.router.gr.dart';
 
@@ -41,17 +41,16 @@ class AppRouter extends RootStackRouter {
       children: [
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
         AutoRoute(page: AddItemRoute.page, path: 'add-item'),
-        AutoRoute(page: WardrobeRoute.page, path: 'wardrobe'),
+        AutoRoute(page: MyOutfitRoute.page, path: 'my-outfits'),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
     AdaptiveRoute(page: SetupRoute.page, path: '/setup-screen'),
     AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
     AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
-    AdaptiveRoute(page: MyCreditsRoute.page, path: '/mycredits-screen'),
     AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
     AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
-    AdaptiveRoute(page: OutfitBuilderRoute.page, path: '/image-builder'),
+    AdaptiveRoute(page: OutfitRoute.page, path: '/outfit-detail'),
   ];
 }

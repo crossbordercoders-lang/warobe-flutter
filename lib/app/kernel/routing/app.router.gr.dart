@@ -157,17 +157,17 @@ class LandingRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [MyCreditsScreen]
-class MyCreditsRoute extends PageRouteInfo<void> {
-  const MyCreditsRoute({List<PageRouteInfo>? children})
-    : super(MyCreditsRoute.name, initialChildren: children);
+/// [MyOutfitScreen]
+class MyOutfitRoute extends PageRouteInfo<void> {
+  const MyOutfitRoute({List<PageRouteInfo>? children})
+    : super(MyOutfitRoute.name, initialChildren: children);
 
-  static const String name = 'MyCreditsRoute';
+  static const String name = 'MyOutfitRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const MyCreditsScreen();
+      return const MyOutfitScreen();
     },
   );
 }
@@ -218,6 +218,50 @@ class OutfitChooserRoute extends PageRouteInfo<void> {
       return const OutfitChooserScreen();
     },
   );
+}
+
+/// generated route for
+/// [OutfitScreen]
+class OutfitRoute extends PageRouteInfo<OutfitRouteArgs> {
+  OutfitRoute({Key? key, required Outfit? data, List<PageRouteInfo>? children})
+    : super(
+        OutfitRoute.name,
+        args: OutfitRouteArgs(key: key, data: data),
+        initialChildren: children,
+      );
+
+  static const String name = 'OutfitRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<OutfitRouteArgs>();
+      return OutfitScreen(key: args.key, data: args.data);
+    },
+  );
+}
+
+class OutfitRouteArgs {
+  const OutfitRouteArgs({this.key, required this.data});
+
+  final Key? key;
+
+  final Outfit? data;
+
+  @override
+  String toString() {
+    return 'OutfitRouteArgs{key: $key, data: $data}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! OutfitRouteArgs) return false;
+    return key == other.key && data == other.data;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ data.hashCode;
 }
 
 /// generated route for
@@ -280,22 +324,6 @@ class SignupRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SignupScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [WardrobeScreen]
-class WardrobeRoute extends PageRouteInfo<void> {
-  const WardrobeRoute({List<PageRouteInfo>? children})
-    : super(WardrobeRoute.name, initialChildren: children);
-
-  static const String name = 'WardrobeRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const WardrobeScreen();
     },
   );
 }

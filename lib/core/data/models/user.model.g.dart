@@ -18,7 +18,8 @@ User _$UserFromJson(Map<String, dynamic> json) => User()
   ..isPhoneVerified = json['is_phone_verified'] as bool?
   ..birthYear = json['birth_year'] as String?
   ..terms = (json['terms_agree'] as num?)?.toInt()
-  ..avatar = json['avatar'] as String?;
+  ..avatar = json['avatar'] as String?
+  ..credits = (json['credits'] as num?)?.toInt();
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'id': instance.id,
@@ -36,6 +37,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'birth_year': instance.birthYear,
   'terms_agree': instance.terms,
   'avatar': instance.avatar,
+  'credits': instance.credits,
 };
 
 Json? _$JsonConverterToJson<Json, Value>(

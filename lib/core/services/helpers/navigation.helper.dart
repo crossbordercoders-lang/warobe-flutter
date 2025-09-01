@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
+import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 
 ///
 /// [NavigationHelper]
@@ -43,8 +44,12 @@ class NavigationHelper {
     context.router.root.push(AddItemRoute());
   }
 
-  static void navigateToCreateOutfit(BuildContext context) {
-    context.router.root.push(OutfitChooserRoute());
+  static Future<dynamic> navigateToCreateOutfit(BuildContext context) async {
+    return await context.router.root.push(OutfitChooserRoute());
+  }
+
+  static void navigateToOutfit(BuildContext context, Outfit outfit) {
+    context.router.root.push(OutfitRoute(data: outfit));
   }
 
   static void navigateFromNotification() {}

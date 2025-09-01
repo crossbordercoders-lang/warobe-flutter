@@ -51,4 +51,7 @@ class User {
 
   @JsonKey(name: 'avatar')
   String? avatar;
+
+  @JsonKey(name: 'credits')
+  int? credits;
 }

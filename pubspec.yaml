@@ -61,6 +61,7 @@ dependencies:
   flutter_svg: ^2.2.0
 
   floaty_nav_bar:
+  photo_view: ^0.15.0
 
 dev_dependencies:
   flutter_test:
@@ -129,14 +130,14 @@ flutter:
 
     - family: PlaywriteUSTrad
       fonts:
-          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-ExtraLight.ttf
-            weight: 200
-          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Light.ttf
-            weight: 300
-          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Regular.ttf
-            weight: 400
-          - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Thin.ttf
-            weight: 100
+        - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Light.ttf
+          weight: 300
+        - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlaywriteUSTrad/PlaywriteUSTrad-Thin.ttf
+          weight: 100
 
     - family: PlaywriteUSModern
       fonts:

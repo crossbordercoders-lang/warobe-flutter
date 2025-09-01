@@ -1,19 +1,24 @@
 import 'dart:math';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
+import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/outfit/outfit.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
+import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
 ///
 /// [OutfitViewModel]
@@ -31,7 +36,7 @@ class OutfitViewModel extends BlockableViewModel {
   final OutfitEndpoint _outfitEndpoint = OutfitEndpoint();
 
   AuthenticationService authenticationService =
-  AuthenticationService.injected();
+      AuthenticationService.injected();
 
   ///
   User? user;
@@ -67,12 +72,9 @@ class OutfitViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitViewModel>(
-      create: (BuildContext context) =>
-      OutfitViewModel()
-        ..getCategories(),
+      create: (BuildContext context) => OutfitViewModel()..getCategories(),
       update: (_, AuthState state, OutfitViewModel? previous) =>
-      previous!
-        ..update(state),
+          previous!..update(state),
       builder: builder,
       lazy: false,
       child: child,
@@ -93,7 +95,7 @@ class OutfitViewModel extends BlockableViewModel {
   }
 
   final GlobalKey<ScaffoldMessengerState> scaffoldKey =
-  GlobalKey<ScaffoldMessengerState>();
+      GlobalKey<ScaffoldMessengerState>();
 
   void handleLogout(BuildContext context) async {
     await AuthenticationService.injected().logout(context, (p0) {
@@ -120,7 +122,9 @@ class OutfitViewModel extends BlockableViewModel {
        * first category selected by default
        */
       _selectedCategory = clothingData.keys.first;
-    } on DioException catch (e) {} catch (e) {} finally {
+    } on DioException catch (e) {
+    } catch (e) {
+    } finally {
       toggleBlocking(block: false, notify: true);
     }
 
@@ -162,9 +166,9 @@ class OutfitViewModel extends BlockableViewModel {
 
   void _startFlyAnimation(Wardrobe item) {
     final RenderBox? startBox =
-    _itemKeys[item.id]?.currentContext?.findRenderObject() as RenderBox?;
+        _itemKeys[item.id]?.currentContext?.findRenderObject() as RenderBox?;
     final RenderBox? centralBox =
-    _centralAreaKey.currentContext?.findRenderObject() as RenderBox?;
+        _centralAreaKey.currentContext?.findRenderObject() as RenderBox?;
 
     if (startBox == null || centralBox == null) return;
 
@@ -185,14 +189,14 @@ class OutfitViewModel extends BlockableViewModel {
     final double angle = (2 * pi * (_selectedItems.length)) / count;
     final double endX =
         centralPosition.dx +
-            (centralSize.width / 2) -
-            35 +
-            (radius * cos(angle));
+        (centralSize.width / 2) -
+        35 +
+        (radius * cos(angle));
     final double endY =
         centralPosition.dy +
-            (centralSize.height / 2) -
-            35 +
-            (radius * sin(angle));
+        (centralSize.height / 2) -
+        35 +
+        (radius * sin(angle));
 
     final endRect = Rect.fromLTWH(endX, endY, 70, 70);
 
@@ -225,7 +229,9 @@ class OutfitViewModel extends BlockableViewModel {
        * add items based on category
        */
       clothingData[selectedCategory] = wardrobeItems;
-    } on DioException catch (e) {} catch (e) {} finally {
+    } on DioException catch (e) {
+    } catch (e) {
+    } finally {
       toggleBlocking(block: false, notify: true);
     }
   }
@@ -234,12 +240,24 @@ class OutfitViewModel extends BlockableViewModel {
     _isCreatingOutfit = true;
     notifyListeners();
 
-    final items = selectedItems.map((e) => e.id!,).toList();
+    final items = selectedItems.map((e) => e.id!).toList();
 
     try {
-      await _outfitEndpoint.outfits(
-          OutfitDTO(name: 'Formal outfit', items: items));
-    } on DioException catch (e) {} catch (e) {} finally {
+      final DataResponse response = await _outfitEndpoint.outfits(
+        OutfitDTO(name: 'Formal outfit', items: items),
+      );
+      final outfit = response.data(Outfit.fromJson);
+      if (context.mounted) {
+        AutoRouter.of(context).maybePop(outfit);
+      }
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } catch (e) {
+    } finally {
       _isCreatingOutfit = false;
       notifyListeners();
     }
@@ -261,7 +279,7 @@ class OutfitViewModel extends BlockableViewModel {
 
     // Check if all required category IDs are in selected
     final allRequiredSelected = requiredCategoryIds.every(
-          (reqId) => selectedCategoryIds.contains(reqId),
+      (reqId) => selectedCategoryIds.contains(reqId),
     );
 
     return allRequiredSelected;

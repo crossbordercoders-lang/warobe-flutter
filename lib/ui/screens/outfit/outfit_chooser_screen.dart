@@ -49,10 +49,10 @@ class _Outfit extends StatelessWidget {
         ),
       ),
 
-      body: Stack(
-        children: [
-          SafeArea(
-            child: Column(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Column(
               children: [
                 if (model.categories.isNotEmpty) _Category(),
 
@@ -64,27 +64,69 @@ class _Outfit extends StatelessWidget {
                 const SizedBox(height: 64),
               ],
             ),
-          ),
 
-          // Stick CreditSection to bottom
-          Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
+            // Stick CreditSection to bottom
+            Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
 
-          // This widget handles the flying animation on top of the UI
-          if (model.currentAnimation != null) _FlyingItem(),
+            // This widget handles the flying animation on top of the UI
+            if (model.currentAnimation != null) _FlyingItem(),
 
-          if (model.isCreatingOutfit)
-            SizedBox(
-              width: double.infinity,
-              height: double.infinity,
-              child: Center(
-                child: Lottie.asset(
-                  'assets/lottie/sewing.json',
-                  fit: BoxFit.contain,
-                  repeat: true,
+            /// --- Dimmed overlay with loader ---
+            if (model.isCreatingOutfit)
+              Positioned.fill(
+                child: Container(
+                  color: Colors.black.withValues(alpha: 0.5), // dim background
+                  child: Center(child: InstantLottie()),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class InstantLottie extends StatefulWidget {
+  const InstantLottie({super.key});
+
+  @override
+  State<InstantLottie> createState() => _InstantLottieState();
+}
+
+class _InstantLottieState extends State<InstantLottie>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    )..forward();
+    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _fade,
+      child: Container(
+        color: Colors.white,
+        child: Lottie.asset(
+          'assets/lottie/combination.json',
+          fit: BoxFit.contain,
+          repeat: true,
+          width: 180,
+          height: 180,
+        ),
       ),
     );
   }
@@ -103,7 +145,7 @@ class _Category extends StatelessWidget {
         shrinkWrap: true,
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
         itemCount: model.clothingData.keys.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
         // space between pills
         itemBuilder: (context, index) {
           final category = model.clothingData.keys.elementAt(index);
@@ -468,8 +510,15 @@ class _FlyingItem extends StatelessWidget {
 class _CreditSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    OutfitViewModel model = OutfitViewModel.provide(context);
+
     return Container(
-      margin: const EdgeInsets.all(16.0),
+      margin: const EdgeInsets.only(
+        left: 16.0,
+        top: 16.0,
+        right: 16.0,
+        bottom: 20.0,
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -491,7 +540,8 @@ class _CreditSection extends StatelessWidget {
             ),
           ),
           Text(
-            '32', // you can replace with dynamic value from model
+            '${model.user?.credits ?? 0}',
+            // you can replace with dynamic value from model
             style: const TextStyle(
               fontSize: 16,
               color: Color(0xFF3B2E2E),

@@ -3,7 +3,6 @@ import 'package:floaty_nav_bar/floaty_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
-import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
 class RootScreen extends StatelessWidget {
@@ -24,25 +23,31 @@ class RootScreenBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    MainViewModel model = MainViewModel.provide(context);
+
     return AutoTabsScaffold(
       routes: const [
         HomeRoute(),
         AddItemRoute(),
-        WardrobeRoute(),
+        MyOutfitRoute(),
         ProfileRoute(),
       ],
       bottomNavigationBuilder: (context, tabsRouter) {
         return FloatyNavBar(
           selectedTab: tabsRouter.activeIndex,
+          gap: 4,
           tabs: [
             FloatyTab(
+              margin: EdgeInsets.zero,
               selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 0,
               title: 'Home',
               titleStyle: TextStyle(
                 color: tabsRouter.activeIndex == 0
-                    ? const Color(0xFFF3B772)  // selected
+                    ? const Color(0xFFF3B772) // selected
                     : Colors.black,
+                fontFamily: "PlaywriteUSTrad",
+                fontSize: 9,
                 // unselected
               ),
               icon: Image.asset(
@@ -55,18 +60,21 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  NavigationHelper.navigateToCreateOutfit(context);
+                  model.navigateToOutfitCombination(context);
                 },
               ),
             ),
             FloatyTab(
+              margin: EdgeInsets.zero,
               selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 1,
-              title: 'My Wardrobe',
+              title: 'Wardrobe',
               titleStyle: TextStyle(
                 color: tabsRouter.activeIndex == 1
-                    ? const Color(0xFFF3B772)  // selected
-                    : Colors.black,            // unselected
+                    ? const Color(0xFFF3B772) // selected
+                    : Colors.black, // unselected
+                fontFamily: "PlaywriteUSTrad",
+                fontSize: 9,
               ),
               icon: Image.asset(
                 "assets/tabbar/add_icon.png",
@@ -78,18 +86,21 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  NavigationHelper.navigateToCreateOutfit(context);
+                  model.navigateToOutfitCombination(context);
                 },
               ),
             ),
             FloatyTab(
+              margin: EdgeInsets.zero,
               selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 2,
-              title: 'My Outfits',
+              title: 'Outfits',
               titleStyle: TextStyle(
                 color: tabsRouter.activeIndex == 2
-                    ? const Color(0xFFF3B772)  // selected
-                    : Colors.black,            // unselected
+                    ? const Color(0xFFF3B772) // selected
+                    : Colors.black, // unselected
+                fontFamily: "PlaywriteUSTrad",
+                fontSize: 9,
               ),
               icon: Image.asset(
                 "assets/tabbar/wardrobe_icon.png",
@@ -101,18 +112,21 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  NavigationHelper.navigateToCreateOutfit(context);
+                  model.navigateToOutfitCombination(context);
                 },
               ),
             ),
             FloatyTab(
+              margin: EdgeInsets.zero,
               selectedColor: const Color(0xFFF3B772),
               isSelected: tabsRouter.activeIndex == 3,
-              title: 'Profile',
+              title: 'Account',
               titleStyle: TextStyle(
                 color: tabsRouter.activeIndex == 3
-                    ? const Color(0xFFF3B772)  // selected
-                    : Colors.black,            // unselected
+                    ? const Color(0xFFF3B772) // selected
+                    : Colors.black, // unselected
+                fontFamily: "PlaywriteUSTrad",
+                fontSize: 9,
               ),
               icon: Image.asset(
                 "assets/tabbar/profile_icon.png",
@@ -124,47 +138,13 @@ class RootScreenBody extends StatelessWidget {
               floatyActionButton: FloatyActionButton(
                 icon: Icon(Icons.add),
                 onTap: () {
-                  NavigationHelper.navigateToCreateOutfit(context);
+                  model.navigateToOutfitCombination(context);
                 },
               ),
             ),
           ],
         );
-        ;
       },
-    );
-  }
-
-  Widget _buildTabItem(
-    IconData icon,
-    String label,
-    int index,
-    TabsRouter tabsRouter,
-  ) {
-    final isSelected = tabsRouter.activeIndex == index;
-    final primaryColor = Colors.red.shade400;
-    final greyColor = Colors.grey.shade400;
-
-    return InkWell(
-      onTap: () {
-        tabsRouter.setActiveIndex(index);
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.max,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: isSelected ? primaryColor : greyColor),
-          const SizedBox(height: 4),
-          // The label text
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: isSelected ? primaryColor : greyColor,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

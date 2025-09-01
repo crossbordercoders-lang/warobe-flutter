@@ -18,11 +18,11 @@ class ErrorResponse extends DioException {
     /// is DioErrorType.DEFAULT
     dynamic error,
   ) : super(
-          requestOptions: requestOptions,
-          response: response,
-          type: type,
-          error: error,
-        );
+        requestOptions: requestOptions,
+        response: response,
+        type: type,
+        error: error,
+      );
 
   ///
   /// Check if the errors in the response body has a property [field]
@@ -40,10 +40,10 @@ class ErrorResponse extends DioException {
   /// Check if it's a Dio timeout error
   ///
   bool get isTimeoutError => <DioExceptionType>[
-        DioExceptionType.connectionTimeout,
-        DioExceptionType.receiveTimeout,
-        DioExceptionType.sendTimeout
-      ].contains(type);
+    DioExceptionType.connectionTimeout,
+    DioExceptionType.receiveTimeout,
+    DioExceptionType.sendTimeout,
+  ].contains(type);
 
   ///
   /// Get Dio error message
@@ -56,8 +56,9 @@ class ErrorResponse extends DioException {
   String? get errorMessage {
     final Map<String, dynamic>? errorJson = errorResponseJson;
     if (errorJson != null && errorJson.containsKey('errors')) {
-      final List<dynamic> errors =
-          (errorJson['errors'] as Map<String, dynamic>).values.toList();
+      final List<dynamic> errors = (errorJson['errors'] as Map<String, dynamic>)
+          .values
+          .toList();
 
       if (errors.isNotEmpty) {
         if (errors.first is List) {
@@ -72,8 +73,12 @@ class ErrorResponse extends DioException {
             statusCode == 402 ||
             statusCode == 403) &&
         errorJson != null &&
-        errorJson.containsKey('message')) {
-      return errorJson['message'].toString();
+        (errorJson.containsKey('message') || errorJson.containsKey('error'))) {
+      try {
+        return errorJson['message'].toString();
+      } catch (_) {
+        return errorJson['error'].toString();
+      }
     }
 
     return null;
@@ -86,8 +91,8 @@ class ErrorResponse extends DioException {
     try {
       return response?.data != null
           ? (response!.data is String
-              ? jsonDecode(response!.data as String) as Map<String, dynamic>
-              : response!.data as Map<String, dynamic>)
+                ? jsonDecode(response!.data as String) as Map<String, dynamic>
+                : response!.data as Map<String, dynamic>)
           : null;
     } catch (e) {
       return null;
@@ -103,9 +108,8 @@ class ErrorResponse extends DioException {
   ///
   /// Check if it's a Dio cancelled error
   ///
-  bool get isCancelledError => <dynamic>[
-        DioExceptionType.cancel,
-      ].contains(type);
+  bool get isCancelledError =>
+      <dynamic>[DioExceptionType.cancel].contains(type);
 
   /// Get status code
   int? get statusCode => response?.statusCode;
@@ -123,8 +127,9 @@ class ErrorResponse extends DioException {
       }
       Map<String, dynamic>? errorJson =
           (jsonValue is List || jsonValue is Iterable
-              ? jsonValue[0]
-              : jsonValue) as Map<String, dynamic>?;
+                  ? jsonValue[0]
+                  : jsonValue)
+              as Map<String, dynamic>?;
       if (errorJson != null && errorJson.isNotEmpty) {
         if (errorJson.containsKey('data') && errorJson['data'] != null) {
           final Map<String, dynamic> messageJson =
@@ -134,6 +139,10 @@ class ErrorResponse extends DioException {
               messageJson['message'] is String) {
             return messageJson['message'] as String?;
           }
+        } else if (errorJson.containsKey('error') &&
+            errorJson['error'] != null &&
+            errorJson['error'] is String) {
+          return errorJson['error'] as String?;
         }
       }
     }
