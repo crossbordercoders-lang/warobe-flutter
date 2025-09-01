@@ -40,7 +40,7 @@ class AppRouter extends RootStackRouter {
       path: '/main',
       children: [
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
-        AutoRoute(page: AddItemRoute.page, path: 'add-item'),
+        AutoRoute(page: WardrobeRoute.page, path: 'my-wardrobe'),
         AutoRoute(page: MyOutfitRoute.page, path: 'my-outfits'),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],

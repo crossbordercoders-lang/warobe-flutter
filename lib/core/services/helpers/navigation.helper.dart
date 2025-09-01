@@ -37,7 +37,7 @@ class NavigationHelper {
   }
 
   static void navigateToHomeScreen(BuildContext context) {
-    context.router.root.pushAndPopUntil(HomeRoute(), predicate: (_) => false);
+    context.router.root.pushAndPopUntil(RootRoute(), predicate: (_) => false);
   }
 
   static void navigateToAddItemScreen(BuildContext context) {
