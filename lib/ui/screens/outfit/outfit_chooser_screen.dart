@@ -121,7 +121,7 @@ class _InstantLottieState extends State<InstantLottie>
       child: Container(
         color: Colors.white,
         child: Lottie.asset(
-          'assets/lottie/combination.json',
+          'assets/lottie/fitting.json',
           fit: BoxFit.contain,
           repeat: true,
           width: 180,
