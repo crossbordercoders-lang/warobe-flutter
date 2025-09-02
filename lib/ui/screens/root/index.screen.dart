@@ -35,8 +35,6 @@ class RootScreenBody extends StatelessWidget {
       bottomNavigationBuilder: (context, tabsRouter) {
         return LayoutBuilder(
           builder: (context, constraints) {
-            print('constraints.maxWidth ${constraints.maxWidth}');
-
             final isSmall = constraints.maxWidth <= 360;
 
             return FloatyNavBar(
