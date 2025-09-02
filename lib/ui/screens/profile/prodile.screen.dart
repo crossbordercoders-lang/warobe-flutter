@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/profile.viewmodel.dart';
 
 @RoutePage()
@@ -85,6 +86,13 @@ class _Profile extends StatelessWidget {
 
             /// Menu Items
             _buildMenuItem(Icons.lock_outline, "Update Password"),
+            _buildMenuItem(
+              Icons.wallet_outlined,
+              "My Credits",
+              onTap: () {
+                context.router.push(MyCreditsRoute());
+              },
+            ),
             _buildMenuItem(Icons.notifications_none, "Notifications"),
             _buildMenuItem(Icons.settings_outlined, "Preferences"),
             _buildMenuItem(Icons.shield_outlined, "Privacy"),
@@ -97,7 +105,10 @@ class _Profile extends StatelessWidget {
             if (model.appVersion.isNotEmpty)
               Text(
                 "App Version: ${model.appVersion}",
-                style: const TextStyle(color: Colors.grey),
+                style: const TextStyle(color: Colors.grey, fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: "PlaywriteUSModern"),
+
               ),
 
             const Spacer(),
@@ -118,7 +129,7 @@ class _Profile extends StatelessWidget {
                 child: const Text(
                   "Logout",
                   style: TextStyle(
-                    fontFamily: "PlaywriteUSTrad",
+                    fontFamily: "PlaywriteUSModern",
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,

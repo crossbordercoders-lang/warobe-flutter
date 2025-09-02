@@ -12,6 +12,7 @@ import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
+import 'package:wardrobe_flutter/ui/screens/profile/mycredits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
@@ -49,6 +50,7 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
     AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
     AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
+    AdaptiveRoute(page: MyCreditsRoute.page, path: '/mycredits-screen'),
     AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AdaptiveRoute(page: OutfitRoute.page, path: '/outfit-detail'),
