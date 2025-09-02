@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/item.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/wardrobe.viewmodel.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
 class WardrobeScreen extends StatelessWidget {
@@ -7,19 +10,55 @@ class WardrobeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final looks = [
-      {"title": "Vintage Chic", "image": "https://cdn.pixabay.com/photo/2023/11/06/06/24/woman-8368918_1280.jpg"},
-      {"title": "Boho Vibes", "image": "https://cdn.pixabay.com/photo/2023/05/31/07/12/woman-8030684_1280.jpg"},
-      {"title": "Street Style", "image": "https://cdn.pixabay.com/photo/2021/07/27/13/40/woman-6496881_1280.jpg"},
-      {"title": "Classic Elegance", "image": "https://cdn.pixabay.com/photo/2021/03/26/11/40/fashion-6125689_960_720.jpg"},
-      {"title": "Retro Glam", "image": "https://cdn.pixabay.com/photo/2020/08/04/13/47/woman-5462895_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2015/07/09/00/29/woman-837156_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2023/12/23/22/15/teen-photo-8466399_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2017/03/01/19/34/man-2109428_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2022/08/22/11/04/skate-7403432_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2025/03/03/13/49/little-girl-9444205_1280.jpg"},
-      {"title": "Casual Cool", "image": "https://cdn.pixabay.com/photo/2015/04/24/20/58/girl-738303_1280.jpg"},
-    ];
+    return WardrobeViewModel.buildWithProvider(
+      builder: (_, _) {
+        return const _Wardrobe();
+      },
+    );
+  }
+}
+
+class _Wardrobe extends StatefulWidget {
+  const _Wardrobe();
+
+  @override
+  State<_Wardrobe> createState() => _WardrobeState();
+}
+
+class _WardrobeState extends State<_Wardrobe>
+    with SingleTickerProviderStateMixin {
+  TabController? _tabController;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final model = WardrobeViewModel.provide(context);
+
+    if (model.categories.isNotEmpty && _tabController == null) {
+      _tabController = TabController(
+        length: model.categories.length,
+        vsync: this,
+      );
+
+      _tabController!.addListener(() {
+        if (_tabController!.indexIsChanging) return; // wait for settle
+        final category = model.categories[_tabController!.index];
+        model.loadItems(category, page: 1); // will use cache if available
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final model = WardrobeViewModel.provide(context);
+    final hasCategories = model.categories.isNotEmpty;
+
+    if (!hasCategories) {
+      return const Scaffold(
+        backgroundColor: Colors.white,
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -28,88 +67,202 @@ class WardrobeScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         title: const Text(
-          "Saved Looks",
+          "My Wardrobe",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
             fontSize: 20,
-            color: Color(0xFF121417),
+            color: Colors.black87,
           ),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.add, color: Color(0xFF121417)),
             onPressed: () {
-              // Add new look
+              NavigationHelper.navigateToAddItemScreen(context);
             },
-          )
+          ),
         ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "My Looks",
-              style: TextStyle(
-                fontFamily: "PlaywriteUSModern",
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-                color: Color(0xFF121417),
-              ),
-            ),
-            const SizedBox(height: 12),
+        bottom: TabBar(
+          controller: _tabController,
 
-            /// Grid List
-            Expanded(
-              child: GridView.builder(
-                padding: EdgeInsets.zero,
-                physics: const BouncingScrollPhysics(),
-                itemCount: looks.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 0.75,
-                ),
-                itemBuilder: (context, index) {
-                  final look = looks[index];
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// Outfit Image
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.network(
-                            look["image"]!,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
+          isScrollable: true,
+          indicatorSize: TabBarIndicatorSize.label,
+          // underline matches text
+          indicator: UnderlineTabIndicator(
+            borderSide: BorderSide(
+              width: 3,
+              color: Colors.black, // underline color
+            ),
+          ),
+          labelStyle: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 15.0,
+            fontFamily: 'PlaywriteUSModern',
+          ),
+          unselectedLabelStyle: TextStyle(
+            fontWeight: FontWeight.normal,
+            fontSize: 15.0,
+            fontFamily: 'PlaywriteUSModern',
+          ),
+          labelColor: Color(0xFF3B2E2E),
+          // selected text
+          unselectedLabelColor: Color(0xFF8D8181),
+          // unselected text
+          tabs: model.categories.map((c) {
+            return Tab(text: c.name ?? 'Category ${c.id}');
+          }).toList(),
+          // 👇 ensures left alignment (tabs start from left edge)
+          tabAlignment: TabAlignment.start,
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabController,
+        children: model.categories
+            .map((c) => CategoryPage(category: c))
+            .toList(),
+      ),
+    );
+  }
+}
+
+class CategoryPage extends StatefulWidget {
+  final Item category;
+
+  const CategoryPage({super.key, required this.category});
+
+  @override
+  State<CategoryPage> createState() => _CategoryPageState();
+}
+
+class _CategoryPageState extends State<CategoryPage> {
+  late final ScrollController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = ScrollController()..addListener(_onScroll);
+
+    // Ensure first page is loaded (safe: cached if already loaded)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final vm = WardrobeViewModel.provide(context, listen: false);
+      vm.loadItems(widget.category, page: 1);
+    });
+  }
+
+  void _onScroll() {
+    final vm = WardrobeViewModel.provide(context, listen: false);
+    if (_controller.position.pixels >=
+        _controller.position.maxScrollExtent - 200) {
+      if (vm.hasMore(widget.category)) {
+        vm.loadMore(widget.category);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onScroll);
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final model = WardrobeViewModel.provide(context);
+
+    final items = model.getItems(widget.category);
+    final loading = model.isLoading(widget.category);
+    final hasMore = model.hasMore(widget.category);
+
+    if (items.isEmpty && loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (items.isEmpty && !loading) {
+      return const Center(child: Text('No items found.'));
+    }
+
+    return RefreshIndicator(
+      onRefresh: () => model.refreshCategory(widget.category),
+      child: GridView.builder(
+        controller: _controller,
+        padding: EdgeInsets.all(16.0),
+        physics: const BouncingScrollPhysics(),
+        itemCount: items.length + ((loading || hasMore) ? 1 : 0),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 0.9,
+        ),
+        itemBuilder: (context, index) {
+          if (index >= items.length) {
+            // Footer loader (shows while loading or when more pages exist)
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final wardrobe = items[index];
+          return GestureDetector(
+            onTap: () => model.navigateToDetail(context, wardrobe),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// Outfit Image with radius + shadow
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        12,
+                      ), // Rounded corners
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.08),
+                          spreadRadius: 1,
+                          blurRadius: 6,
+                          offset: const Offset(0, 3), // subtle shadow below
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(
+                        wardrobe.images?.thumb ?? '',
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        errorBuilder: (context, error, stackTrace) => Center(
+                          child: Image.asset(
+                            "assets/images/placeholder.png",
+                            fit: BoxFit.contain,
+                            width: 100,
+                            color: Colors.black.withValues(alpha: 0.5),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
 
-                      /// Outfit Title
-                      Text(
-                        look["title"]!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF121417),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
+                /// Outfit Title
+                Text(
+                  wardrobe.name ?? '',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF121417),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

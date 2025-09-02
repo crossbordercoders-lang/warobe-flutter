@@ -35,10 +35,10 @@ class _Profile extends StatelessWidget {
         title: const Text(
           "Account",
           style: TextStyle(
-            fontFamily: "PlaywriteUSModern",
-            fontSize: 18,
+            fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
-            color: Color(0xFF121417),
+            fontSize: 20,
+            color: Colors.black87,
           ),
         ),
       ),
@@ -105,10 +105,12 @@ class _Profile extends StatelessWidget {
             if (model.appVersion.isNotEmpty)
               Text(
                 "App Version: ${model.appVersion}",
-                style: const TextStyle(color: Colors.grey, fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: "PlaywriteUSModern"),
-
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: "PlaywriteUSModern",
+                ),
               ),
 
             const Spacer(),

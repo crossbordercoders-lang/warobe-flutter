@@ -32,7 +32,7 @@ class Home extends StatelessWidget {
           "Your Outfit for Today 👗✨",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
-            fontSize: 24,
+            fontSize: 20,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),

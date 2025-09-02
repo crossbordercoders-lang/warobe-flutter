@@ -33,7 +33,7 @@ class _Outfit extends StatelessWidget {
             fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
             fontSize: 20,
-            color: Color(0xFF121417),
+            color: Colors.black87,
           ),
         ),
       ),

@@ -1,46 +1,39 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
-import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
+import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
-///
-/// [WardrobeViewModel]
-///
 class WardrobeViewModel extends BlockableViewModel {
-  ///
-  /// Constructor
-  ///
   WardrobeViewModel() {
     user = authenticationService.user;
   }
 
   final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
+  final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
 
-  ///
   User? user;
 
-  String appVersion = '';
-
-  ///
-  /// Build this ViewModel
-  ///
   static ChangeNotifierProxyProvider<AuthState, WardrobeViewModel>
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<AuthState, WardrobeViewModel>(
-      create: (BuildContext context) => WardrobeViewModel()..getCategories(),
+      create: (BuildContext context) => WardrobeViewModel()
+        ..init(context)
+        ..getCategories(context),
       update: (_, AuthState state, WardrobeViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -49,43 +42,143 @@ class WardrobeViewModel extends BlockableViewModel {
     );
   }
 
-  ///
-  /// Provide a built ViewModel
-  ///
   static WardrobeViewModel provide(BuildContext context, {bool listen = true}) {
     return Provider.of<WardrobeViewModel>(context, listen: listen);
   }
 
-  ///
   void update(AuthState state) async {
     user = state.user;
-
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    appVersion = '${packageInfo.version} (${packageInfo.buildNumber})';
-
     notifyListeners();
   }
 
-  final GlobalKey<ScaffoldMessengerState> scaffoldKey =
-      GlobalKey<ScaffoldMessengerState>();
-
-  void handleLogout(BuildContext context) async {
-    await AuthenticationService.injected().logout(context, (p0) {
-      if (p0) NavigationHelper.navigateToLogin(context);
-    });
-  }
-
+  // ---------- Categories ----------
   List<Item> categories = <Item>[];
 
-  void getCategories() async {
+  // ---------- Per-category state + cache ----------
+  final Map<int, _CategoryState> _cat = {}; // key = categoryId
+
+  _CategoryState _stateFor(int categoryId) =>
+      _cat.putIfAbsent(categoryId, () => _CategoryState());
+
+  bool _isExpired(_CategoryState s) =>
+      DateTime.now().difference(s.timestamp).inMinutes >= 1;
+
+  // ---------- Load categories then first tab’s data ----------
+  Future<void> getCategories(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
       final response = await _categoriesEndpoint.categories();
       categories = response.manyData(Item.fromJson) ?? [];
     } on DioException catch (e) {
-    } catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
     } finally {
       toggleBlocking(block: false, notify: true);
     }
+
+    if (categories.isNotEmpty) {
+      // Preload first tab
+      await loadItems(categories.first, page: 1);
+    }
   }
+
+  // ---------- Public getters ----------
+  List<Wardrobe> getItems(Item category) {
+    final s = _stateFor(category.id!);
+    if (s.itemsByPage.isEmpty) return [];
+    final pages = s.itemsByPage.keys.toList()..sort();
+    return pages.expand((p) => s.itemsByPage[p] ?? const <Wardrobe>[]).toList();
+  }
+
+  bool isLoading(Item category) => _stateFor(category.id!).loading;
+
+  int currentPage(Item category) => _stateFor(category.id!).currentPage;
+
+  int totalPages(Item category) => _stateFor(category.id!).totalPages;
+
+  bool hasMore(Item category) =>
+      currentPage(category) < totalPages(category) && !isLoading(category);
+
+  // ---------- Load a specific page (with cache) ----------
+  Future<void> loadItems(
+    Item category, {
+    int page = 1,
+    bool force = false,
+  }) async {
+    final int categoryId = category.id!;
+    final s = _stateFor(categoryId);
+
+    // Cache hit (valid for 1 minute, and the requested page exists)
+    if (!force && !_isExpired(s) && s.itemsByPage.containsKey(page)) {
+      return;
+    }
+
+    if (s.loading) return;
+
+    s.loading = true;
+    notifyListeners();
+
+    try {
+      final response = await _addItemEndpoint.getItems(categoryId, page: page);
+
+      final List<Wardrobe> items =
+          response.manyData(Wardrobe.fromJson) ?? <Wardrobe>[];
+
+      // read total pages safely
+      final int fetchedTotalPages = response.meta?.pagination.totalPages ?? 1;
+
+      // cache & state update
+      s.itemsByPage[page] = items;
+      s.timestamp = DateTime.now();
+      s.totalPages = fetchedTotalPages;
+      if (page > s.currentPage) s.currentPage = page;
+    } on DioException catch (_) {
+      // Optional: surface errors via DialogService if desired
+    } finally {
+      s.loading = false;
+      notifyListeners();
+    }
+  }
+
+  // ---------- Load next page if available ----------
+  Future<void> loadMore(Item category) async {
+    final s = _stateFor(category.id!);
+    if (s.loading) return;
+    if (s.currentPage >= s.totalPages) return;
+
+    final next = s.currentPage + 1;
+    await loadItems(category, page: next);
+  }
+
+  // Optional: force refresh one category (clears cache)
+  Future<void> refreshCategory(Item category) async {
+    final s = _stateFor(category.id!);
+    s.itemsByPage.clear();
+    s.currentPage = 0;
+    s.totalPages = 1;
+    s.timestamp = DateTime.fromMillisecondsSinceEpoch(0);
+    await loadItems(category, page: 1, force: true);
+  }
+
+  // ---------- Init ----------
+  final ScrollController scrollController =
+      ScrollController(); // unused globally (kept for compatibility)
+  void init(BuildContext context) {
+    scrollController.addListener(() {});
+  }
+
+  void navigateToDetail(BuildContext context, Wardrobe wardrobe) {
+    //
+  }
+}
+
+class _CategoryState {
+  final Map<int, List<Wardrobe>> itemsByPage = {};
+  DateTime timestamp = DateTime.fromMillisecondsSinceEpoch(0);
+  int currentPage = 1;
+  int totalPages = 1;
+  bool loading = false;
 }

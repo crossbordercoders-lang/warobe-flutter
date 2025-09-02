@@ -54,5 +54,6 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AdaptiveRoute(page: OutfitRoute.page, path: '/outfit-detail'),
+    AdaptiveRoute(page: AddItemRoute.page, path: '/add-items'),
   ];
 }

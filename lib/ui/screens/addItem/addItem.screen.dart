@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'package:auto_route/annotations.dart';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -16,7 +17,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   /// Multiple sections (each with image + style + occasion + season)
   List<Map<String, dynamic>> sections = [
-    {"image": null, "style": null, "occasion": null, "season": null}
+    {"image": null, "style": null, "occasion": null, "season": null},
   ];
 
   final picker = ImagePicker();
@@ -26,8 +27,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
   final List<String> seasons = ["Summer", "Winter", "Spring", "Autumn"];
 
   Future<void> _pickImage(int index) async {
-    final pickedFile =
-    await picker.pickImage(source: ImageSource.gallery); // gallery for now
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+    ); // gallery for now
     if (pickedFile != null) {
       setState(() {
         sections[index]["image"] = File(pickedFile.path);
@@ -49,9 +51,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
   void _saveItems() {
     if (_formKey.currentState!.validate()) {
       // Business logic to save wardrobe items
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Items saved to wardrobe!")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Items saved to wardrobe!")));
     }
   }
 
@@ -63,88 +65,94 @@ class _AddItemScreenState extends State<AddItemScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          onPressed: () => AutoRouter.of(context).maybePop(),
+        ),
         title: const Text(
           "Add Item",
           style: TextStyle(
-            fontSize: 20,
+            fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
-            fontFamily: "PlaywriteUSTrad", // ✅ Custom font
-            color: Colors.black,
+            fontSize: 20,
+            color: Colors.black87,
           ),
         ),
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Form(
-            key: _formKey,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  const SizedBox(height: 20),
+        child: Form(
+          key: _formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                /// Dynamic sections
+                ListView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: sections.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _buildCard(index),
+                    );
+                  },
+                ),
 
-                  /// Dynamic sections
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: sections.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: _buildCard(index),
-                      );
-                    },
-                  ),
+                const SizedBox(height: 20),
 
-                  const SizedBox(height: 20),
-
-                  /// Buttons
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                          side: const BorderSide(color: Color(0xFFF7C27D)),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 14),
+                /// Buttons
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(25),
                         ),
-                        onPressed: () {
-                          _duplicateSection(sections.length - 1);
-                        },
-                        child: const Text("Duplicate",
-                            style: TextStyle(color: Color(0xFFF7C27D),
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: "PlaywriteUSModern"
-                            )
+                        side: const BorderSide(color: Color(0xFFF7C27D)),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 14,
                         ),
                       ),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFFF7C27D),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 24, vertical: 14),
-                        ),
-                        onPressed: _saveItems,
-                        child: const Text(
-                          "Save to Wardrobe",
-                          style: TextStyle(color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: "PlaywriteUSModern"
-                          ),
+                      onPressed: () {
+                        _duplicateSection(sections.length - 1);
+                      },
+                      child: const Text(
+                        "Duplicate",
+                        style: TextStyle(
+                          color: Color(0xFFF7C27D),
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: "PlaywriteUSModern",
                         ),
                       ),
-                    ],
-                  )
-                ],
-              ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFFF7C27D),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(25),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 14,
+                        ),
+                      ),
+                      onPressed: _saveItems,
+                      child: const Text(
+                        "Save to Wardrobe",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: "PlaywriteUSModern",
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
@@ -157,7 +165,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
     return Card(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 0,
-      color: const Color(0xFFF7F3F0), // ✅ Light beige background
+      color: const Color(0xFFF7F3F0),
+      // ✅ Light beige background
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -174,24 +183,34 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 child: Center(
                   child: sections[index]["image"] == null
                       ? Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      Icon(Icons.camera_alt, size: 40, color: Colors.white),
-                      SizedBox(height: 8),
-                      Text("Take a Photo",
-                          style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold, fontFamily: "PlaywriteUSModern", color: Colors.white)),
-                    ],
-                  )
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(
+                              Icons.camera_alt,
+                              size: 40,
+                              color: Colors.white,
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              "Take a Photo",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "PlaywriteUSModern",
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        )
                       : ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.file(
-                      sections[index]["image"],
-                      height: 140,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                          borderRadius: BorderRadius.circular(16),
+                          child: Image.file(
+                            sections[index]["image"],
+                            height: 140,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -251,28 +270,37 @@ class _AddItemScreenState extends State<AddItemScreen> {
             children: [
               Icon(icon, color: Colors.black54),
               const SizedBox(width: 12),
-              Text(placeholder, style: const TextStyle(color: Colors.black87,
+              Text(
+                placeholder,
+                style: const TextStyle(
+                  color: Colors.black87,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  fontFamily: "PlaywriteUSModern")
+                  fontFamily: "PlaywriteUSModern",
+                ),
               ),
             ],
           ),
           items: items
-              .map((e) =>
-              DropdownMenuItem(
-                value: e,
-                child: Row(
-                  children: [
-                    Icon(icon, color: Colors.black54, size: 20),
-                    const SizedBox(width: 12),
-                    Text(e, style: const TextStyle(fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        fontFamily: "PlaywriteUSModern")
-                    ),
-                  ],
+              .map(
+                (e) => DropdownMenuItem(
+                  value: e,
+                  child: Row(
+                    children: [
+                      Icon(icon, color: Colors.black54, size: 20),
+                      const SizedBox(width: 12),
+                      Text(
+                        e,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: "PlaywriteUSModern",
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ))
+              )
               .toList(),
           onChanged: onChanged,
         ),
