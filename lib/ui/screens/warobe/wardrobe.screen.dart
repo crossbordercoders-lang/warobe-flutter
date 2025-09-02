@@ -79,7 +79,7 @@ class _WardrobeState extends State<_Wardrobe>
           IconButton(
             icon: const Icon(Icons.add, color: Color(0xFF121417)),
             onPressed: () {
-              NavigationHelper.navigateToAddItemScreen(context);
+              model.navigateToAddItems(context);
             },
           ),
         ],

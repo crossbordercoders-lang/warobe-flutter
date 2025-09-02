@@ -9,6 +9,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.end
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
@@ -64,7 +65,7 @@ class WardrobeViewModel extends BlockableViewModel {
       DateTime.now().difference(s.timestamp).inMinutes >= 1;
 
   // ---------- Load categories then first tab’s data ----------
-  Future<void> getCategories(BuildContext context) async {
+  Future<void> getCategories(BuildContext context, {bool force = false}) async {
     toggleBlocking(block: true, notify: true);
     try {
       final response = await _categoriesEndpoint.categories();
@@ -81,7 +82,7 @@ class WardrobeViewModel extends BlockableViewModel {
 
     if (categories.isNotEmpty) {
       // Preload first tab
-      await loadItems(categories.first, page: 1);
+      await loadItems(categories.first, page: 1, force: force);
     }
   }
 
@@ -172,6 +173,15 @@ class WardrobeViewModel extends BlockableViewModel {
 
   void navigateToDetail(BuildContext context, Wardrobe wardrobe) {
     //
+  }
+
+  void navigateToAddItems(BuildContext context) async {
+    dynamic result = await NavigationHelper.navigateToAddItemScreen(context);
+    if (result != null && result is bool) {
+      if (result && context.mounted) {
+        getCategories(context, force: true);
+      }
+    }
   }
 }
 

@@ -2,63 +2,73 @@ import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:wardrobe_flutter/core/data/models/item.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/add.item.viewmodel.dart';
 
 @RoutePage()
-class AddItemScreen extends StatefulWidget {
+class AddItemScreen extends StatelessWidget {
   const AddItemScreen({super.key});
 
   @override
-  State<AddItemScreen> createState() => _AddItemScreenState();
+  Widget build(BuildContext context) {
+    return AddItemViewModel.buildWithProvider(
+      builder: (_, _) {
+        return _AddItem();
+      },
+    );
+  }
 }
 
-class _AddItemScreenState extends State<AddItemScreen> {
-  final _formKey = GlobalKey<FormState>();
-
-  /// Multiple sections (each with image + style + occasion + season)
-  List<Map<String, dynamic>> sections = [
-    {"image": null, "style": null, "occasion": null, "season": null},
-  ];
-
-  final picker = ImagePicker();
-
-  final List<String> styles = ["Casual", "Party", "Formal", "Sporty"];
-  final List<String> occasions = ["Work", "Travel", "Event", "Daily"];
-  final List<String> seasons = ["Summer", "Winter", "Spring", "Autumn"];
-
-  Future<void> _pickImage(int index) async {
-    final pickedFile = await picker.pickImage(
-      source: ImageSource.gallery,
-    ); // gallery for now
-    if (pickedFile != null) {
-      setState(() {
-        sections[index]["image"] = File(pickedFile.path);
-      });
-    }
-  }
-
-  void _duplicateSection(int index) {
-    setState(() {
-      sections.add({
-        "image": null,
-        "style": null,
-        "occasion": null,
-        "season": null,
-      });
-    });
-  }
-
-  void _saveItems() {
-    if (_formKey.currentState!.validate()) {
-      // Business logic to save wardrobe items
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Items saved to wardrobe!")));
-    }
-  }
+class _AddItem extends StatelessWidget {
+  // final _formKey = GlobalKey<FormState>();
+  //
+  // /// Multiple sections (each with image + style + occasion + season)
+  // List<Map<String, dynamic>> sections = [
+  //   {"image": null, "style": null, "occasion": null, "season": null},
+  // ];
+  //
+  // final picker = ImagePicker();
+  //
+  // final List<String> styles = ["Casual", "Party", "Formal", "Sporty"];
+  // final List<String> occasions = ["Work", "Travel", "Event", "Daily"];
+  // final List<String> seasons = ["Summer", "Winter", "Spring", "Autumn"];
+  //
+  // Future<void> _pickImage(int index) async {
+  //   final pickedFile = await picker.pickImage(
+  //     source: ImageSource.gallery,
+  //   ); // gallery for now
+  //   if (pickedFile != null) {
+  //     setState(() {
+  //       sections[index]["image"] = File(pickedFile.path);
+  //     });
+  //   }
+  // }
+  //
+  // void _duplicateSection(int index) {
+  //   setState(() {
+  //     sections.add({
+  //       "image": null,
+  //       "style": null,
+  //       "occasion": null,
+  //       "season": null,
+  //     });
+  //   });
+  // }
+  //
+  // void _saveItems() {
+  //   if (_formKey.currentState!.validate()) {
+  //     // Business logic to save wardrobe items
+  //     ScaffoldMessenger.of(
+  //       context,
+  //     ).showSnackBar(const SnackBar(content: Text("Items saved to wardrobe!")));
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
+    AddItemViewModel model = AddItemViewModel.provide(context);
+
     return Scaffold(
       backgroundColor: const Color(0xFFFDF9F7),
       appBar: AppBar(
@@ -80,166 +90,269 @@ class _AddItemScreenState extends State<AddItemScreen> {
         ),
       ),
       body: SafeArea(
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                /// Dynamic sections
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: sections.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: _buildCard(index),
-                    );
-                  },
-                ),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView.separated(
+                shrinkWrap: true,
+                padding: EdgeInsets.all(16),
+                physics: BouncingScrollPhysics(),
+                primary: true,
+                itemCount: model.items.length,
+                itemBuilder: (context, index) {
+                  AddItem item = model.items[index];
 
-                const SizedBox(height: 20),
+                  return Stack(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              model.showImagePickerOptions(
+                                context,
+                                item,
+                                index,
+                              );
+                            },
+                            child: Container(
+                              height: 140,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF7C27D),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Center(
+                                child: item.file == null
+                                    ? Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: const [
+                                          Icon(
+                                            Icons.camera_alt,
+                                            size: 40,
+                                            color: Colors.white,
+                                          ),
+                                          SizedBox(height: 8),
+                                          Text(
+                                            "Take a Photo",
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                              fontFamily: "PlaywriteUSModern",
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    : ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child: Image.file(
+                                          File(item.file.toString()),
+                                          height: 140,
+                                          width: double.infinity,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          ),
 
-                /// Buttons
-                Row(
+                          const SizedBox(height: 16),
+
+                          Card(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            elevation: 4,
+                            child: Column(
+                              children: [
+                                // NEW: Name Text Field
+                                TextFormField(
+                                  onChanged: (value) {
+                                    model.updateItem(item, index, value);
+                                  },
+                                  onFieldSubmitted: (value) {
+                                    model.updateItem(item, index, value);
+                                  },
+                                  decoration: InputDecoration(
+                                    hintText:
+                                        "Enter item name (e.g., Blue Denim Jacket)",
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.only(
+                                        topLeft: Radius.circular(16),
+                                        topRight: Radius.circular(16),
+                                      ),
+                                      borderSide: BorderSide.none,
+                                    ),
+                                    hintStyle: const TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "PlaywriteUSModern",
+                                    ),
+                                    labelStyle: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "PlaywriteUSModern",
+                                    ),
+                                  ),
+                                ),
+                                Divider(color: Colors.grey, height: 1),
+                                _buildStyledDropdown(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(0),
+                                  ),
+                                  placeholder: "Choose category *",
+                                  items: model.categories,
+                                  value: item.category,
+                                  onChanged: (value) =>
+                                      model.updateCategory(item, index, value),
+                                ),
+                                Divider(color: Colors.grey, height: 1),
+                                _buildStyledDropdown(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(0),
+                                  ),
+                                  placeholder: "Choose occasion",
+                                  items: model.occasions,
+                                  value: item.occasion,
+                                  onChanged: (value) =>
+                                      model.updateOccasion(item, index, value),
+                                ),
+                                Divider(color: Colors.grey, height: 1),
+                                _buildStyledDropdown(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(0),
+                                  ),
+                                  placeholder: "Choose season",
+                                  items: model.seasons,
+                                  value: item.season,
+                                  onChanged: (value) =>
+                                      model.updateSeason(item, index, value),
+                                ),
+                                Divider(color: Colors.grey, height: 1),
+                                _buildStyledDropdown(
+                                  borderRadius: BorderRadius.only(
+                                    bottomLeft: Radius.circular(16),
+                                    bottomRight: Radius.circular(16),
+                                  ),
+                                  placeholder: "Choose pattern",
+                                  items: model.patterns,
+                                  value: item.pattern,
+                                  onChanged: (value) =>
+                                      model.updatePattern(item, index, value),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      if (index != 0)
+                        Positioned(
+                          top: 8, // Adjusted for new button style
+                          right: 8, // Adjusted for new button style
+                          child: OutlinedButton.icon(
+                            onPressed: () {
+                              model.removeItem(index);
+                            },
+                            label: const Text("Delete Item"), // Text
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.redAccent,
+                              // Color for icon and text
+                              side: const BorderSide(color: Colors.redAccent),
+                              // Border color
+                              backgroundColor: Colors.white,
+                              // A solid background
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  20,
+                                ), // Rounded corners
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox(height: 16);
+                },
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            /// Buttons
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
+                    Expanded(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          side: const BorderSide(color: Color(0xFFF7C27D)),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
                         ),
-                        side: const BorderSide(color: Color(0xFFF7C27D)),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 14,
-                        ),
-                      ),
-                      onPressed: () {
-                        _duplicateSection(sections.length - 1);
-                      },
-                      child: const Text(
-                        "Duplicate",
-                        style: TextStyle(
-                          color: Color(0xFFF7C27D),
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: "PlaywriteUSModern",
+                        onPressed: () {
+                          model.addDuplicate();
+                        },
+                        child: const Text(
+                          "Duplicate",
+                          style: TextStyle(
+                            color: Color(0xFFF7C27D),
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "PlaywriteUSModern",
+                          ),
                         ),
                       ),
                     ),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFFF7C27D),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(25),
+                    Expanded(
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFFF7C27D),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
                         ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 14,
-                        ),
-                      ),
-                      onPressed: _saveItems,
-                      child: const Text(
-                        "Save to Wardrobe",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: "PlaywriteUSModern",
+                        onPressed: () {
+                          model.submitAllItems(context);
+                        },
+                        child: const Text(
+                          "Save to Wardrobe",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "PlaywriteUSModern",
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Card widget with image picker + dropdowns
-  Widget _buildCard(int index) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      elevation: 0,
-      color: const Color(0xFFF7F3F0),
-      // ✅ Light beige background
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            GestureDetector(
-              onTap: () => _pickImage(index),
-              child: Container(
-                height: 140,
-                decoration: BoxDecoration(
-                  color: Color(0xFFF7C27D),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Center(
-                  child: sections[index]["image"] == null
-                      ? Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Icon(
-                              Icons.camera_alt,
-                              size: 40,
-                              color: Colors.white,
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              "Take a Photo",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: "PlaywriteUSModern",
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        )
-                      : ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
-                          child: Image.file(
-                            sections[index]["image"],
-                            height: 140,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                ),
               ),
-            ),
-            const SizedBox(height: 16),
-
-            /// Dropdowns with icons
-            _buildStyledDropdown(
-              icon: Icons.checkroom,
-              placeholder: "Casual",
-              items: styles,
-              value: sections[index]["style"],
-              onChanged: (val) =>
-                  setState(() => sections[index]["style"] = val),
-            ),
-            _buildStyledDropdown(
-              icon: Icons.event,
-              placeholder: "Party",
-              items: occasions,
-              value: sections[index]["occasion"],
-              onChanged: (val) =>
-                  setState(() => sections[index]["occasion"] = val),
-            ),
-            _buildStyledDropdown(
-              icon: Icons.wb_sunny,
-              placeholder: "Summer",
-              items: seasons,
-              value: sections[index]["season"],
-              onChanged: (val) =>
-                  setState(() => sections[index]["season"] = val),
             ),
           ],
         ),
@@ -249,31 +362,30 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   /// Custom styled dropdown (flat, with icon + beige background)
   Widget _buildStyledDropdown({
-    required IconData icon,
+    required BorderRadius borderRadius,
     required String placeholder,
-    required List<String> items,
-    required String? value,
-    required ValueChanged<String?> onChanged,
+    required List<Item> items,
+    required Item? value,
+    required ValueChanged<Item?> onChanged,
   }) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: borderRadius,
       ),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
+        child: DropdownButton<Item>(
           value: value,
           isExpanded: true,
           hint: Row(
             children: [
-              Icon(icon, color: Colors.black54),
-              const SizedBox(width: 12),
+              // Icon(icon, color: Colors.black54),
+              // const SizedBox(width: 12),
               Text(
                 placeholder,
                 style: const TextStyle(
-                  color: Colors.black87,
+                  color: Colors.grey,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   fontFamily: "PlaywriteUSModern",
@@ -287,10 +399,10 @@ class _AddItemScreenState extends State<AddItemScreen> {
                   value: e,
                   child: Row(
                     children: [
-                      Icon(icon, color: Colors.black54, size: 20),
-                      const SizedBox(width: 12),
+                      // Icon(icon, color: Colors.black54, size: 20),
+                      // const SizedBox(width: 12),
                       Text(
-                        e,
+                        e.name ?? '',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,

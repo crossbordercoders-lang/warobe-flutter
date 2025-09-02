@@ -40,8 +40,8 @@ class NavigationHelper {
     context.router.root.pushAndPopUntil(RootRoute(), predicate: (_) => false);
   }
 
-  static void navigateToAddItemScreen(BuildContext context) {
-    context.router.root.push(AddItemRoute());
+  static Future<dynamic> navigateToAddItemScreen(BuildContext context) async {
+    return await context.router.root.push(AddItemRoute());
   }
 
   static Future<dynamic> navigateToCreateOutfit(BuildContext context) async {

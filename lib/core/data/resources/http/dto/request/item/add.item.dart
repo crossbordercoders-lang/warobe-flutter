@@ -7,32 +7,32 @@ class AddItem {
   ///
   /// name
   ///
-  final String? name;
+  String? name;
 
   ///
   /// name
   ///
-  final String? file;
+  String? file;
 
   ///
   /// category
   ///
-  final Item? category;
+  Item? category;
 
   ///
   /// pattern
   ///
-  final Item? pattern;
+  Item? pattern;
 
   ///
   /// season
   ///
-  final Item? season;
+  Item? season;
 
   ///
   /// occasion
   ///
-  final Item? occasion;
+  Item? occasion;
 
   ///
   /// Constructor
