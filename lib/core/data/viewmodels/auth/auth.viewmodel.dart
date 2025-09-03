@@ -1,13 +1,13 @@
 // ignore_for_file: public_member_api_docs
 
 import 'dart:developer';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:intl_mobile_field/countries.dart';
 import 'package:intl_mobile_field/mobile_number.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
-import 'package:wardrobe_flutter/core/data/models/setup.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/validator.helper.dart';
@@ -24,7 +24,6 @@ class AuthViewModel extends BlockableViewModel {
   AuthViewModel(this.authEndpoint);
 
   AuthEndpoint? authEndpoint;
-  Setup? setupApi;
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
@@ -39,7 +38,7 @@ class AuthViewModel extends BlockableViewModel {
   }) {
     return ChangeNotifierProxyProvider<ConnectivityState, AuthViewModel>(
       create: (BuildContext context) =>
-          AuthViewModel(AuthEndpoint())..init(context),
+          AuthViewModel(AuthEndpoint())..getDialCodeFromCountryCode(),
       update: (context, value, previous) =>
           previous!..updateConnectivityState(context, value),
       builder: builder,
@@ -70,33 +69,30 @@ class AuthViewModel extends BlockableViewModel {
     } else {
       // if (setupApi != null) {
       String message = "";
-      ValidatorState validVehicle = ValidatorHelper.validateRequired(
+      ValidatorState validatePhoneNumber = ValidatorHelper.validatePhoneNumber(
         userIdController.text,
       );
-      if (validVehicle.isNotValid) {
-        message += validVehicle.message.toString();
+      ValidatorState validatePassword = ValidatorHelper.validatePassword(
+        passwordController.text,
+        minLength: null,
+      );
+      if (validatePhoneNumber.isNotValid) {
+        message += validatePhoneNumber.message.toString();
+      } else if (validatePassword.isNotValid) {
+        message += validatePassword.message.toString();
       }
-      if (validVehicle.isValid) {
+
+      if (validatePhoneNumber.isValid && validatePassword.isValid) {
         FocusScope.of(context).unfocus();
         await authenticationService.authenticate(
           context,
-          '${country?.code ?? ''}${userIdController.text}',
+          '${mobileNumber?.completeNumber}',
           passwordController.text,
         );
       } else {
         DialogService.of(context).showError(message);
       }
-      // } else {
-      //   DialogService.of(
-      //     context,
-      //   ).showError('Kindly setup your environment for further process');
-      // }
     }
-  }
-
-  void init(BuildContext context) async {
-    setupApi = await authenticationService.authDAO.getSetup();
-    notifyListeners();
   }
 
   bool isConnected = false;
@@ -112,6 +108,7 @@ class AuthViewModel extends BlockableViewModel {
   }
 
   Country? country;
+  MobileNumber? mobileNumber;
 
   void selectedCountry(Country value) {
     country = value;
@@ -119,16 +116,19 @@ class AuthViewModel extends BlockableViewModel {
   }
 
   void completeMobile(MobileNumber mobile) {
-    country ??= Country(
-      name: '',
-      flag: '',
-      code: mobile.countryCode,
-      dialCode: mobile.countryISOCode,
-      nameTranslations: <String, String>{},
-      minLength: 0,
-      maxLength: 0,
-    );
+    mobileNumber = mobile;
     log(mobile.completeNumber);
+    notifyListeners();
+  }
+
+  Future<void> getDialCodeFromCountryCode() async {
+    country = countries.firstWhere((element) {
+      return element.code ==
+          (PlatformDispatcher.instance.locale.countryCode ?? 'US');
+    });
+    log(country!.code.toString());
+    log(country!.dialCode.toString());
+    log(country!.name.toString());
     notifyListeners();
   }
 }

@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
+import 'package:intl_mobile_field/intl_mobile_field.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/auth.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
@@ -80,137 +84,142 @@ class _LoginBody extends StatelessWidget {
 
               // Login Card
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 48),
+                margin: const EdgeInsets.symmetric(horizontal: 24),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 28,
+                  horizontal: 16,
+                  vertical: 24,
                 ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.08),
+                      spreadRadius: 1.5,
                       blurRadius: 8,
-                      offset: const Offset(0, 4),
+                      offset: const Offset(0, 4), // subtle shadow below
                     ),
                   ],
                 ),
                 child: Column(
                   children: [
                     // Phone Number
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
+                    IntlMobileField(
+                      languageCode: "en",
+                      showDropdownIcon: false,
+                      // 👈 hides the arrow
+                      initialCountryCode: model.country?.code,
+                      initialValue: '+${model.country?.dialCode}',
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 6,
-                            offset: const Offset(0, 3),
-                            spreadRadius: -2,
-                          ),
-                        ],
+                        borderSide: BorderSide.none,
                       ),
-                      child: TextFormField(
-                        controller: model.userIdController,
-                        keyboardType: TextInputType.phone,
-                        decoration: InputDecoration(
-                          hintText: "Phone Number",
-                          hintStyle: const TextStyle(
-                            fontSize: 16,
-                            fontFamily: "PlaywriteUSModern",
-                            fontWeight: FontWeight.w400,
-                            // equivalent to normal
-                            color: Colors.black54,
-                            backgroundColor: Colors.white,
-                          ),
-                          prefixIcon: const Icon(
-                            Icons.phone,
-                            color: Colors.black54,
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 22,
-                            horizontal: 16,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide.none,
-                          ),
+                      decoration: InputDecoration(
+                        isDense: true,
+                        hintText: 'Mobile Number',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide.none,
+                        ),
+                        hintStyle: TextStyle(
+                          fontSize: 16,
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black54,
+                        ),
+                        labelStyle: TextStyle(
+                          fontSize: 16,
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black,
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                          horizontal: 16,
                         ),
                       ),
+                      dropdownTextStyle: TextStyle(
+                        fontSize: 16,
+                        fontFamily: "PlaywriteUSModern",
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontFamily: "PlaywriteUSModern",
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black,
+                      ),
+                      disableLengthCounter: true,
+                      textInputAction: TextInputAction.next,
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        // 👈 allows only 0-9
+                      ],
+                      controller: model.userIdController,
+                      onCountryChanged: (country) {
+                        log('Country changed to: ${country.name}');
+                        model.selectedCountry(country);
+                      },
+                      onChanged: (mobile) {
+                        model.completeMobile(mobile);
+                      },
+                      invalidNumberMessage:
+                          'Please enter a valid mobile number',
+                      showFieldCountryFlag: false, // 👈 Hides the flag
                     ),
-
-                    const SizedBox(height: 16),
 
                     // Password
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black12,
-                            blurRadius: 6,
-                            offset: const Offset(0, 3),
-                            spreadRadius: -2,
+                    TextFormField(
+                      controller: model.passwordController,
+                      obscureText: model.obscureText,
+                      keyboardType: TextInputType.text,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      decoration: InputDecoration(
+                        hintText: "Password",
+                        hintStyle: TextStyle(
+                          fontSize: 16,
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black54,
+                        ),
+                        labelStyle: TextStyle(
+                          fontSize: 16,
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.w400,
+                          color: Colors.black,
+                        ),
+                        prefixIcon: const Icon(
+                          Icons.lock,
+                          color: Colors.black54,
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          borderSide: BorderSide.none,
+                        ),
+                        isDense: true,
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                          horizontal: 16,
+                        ),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            model.obscureText
+                                ? Icons.visibility_off
+                                : Icons.visibility,
+                            color: Colors.grey,
                           ),
-                        ],
-                      ),
-                      child: TextFormField(
-                        controller: model.passwordController,
-                        obscureText: model.obscureText,
-                        // hides/shows password
-                        keyboardType: TextInputType.text,
-                        // ✅ use text, not visiblePassword
-                        enableSuggestions: false,
-                        // prevent auto-suggestions
-                        autocorrect: false,
-                        // prevent autocorrect
-                        decoration: InputDecoration(
-                          hintText: "Password",
-                          hintStyle: const TextStyle(
-                            fontSize: 16,
-                            fontFamily: "PlaywriteUSModern",
-                            fontWeight: FontWeight.w400, // equivalent to normal
-                            color: Colors.black54,
-                          ),
-                          prefixIcon: const Icon(
-                            Icons.lock,
-                            color: Colors.black54,
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 22,
-                            horizontal: 16,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide.none,
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              model.obscureText
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                              color: Colors.grey,
-                            ),
-                            onPressed: () {
-                              model.updateVisibility(!model.obscureText);
-                            },
-                          ),
+                          onPressed: () {
+                            model.updateVisibility(!model.obscureText);
+                          },
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 12),
 
                     // Forgot Password
                     Align(
@@ -230,7 +239,7 @@ class _LoginBody extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 8),
 
                     // Login Button
                     SizedBox(

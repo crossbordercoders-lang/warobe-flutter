@@ -124,6 +124,8 @@ class AuthenticationService {
       }
     } catch (e) {
       EasyLoading.showError('Error $e');
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 

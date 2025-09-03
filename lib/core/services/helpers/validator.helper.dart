@@ -39,7 +39,7 @@ class ValidatorHelper {
   ///
   static ValidatorState validatePassword(
     String? password, {
-    int? minLength = 4,
+    int? minLength = 8,
     bool validateFormat = false,
   }) {
     bool isValid = true;
@@ -52,7 +52,7 @@ class ValidatorHelper {
 
     if (minLength != null && password!.length < minLength) {
       isValid = false;
-      message = 'Password length should be 6 letters';
+      message = 'Password length should be 8 letters';
     }
 
     if (password!.isEmpty) {
@@ -61,7 +61,7 @@ class ValidatorHelper {
     } else if (validateFormat && !_passwordRegex.hasMatch(password)) {
       isValid = false;
       message =
-          'Your password must be composed of at least 6 characters with at least one number, one uppercase, one lowercase"';
+          'Your password must be composed of at least 8 characters with at least one number, one uppercase, one lowercase"';
     }
 
     return ValidatorState(isValid: isValid, message: message);
@@ -106,7 +106,10 @@ class ValidatorHelper {
 
     if (phoneController == null) {
       isValid = false;
-      message = "Please enter your mobile number";
+      message = "Mobile number should not be blank";
+    } else if (phoneController.isEmpty) {
+      isValid = false;
+      message = "Mobile number should not be blank";
     }
 
     return ValidatorState(isValid: isValid, message: message);
