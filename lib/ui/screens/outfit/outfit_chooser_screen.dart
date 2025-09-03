@@ -72,13 +72,13 @@ class _Outfit extends StatelessWidget {
             if (model.currentAnimation != null) _FlyingItem(),
 
             /// --- Dimmed overlay with loader ---
-            if (model.isCreatingOutfit)
-              Positioned.fill(
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.5), // dim background
-                  child: Center(child: InstantLottie()),
-                ),
-              ),
+            // if (model.isCreatingOutfit)
+            //   Positioned.fill(
+            //     child: Container(
+            //       color: Colors.black.withValues(alpha: 0.5), // dim background
+            //       child: Center(child: InstantLottie()),
+            //     ),
+            //   ),
           ],
         ),
       ),
@@ -118,14 +118,27 @@ class _InstantLottieState extends State<InstantLottie>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _fade,
-      child: Container(
-        color: Colors.white,
-        child: Lottie.asset(
-          'assets/lottie/fitting.json',
-          fit: BoxFit.contain,
-          repeat: true,
-          width: 180,
-          height: 180,
+      child: Center(
+        child: Column(
+          children: [
+            Lottie.asset(
+              'assets/lottie/outfit.json',
+              fit: BoxFit.contain,
+              repeat: true,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                'Generating your outfit !',
+                style: TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.normal,
+                  fontSize: 15.0,
+                  fontFamily: 'PlaywriteUSModern',
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -229,7 +242,7 @@ class _CentralDisplayArea extends StatelessWidget {
               // Central Generate Outfit button
               GestureDetector(
                 onTap: () {
-                  model.generateOutfit(context);
+                  if (!model.isCreatingOutfit) model.generateOutfit(context);
                 }, // your handler
                 child: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0.9, end: 1.05),
@@ -253,18 +266,21 @@ class _CentralDisplayArea extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: const Center(
-                      child: Text(
-                        'Generate\nOutfit',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          color: Colors.black,
-                          fontWeight: FontWeight.normal,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ),
+
+                    child: model.isCreatingOutfit
+                        ? InstantLottie()
+                        : const Center(
+                            child: Text(
+                              'Generate\nOutfit',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: "PlaywriteUSModern",
+                                color: Colors.black,
+                                fontWeight: FontWeight.normal,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
                   ),
                 ),
               ),
