@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -27,9 +26,11 @@ class OutfitViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  OutfitViewModel() {
+  OutfitViewModel({this.outfitName}) {
     user = authenticationService.user;
   }
+
+  String? outfitName;
 
   final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
   final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
@@ -70,9 +71,11 @@ class OutfitViewModel extends BlockableViewModel {
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
+    String? name,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitViewModel>(
-      create: (BuildContext context) => OutfitViewModel()..getCategories(),
+      create: (BuildContext context) =>
+          OutfitViewModel(outfitName: name)..getCategories(context),
       update: (_, AuthState state, OutfitViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -105,7 +108,7 @@ class OutfitViewModel extends BlockableViewModel {
 
   List<Item> categories = <Item>[];
 
-  void getCategories() async {
+  void getCategories(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
       final response = await _categoriesEndpoint.categories();
@@ -123,24 +126,28 @@ class OutfitViewModel extends BlockableViewModel {
        */
       _selectedCategory = clothingData.keys.first;
     } on DioException catch (e) {
-    } catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
     } finally {
       toggleBlocking(block: false, notify: true);
     }
 
-    if (_selectedCategory != null) {
-      await fetchItemsByCategory(_selectedCategory!);
+    if (_selectedCategory != null && context.mounted) {
+      await fetchItemsByCategory(_selectedCategory!, context);
     }
   }
 
   final Map<int, List<Wardrobe>> clothingData = <int, List<Wardrobe>>{};
 
   // Method to handle category selection
-  void onCategorySelected(int category) async {
+  void onCategorySelected(int category, BuildContext context) async {
     _selectedCategory = category;
     notifyListeners();
 
-    await fetchItemsByCategory(category);
+    await fetchItemsByCategory(category, context);
   }
 
   // Method to handle item selection/deselection
@@ -219,7 +226,10 @@ class OutfitViewModel extends BlockableViewModel {
     });
   }
 
-  Future<void> fetchItemsByCategory(int selectedCategory) async {
+  Future<void> fetchItemsByCategory(
+    int selectedCategory,
+    BuildContext context,
+  ) async {
     toggleBlocking(block: true, notify: true);
     try {
       final response = await _addItemEndpoint.getItems(selectedCategory);
@@ -230,7 +240,11 @@ class OutfitViewModel extends BlockableViewModel {
        */
       clothingData[selectedCategory] = wardrobeItems;
     } on DioException catch (e) {
-    } catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
     } finally {
       toggleBlocking(block: false, notify: true);
     }
@@ -244,11 +258,11 @@ class OutfitViewModel extends BlockableViewModel {
 
     try {
       final DataResponse response = await _outfitEndpoint.outfits(
-        OutfitDTO(name: 'Formal outfit', items: items),
+        OutfitDTO(name: '$outfitName', items: items),
       );
       final outfit = response.data(Outfit.fromJson);
-      if (context.mounted) {
-        AutoRouter.of(context).maybePop(outfit);
+      if (context.mounted && outfit != null) {
+        NavigationHelper.navigateToOutfitPopAndPush(context, outfit);
       }
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
@@ -256,7 +270,6 @@ class OutfitViewModel extends BlockableViewModel {
           context,
         ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
     } finally {
       _isCreatingOutfit = false;
       notifyListeners();

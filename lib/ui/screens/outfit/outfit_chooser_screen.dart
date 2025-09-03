@@ -10,7 +10,9 @@ import 'package:wardrobe_flutter/core/data/viewmodels/outfit.viewmodel.dart';
 
 @RoutePage()
 class OutfitChooserScreen extends StatelessWidget {
-  const OutfitChooserScreen({super.key});
+  const OutfitChooserScreen({super.key, this.name});
+
+  final String? name;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +20,7 @@ class OutfitChooserScreen extends StatelessWidget {
       builder: (_, _) {
         return _Outfit();
       },
+      name: name,
     );
   }
 }
@@ -129,7 +132,8 @@ class _InstantLottieState extends State<InstantLottie>
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
-                'Generating your outfit !',
+                'Generating...',
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.normal,
@@ -165,7 +169,7 @@ class _Category extends StatelessWidget {
           final isSelected = category == model.selectedCategory;
 
           return GestureDetector(
-            onTap: () => model.onCategorySelected(category),
+            onTap: () => model.onCategorySelected(category, context),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,

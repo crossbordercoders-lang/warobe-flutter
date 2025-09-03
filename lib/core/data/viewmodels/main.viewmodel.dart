@@ -100,11 +100,89 @@ class MainViewModel extends BlockableViewModel {
     AutoRouter.of(context).push(AddExpenseRoute());
   }
 
-  void navigateToOutfitCombination(BuildContext context) async {
-    // TODO choose outfit name / create one
-    dynamic result = await NavigationHelper.navigateToCreateOutfit(context);
+  void showCreateOutfitDialog(BuildContext context) async {
+    final TextEditingController controller = TextEditingController();
 
-    if (result != null && result is Outfit) {
+    dynamic result = await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          backgroundColor: Colors.white,
+          title: const Text(
+            "Create your outfit name",
+            style: TextStyle(
+              fontSize: 20,
+              fontFamily: "PlaywriteUSModern",
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+          content: TextFormField(
+            controller: controller,
+            decoration: InputDecoration(
+              hintText: "Enter outfit name",
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.zero,
+              ),
+              hintStyle: const TextStyle(
+                fontSize: 16,
+                fontFamily: "PlaywriteUSModern",
+                fontWeight: FontWeight.w400,
+                color: Colors.black54,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 16,
+                horizontal: 16,
+              ),
+              labelStyle: const TextStyle(
+                fontSize: 16,
+                fontFamily: "PlaywriteUSModern",
+                fontWeight: FontWeight.w400,
+                color: Colors.black,
+              ),
+            ),
+            textInputAction: TextInputAction.done,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.words,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context), // dismiss
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                String outfitName = controller.text.trim();
+                if (outfitName.isNotEmpty) {
+                  Navigator.pop(context, outfitName); // dismiss dialog
+                }
+              },
+              child: const Text("Create"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (result != null && result is String) {
+      navigateToOutfitCombination(context, result);
+    }
+  }
+
+  void navigateToOutfitCombination(
+    BuildContext context,
+    String outfitName,
+  ) async {
+    dynamic result = await NavigationHelper.navigateToCreateOutfit(
+      context,
+      outfitName,
+    );
+
+    if (result != null && result is Outfit && context.mounted) {
       NavigationHelper.navigateToOutfit(context, result);
     }
   }

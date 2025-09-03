@@ -65,7 +65,7 @@ class RootScreenBody extends StatelessWidget {
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
                     onTap: () {
-                      model.navigateToOutfitCombination(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ),
@@ -93,7 +93,7 @@ class RootScreenBody extends StatelessWidget {
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
                     onTap: () {
-                      model.navigateToOutfitCombination(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ),
@@ -121,7 +121,7 @@ class RootScreenBody extends StatelessWidget {
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
                     onTap: () {
-                      model.navigateToOutfitCombination(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ),
@@ -149,7 +149,7 @@ class RootScreenBody extends StatelessWidget {
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
                     onTap: () {
-                      model.navigateToOutfitCombination(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ),
