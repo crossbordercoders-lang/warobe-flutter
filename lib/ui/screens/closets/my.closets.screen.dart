@@ -1,0 +1,189 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/closets.viewmodel.dart';
+
+@RoutePage()
+class MyClosetsScreen extends StatelessWidget {
+  const MyClosetsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClosetsViewModel.buildWithProvider(
+      builder: (_, _) {
+        return const _Closets();
+      },
+    );
+  }
+}
+
+class _Closets extends StatelessWidget {
+  const _Closets();
+
+  @override
+  Widget build(BuildContext context) {
+    ClosetsViewModel model = ClosetsViewModel.provide(context);
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        title: const Text(
+          "My Closets",
+          style: TextStyle(
+            fontFamily: "PlaywriteUSTrad",
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            color: Colors.black87,
+          ),
+        ),
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          model.getMyClosets(context);
+        },
+        child: model.loading
+            ? Center(child: CircularProgressIndicator())
+            : ListView.separated(
+                padding: EdgeInsets.all(16),
+                physics: BouncingScrollPhysics(),
+                primary: true,
+                itemBuilder: (context, index) {
+                  return ClosetItem(closet: model.closets[index]);
+                },
+                separatorBuilder: (context, index) {
+                  return SizedBox(height: 20);
+                },
+                itemCount: model.closets.length,
+              ),
+      ),
+    );
+  }
+}
+
+class ClosetItem extends StatelessWidget {
+  final Closet closet;
+
+  const ClosetItem({super.key, required this.closet});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          // Top shadow
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            offset: const Offset(0, -2),
+            // goes upward
+            blurRadius: 4,
+            spreadRadius: 1,
+          ), // Bottom shadow
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            offset: const Offset(0, 2),
+            // goes downward
+            blurRadius: 4,
+            spreadRadius: 1,
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Top ListTile
+            ListTile(
+              dense: true,
+              visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+              contentPadding: EdgeInsets.zero,
+              minVerticalPadding: 0,
+              title: Text(
+                closet.name ?? '',
+                style: TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  fontWeight: FontWeight.normal,
+                  fontSize: 14,
+                  color: Color(0xFF3A3A3A),
+                ),
+              ),
+              subtitle: Text(
+                '${(closet.itemCount) + (closet.outfitCount)} Items',
+                style: TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  fontWeight: FontWeight.normal,
+                  fontSize: 14,
+                  color: Color(0xFF877064),
+                ),
+              ),
+            ),
+
+            if ((closet.closetImages?.length ?? 0) > 0)
+              const SizedBox(height: 8),
+
+            // Grid with 4 items
+            if ((closet.closetImages?.length ?? 0) > 0)
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: closet.closetImages?.length ?? 0,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
+                itemBuilder: (context, index) {
+                  if (index < (closet.closetImages?.length ?? 0)) {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Stack(
+                        children: [
+                          // Your image
+                          Image.network(
+                            closet.closetImages![index].image ?? '',
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: double.infinity,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(color: Colors.grey.shade200);
+                            },
+                          ),
+
+                          // Gradient overlay
+                          Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  Colors.black.withValues(alpha: 0.5),
+                                  Colors.transparent,
+                                ],
+                                begin: Alignment.bottomCenter,
+                                end: Alignment.topCenter,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade200,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.add, color: Colors.grey),
+                    );
+                  }
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

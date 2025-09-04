@@ -19,12 +19,6 @@ class Outfit {
 
   final String? name;
 
-  final Item? occasion;
-
-  final Item? season;
-
-  final Item? style;
-
   final ImageItem? ai;
 
   @JsonKey(name: 'created_at')
@@ -33,14 +27,19 @@ class Outfit {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
+  @JsonKey(name: 'is_liked')
+  final bool? isLiked;
+
+  @JsonKey(name: 'review')
+  final String? review;
+
   Outfit(
     this.id,
     this.name,
-    this.occasion,
-    this.season,
-    this.style,
     this.ai,
     this.createdAt,
     this.updatedAt,
+    this.isLiked,
+    this.review,
   );
 }

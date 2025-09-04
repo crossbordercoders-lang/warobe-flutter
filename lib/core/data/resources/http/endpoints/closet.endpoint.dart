@@ -1,0 +1,49 @@
+import 'package:dio/dio.dart' show Dio, Options, RequestOptions, ResponseType;
+import 'package:retrofit/dio.dart';
+import 'package:retrofit/error_logger.dart';
+import 'package:retrofit/http.dart';
+import 'package:wardrobe_flutter/app/injections/injector.dart';
+import 'package:wardrobe_flutter/app/kernel/application.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
+
+part 'closet.endpoint.g.dart';
+
+/// [ClosetEndpoint]
+/// Just an example class to show how to use it
+@RestApi(parser: Parser.JsonSerializable)
+abstract class ClosetEndpoint {
+  /// Factory to create an instance
+  factory ClosetEndpoint() {
+    final DioClient dio = injector<DioClient>();
+    return _ClosetEndpoint(dio, baseUrl: Application().parameters.serverUrl);
+  }
+
+  /// add outfits
+  // @POST('outfits')
+  // @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  // Future<DataResponse> outfits(@Body() OutfitDTO dto);
+  //
+  // /// add item image
+  // @PUT('outfits/{id}/save')
+  // @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
+  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  // Future<DataResponse> save();
+  //
+  // /// delete outfits
+  // @DELETE('outfits/{id}')
+  // @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  // Future<DataResponse> deleteOutfit(@Path('id') int id);
+
+  /// get outfits
+  @GET('wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> getClosets({
+    @Query('page') int page = 1,
+    @Query('per_page') int perPage = 10,
+    @Query('include') String include = 'outfits,items',
+  });
+}

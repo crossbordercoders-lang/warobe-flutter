@@ -28,8 +28,9 @@ class RootScreenBody extends StatelessWidget {
     return AutoTabsScaffold(
       routes: const [
         HomeRoute(),
+        MyClosetsRoute(),
         WardrobeRoute(),
-        MyOutfitRoute(),
+        // MyOutfitRoute(),
         ProfileRoute(),
       ],
       bottomNavigationBuilder: (context, tabsRouter) {
@@ -73,7 +74,7 @@ class RootScreenBody extends StatelessWidget {
                   margin: EdgeInsets.zero,
                   selectedColor: const Color(0xFFF3B772),
                   isSelected: tabsRouter.activeIndex == 1,
-                  title: 'Warobe',
+                  title: 'Closet',
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 1
                         ? const Color(0xFFF3B772)
@@ -101,7 +102,7 @@ class RootScreenBody extends StatelessWidget {
                   margin: EdgeInsets.zero,
                   selectedColor: const Color(0xFFF3B772),
                   isSelected: tabsRouter.activeIndex == 2,
-                  title: 'Outfits',
+                  title: 'Warobe',
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 20
                         ? const Color(0xFFF3B772)

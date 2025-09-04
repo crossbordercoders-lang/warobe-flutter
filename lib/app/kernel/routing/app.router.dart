@@ -6,6 +6,7 @@ import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/addItem.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/closets/my.closets.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
@@ -41,8 +42,9 @@ class AppRouter extends RootStackRouter {
       path: '/main',
       children: [
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
+        AutoRoute(page: MyClosetsRoute.page, path: 'my-closets'),
         AutoRoute(page: WardrobeRoute.page, path: 'my-wardrobe'),
-        AutoRoute(page: MyOutfitRoute.page, path: 'my-outfits'),
+        // AutoRoute(page: MyOutfitRoute.page, path: 'my-outfits'),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),

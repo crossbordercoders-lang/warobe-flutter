@@ -17,6 +17,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
 class Home extends StatelessWidget {
   const Home({super.key});
 
@@ -82,7 +83,10 @@ class Home extends StatelessWidget {
 
               // Weather info inside a rounded white card
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 12,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
@@ -115,7 +119,7 @@ class Home extends StatelessWidget {
               const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Alternative Looks",
+                  "My Closets",
                   style: TextStyle(
                     fontFamily: "PlaywriteUSTrad",
                     fontSize: 16,
@@ -130,9 +134,18 @@ class Home extends StatelessWidget {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-                    _buildAlternativeLook("Casual Day", "assets/home/outfit-1.png"),
-                    _buildAlternativeLook("Summer Vibes", "assets/home/outfit-2.png"),
-                    _buildAlternativeLook("Stylish Look", "assets/home/outfit-3.png"),
+                    _buildAlternativeLook(
+                      "Casual Day",
+                      "assets/home/outfit-1.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Summer Vibes",
+                      "assets/home/outfit-2.png",
+                    ),
+                    _buildAlternativeLook(
+                      "Stylish Look",
+                      "assets/home/outfit-3.png",
+                    ),
                   ],
                 ),
               ),
@@ -268,7 +281,7 @@ String _getCurrentDay() {
     "Wednesday",
     "Thursday",
     "Friday",
-    "Saturday"
+    "Saturday",
   ];
   return days[now.weekday % 7]; // weekday goes 1 (Mon) → 7 (Sun)
 }

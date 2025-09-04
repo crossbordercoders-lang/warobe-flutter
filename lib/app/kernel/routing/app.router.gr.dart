@@ -157,6 +157,22 @@ class LandingRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MyClosetsScreen]
+class MyClosetsRoute extends PageRouteInfo<void> {
+  const MyClosetsRoute({List<PageRouteInfo>? children})
+    : super(MyClosetsRoute.name, initialChildren: children);
+
+  static const String name = 'MyClosetsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MyClosetsScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [MyCreditsScreen]
 class MyCreditsRoute extends PageRouteInfo<void> {
   const MyCreditsRoute({List<PageRouteInfo>? children})
