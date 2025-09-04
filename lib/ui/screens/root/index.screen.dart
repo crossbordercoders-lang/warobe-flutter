@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:floaty_nav_bar/floaty_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
 
@@ -54,10 +55,9 @@ class RootScreenBody extends StatelessWidget {
                     fontFamily: "PlaywriteUSTrad",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
                   ),
-                  icon: Image.asset(
-                    "assets/tabbar/home_icon.png",
-                    width: isSmall ? 20 : 22,
-                    height: isSmall ? 20 : 22,
+                  icon: Icon(
+                    MdiIcons.homeOutline,
+                    size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 0
                         ? Colors.white
                         : Colors.black,
@@ -82,10 +82,9 @@ class RootScreenBody extends StatelessWidget {
                     fontFamily: "PlaywriteUSTrad",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
                   ),
-                  icon: Image.asset(
-                    "assets/tabbar/add_icon.png",
-                    width: isSmall ? 20 : 22,
-                    height: isSmall ? 20 : 22,
+                  icon: Icon(
+                    MdiIcons.wardrobeOutline,
+                    size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 1
                         ? Colors.white
                         : Colors.black,
@@ -110,10 +109,9 @@ class RootScreenBody extends StatelessWidget {
                     fontFamily: "PlaywriteUSTrad",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
                   ),
-                  icon: Image.asset(
-                    "assets/tabbar/wardrobe_icon.png",
-                    width: isSmall ? 20 : 22,
-                    height: isSmall ? 20 : 22,
+                  icon: Icon(
+                    MdiIcons.tshirtCrewOutline,
+                    size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 2
                         ? Colors.white
                         : Colors.black,
@@ -138,10 +136,9 @@ class RootScreenBody extends StatelessWidget {
                     fontFamily: "PlaywriteUSTrad",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
                   ),
-                  icon: Image.asset(
-                    "assets/tabbar/profile_icon.png",
-                    width: isSmall ? 20 : 22,
-                    height: isSmall ? 20 : 22,
+                  icon: Icon(
+                    MdiIcons.accountOutline,
+                    size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 3
                         ? Colors.white
                         : Colors.black,

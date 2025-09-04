@@ -66,7 +66,6 @@ class Home extends StatelessWidget {
                     ),
                   ),
                 ),
-
               ),
 
               // Outfit Grid
@@ -280,8 +279,15 @@ class Home extends StatelessWidget {
     if (image?.contains('assets') == true) {
       return Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16), // Rounded corners
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
+              spreadRadius: 1,
+              blurRadius: 6,
+              offset: const Offset(0, 3), // subtle shadow below
+            ),
+          ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -296,8 +302,15 @@ class Home extends StatelessWidget {
     } else {
       return Container(
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16), // Rounded corners
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
+              spreadRadius: 1,
+              blurRadius: 6,
+              offset: const Offset(0, 3), // subtle shadow below
+            ),
+          ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -330,13 +343,13 @@ class Home extends StatelessWidget {
               width: 160,
               height: 192,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(16), // Rounded corners
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2), // shadow color
-                    blurRadius: 2, // how soft the shadow is
-                    spreadRadius: 2, // how much it spreads
-                    offset: const Offset(0, 2), // position: x, y
+                    color: Colors.black.withValues(alpha: 0.08),
+                    spreadRadius: 1,
+                    blurRadius: 6,
+                    offset: const Offset(0, 3), // subtle shadow below
                   ),
                 ],
               ),
