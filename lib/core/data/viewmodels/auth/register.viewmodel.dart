@@ -112,7 +112,7 @@ class RegisterViewModel extends BlockableViewModel {
       // if (setupApi != null) {
       String message = "";
       ValidatorState validatePhoneNumber = ValidatorHelper.validatePhoneNumber(
-        mobileController.text,
+        phoneController.text,
       );
       ValidatorState validatePassword = ValidatorHelper.validatePassword(
         passwordController.text,

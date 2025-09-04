@@ -48,18 +48,18 @@ class _Signup extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: Form(
-        key: model.formKey,
-        child: KeyboardActions(
-          config: model.buildKeyboardConfig(context),
-          child: Stack(
-            children: [
-              Image.asset(
-                "assets/login/login_bg.png",
-                fit: BoxFit.cover, // keeps aspect ratio
-              ),
-              SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
+      body: KeyboardActions(
+        config: model.buildKeyboardConfig(context),
+        child: Stack(
+          children: [
+            Image.asset(
+              "assets/login/login_bg.png",
+              fit: BoxFit.cover, // keeps aspect ratio
+            ),
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Form(
+                key: model.formKey,
                 child: Column(
                   children: [
                     Center(
@@ -202,8 +202,8 @@ class _Signup extends StatelessWidget {
                             onChanged: (mobile) {
                               model.completeMobile(mobile);
                             },
-                            invalidNumberMessage:
-                                'Please enter a valid mobile number',
+                            // invalidNumberMessage:
+                            //     'Please enter a valid mobile number',
                             showFieldCountryFlag: false,
                             // 👈 Hides the flag
                             validator: (mobile) {
@@ -342,8 +342,8 @@ class _Signup extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
