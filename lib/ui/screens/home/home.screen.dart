@@ -42,233 +42,237 @@ class Home extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          // padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Subtitle moved under AppBar
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: 16.0,
-                  left: 16.0,
-                  right: 16.0,
-                  bottom: 20.0,
-                ),
-                child: Center(
-                  child: Text(
-                    "Based on your wardrobe and today’s weather",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: "PlaywriteUSModern",
-                      color: Colors.grey.shade700,
-                      fontSize: 16,
-                    ),
+        child: RefreshIndicator(
+          onRefresh: () async {
+            model.getHome(context);
+          },
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Subtitle moved under AppBar
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: 16.0,
+                    left: 16.0,
+                    right: 16.0,
+                    bottom: 20.0,
                   ),
-                ),
-              ),
-
-              // Outfit Grid
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 16),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: model.loading
-                    ? SizedBox(
-                        height: 300,
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    : GridView.count(
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 16,
-                        crossAxisSpacing: 16,
-                        childAspectRatio: 1,
-                        children: [
-                          if (model.outfits.length == 4) ...{
-                            _buildOutfitCard(
-                              '${model.outfits[0].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[1].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[2].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[3].ai?.original}',
-                            ),
-                          } else if (model.outfits.length == 3) ...{
-                            _buildOutfitCard(
-                              '${model.outfits[0].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[1].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[2].ai?.original}',
-                            ),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                          } else if (model.outfits.length == 2) ...{
-                            _buildOutfitCard(
-                              '${model.outfits[0].ai?.original}',
-                            ),
-                            _buildOutfitCard(
-                              '${model.outfits[1].ai?.original}',
-                            ),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                          } else if (model.outfits.length == 1) ...{
-                            _buildOutfitCard(
-                              '${model.outfits[0].ai?.original}',
-                            ),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                            _buildOutfitCard("assets/images/placeholder.png"),
-                          },
-                        ],
-                      ),
-              ),
-
-              // Weather info inside a rounded white card
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 24,
-                  horizontal: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.cloud_outlined,
-                      size: 18,
-                      color: Colors.grey,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      "${_getCurrentDay()} | Perfect for today’s weather 👌",
+                  child: Center(
+                    child: Text(
+                      "Based on your wardrobe and today’s weather",
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: "PlaywriteUSModern",
-                        fontSize: 13,
                         color: Colors.grey.shade700,
-                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
                       ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Alternative Looks
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Padding(
-                  padding: EdgeInsets.only(left: 16.0, right: 16.0),
-                  child: Text(
-                    "My Closets",
-                    style: TextStyle(
-                      fontFamily: "PlaywriteUSTrad",
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-              ),
 
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16.0),
-                child: model.loading
-                    ? SizedBox(
-                        height: 224,
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                    : SizedBox(
-                        height: 224,
-                        child: ListView.separated(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
-                          separatorBuilder: (context, index) =>
-                              SizedBox(width: 12),
-                          scrollDirection: Axis.horizontal,
+                // Outfit Grid
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: model.loading
+                      ? SizedBox(
+                          height: 300,
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      : GridView.count(
+                          physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            final item = model.closets[index];
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 16,
+                          crossAxisSpacing: 16,
+                          childAspectRatio: 1,
+                          children: [
+                            if (model.outfits.length == 4) ...{
+                              _buildOutfitCard(
+                                '${model.outfits[0].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[1].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[2].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[3].ai?.original}',
+                              ),
+                            } else if (model.outfits.length == 3) ...{
+                              _buildOutfitCard(
+                                '${model.outfits[0].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[1].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[2].ai?.original}',
+                              ),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                            } else if (model.outfits.length == 2) ...{
+                              _buildOutfitCard(
+                                '${model.outfits[0].ai?.original}',
+                              ),
+                              _buildOutfitCard(
+                                '${model.outfits[1].ai?.original}',
+                              ),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                            } else if (model.outfits.length == 1) ...{
+                              _buildOutfitCard(
+                                '${model.outfits[0].ai?.original}',
+                              ),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/images/placeholder.png"),
+                            },
+                          ],
+                        ),
+                ),
 
-                            return _buildAlternativeLook(
-                              "${item.name}",
-                              item.outfits.first.ai?.original ??
-                                  item.items.first.images?.original,
-                            );
-                          },
-                          itemCount: model.closets.length,
+                // Weather info inside a rounded white card
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 24,
+                    horizontal: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.cloud_outlined,
+                        size: 18,
+                        color: Colors.grey,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        "${_getCurrentDay()} | Perfect for today’s weather 👌",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 13,
+                          color: Colors.grey.shade700,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Buttons
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      elevation: 0,
-                      backgroundColor: Colors.orange.shade300,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                    ),
-                    child: const Text(
-                      "Generate Outfit",
-                      style: TextStyle(
-                        fontFamily: "PlaywriteUSModern",
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      NavigationHelper.navigateToAddItemScreen(context);
-                    },
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      side: BorderSide(color: Colors.orange.shade300),
-                    ),
+
+                // Alternative Looks
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 16.0, right: 16.0),
                     child: Text(
-                      "My wardrobe",
+                      "My Closets",
                       style: TextStyle(
-                        fontFamily: "PlaywriteUSModern",
+                        fontFamily: "PlaywriteUSTrad",
                         fontSize: 16,
-                        color: Colors.orange.shade300,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
+                  child: model.loading
+                      ? SizedBox(
+                          height: 224,
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      : SizedBox(
+                          height: 224,
+                          child: ListView.separated(
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                            separatorBuilder: (context, index) =>
+                                SizedBox(width: 12),
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              final item = model.closets[index];
+
+                              return _buildAlternativeLook(
+                                "${item.name}",
+                                item.outfits.first.ai?.original ??
+                                    item.items.first.images?.original,
+                              );
+                            },
+                            itemCount: model.closets.length,
+                          ),
+                        ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Buttons
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        elevation: 0,
+                        backgroundColor: Colors.orange.shade300,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      child: const Text(
+                        "Generate Outfit",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () {
+                        NavigationHelper.navigateToAddItemScreen(context);
+                      },
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        side: BorderSide(color: Colors.orange.shade300),
+                      ),
+                      child: Text(
+                        "My wardrobe",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 16,
+                          color: Colors.orange.shade300,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
