@@ -138,34 +138,38 @@ class Home extends StatelessWidget {
                 ),
 
                 // Weather info inside a rounded white card
-                Container(
+                Padding(
                   padding: const EdgeInsets.symmetric(
-                    vertical: 24,
-                    horizontal: 16,
+                    horizontal: 16.0,
+                    vertical: 24.0,
                   ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.cloud_outlined,
-                        size: 18,
-                        color: Colors.grey,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        "${_getCurrentDay()} | Perfect for today’s weather 👌",
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontSize: 13,
-                          color: Colors.grey.shade700,
-                          fontWeight: FontWeight.w500,
+                  child: Container(
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.cloud_outlined,
+                          size: 18,
+                          color: Colors.grey,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        Text(
+                          "${_getCurrentDay()} | Perfect for today’s weather 👌",
+                          style: TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            fontSize: 13,
+                            color: Colors.grey.shade700,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
 
@@ -225,19 +229,35 @@ class Home extends StatelessWidget {
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
                         elevation: 0,
-                        backgroundColor: Colors.orange.shade300,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        padding: EdgeInsets.zero,
+                        fixedSize: Size(
+                          MediaQuery.of(context).size.width,
+                          56, // 🔹 fixed height
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
+                        backgroundColor: Colors.transparent,
                       ),
-                      child: const Text(
-                        "Generate Outfit",
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                      child: Ink(
+                        decoration: BoxDecoration(
+                          image: const DecorationImage(
+                            image: AssetImage('assets/images/button_closet.png'),
+                            fit: BoxFit.cover,
+                          ),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Container(
+                          alignment: Alignment.center,
+                          child: const Text(
+                            "Generate Outfit",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                     ),

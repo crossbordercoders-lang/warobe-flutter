@@ -98,29 +98,54 @@ class ClosetItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Top ListTile
-            ListTile(
-              dense: true,
-              visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-              contentPadding: EdgeInsets.zero,
-              minVerticalPadding: 0,
-              title: Text(
-                closet.name ?? '',
-                style: TextStyle(
-                  fontFamily: "PlaywriteUSModern",
-                  fontWeight: FontWeight.normal,
-                  fontSize: 14,
-                  color: Color(0xFF3A3A3A),
+            // ListTile(
+            //   dense: true,
+            //   visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+            //   contentPadding: EdgeInsets.zero,
+            //   minVerticalPadding: 0,
+            //   title: Text(
+            //     closet.name ?? '',
+            //     style: TextStyle(
+            //       fontFamily: "PlaywriteUSModern",
+            //       fontWeight: FontWeight.normal,
+            //       fontSize: 14,
+            //       color: Color(0xFF3A3A3A),
+            //     ),
+            //   ),
+            //   subtitle: Text(
+            //     '${(closet.itemCount) + (closet.outfitCount)} Items',
+            //     style: TextStyle(
+            //       fontFamily: "PlaywriteUSModern",
+            //       fontWeight: FontWeight.normal,
+            //       fontSize: 14,
+            //       color: Color(0xFF877064),
+            //     ),
+            //   ),
+            // ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  closet.name ?? '',
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: Color(0xFF3A3A3A),
+                  ),
                 ),
-              ),
-              subtitle: Text(
-                '${(closet.itemCount) + (closet.outfitCount)} Items',
-                style: TextStyle(
-                  fontFamily: "PlaywriteUSModern",
-                  fontWeight: FontWeight.normal,
-                  fontSize: 14,
-                  color: Color(0xFF877064),
+                const SizedBox(height: 2),
+                // small spacing between title & subtitle
+                Text(
+                  '${(closet.itemCount) + (closet.outfitCount)} Items',
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontWeight: FontWeight.normal,
+                    fontSize: 14,
+                    color: Color(0xFF877064),
+                  ),
                 ),
-              ),
+              ],
             ),
 
             if ((closet.closetImages?.length ?? 0) > 0)
