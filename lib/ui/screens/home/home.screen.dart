@@ -242,7 +242,9 @@ class Home extends StatelessWidget {
                       child: Ink(
                         decoration: BoxDecoration(
                           image: const DecorationImage(
-                            image: AssetImage('assets/images/button_closet.png'),
+                            image: AssetImage(
+                              'assets/images/button_closet.png',
+                            ),
                             fit: BoxFit.cover,
                           ),
                           borderRadius: BorderRadius.circular(30),
