@@ -59,6 +59,53 @@ class AuthRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ClosetDetailScreen]
+class ClosetDetailRoute extends PageRouteInfo<ClosetDetailRouteArgs> {
+  ClosetDetailRoute({
+    Key? key,
+    required Closet closet,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ClosetDetailRoute.name,
+         args: ClosetDetailRouteArgs(key: key, closet: closet),
+         initialChildren: children,
+       );
+
+  static const String name = 'ClosetDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ClosetDetailRouteArgs>();
+      return ClosetDetailScreen(key: args.key, closet: args.closet);
+    },
+  );
+}
+
+class ClosetDetailRouteArgs {
+  const ClosetDetailRouteArgs({this.key, required this.closet});
+
+  final Key? key;
+
+  final Closet closet;
+
+  @override
+  String toString() {
+    return 'ClosetDetailRouteArgs{key: $key, closet: $closet}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ClosetDetailRouteArgs) return false;
+    return key == other.key && closet == other.closet;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ closet.hashCode;
+}
+
+/// generated route for
 /// [ExpListScreen]
 class ExpListRoute extends PageRouteInfo<ExpListRouteArgs> {
   ExpListRoute({

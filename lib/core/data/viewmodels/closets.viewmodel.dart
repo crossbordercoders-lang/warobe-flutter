@@ -60,7 +60,7 @@ class ClosetsViewModel extends BlockableViewModel {
   }
 
   ///
-  update(AuthState state) {
+  void update(AuthState state) {
     user = state.user;
     notifyListeners();
   }
@@ -79,7 +79,7 @@ class ClosetsViewModel extends BlockableViewModel {
     loading = true;
     toggleBlocking(block: true, notify: true);
     try {
-      final response = await _closetEndpoint.getClosets(page: currentPage);
+      final response = await _closetEndpoint.getHomeClosets(page: currentPage);
       final items = response.manyData(Closet.fromJson) ?? [];
       closets.addAll(
         items.map((e) {
@@ -115,7 +115,6 @@ class ClosetsViewModel extends BlockableViewModel {
           context,
         ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
     } finally {
       loading = false;
       toggleBlocking(block: false, notify: true);
@@ -138,7 +137,7 @@ class ClosetsViewModel extends BlockableViewModel {
   void loadMore(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
-      final response = await _closetEndpoint.getClosets(page: currentPage);
+      final response = await _closetEndpoint.getHomeClosets(page: currentPage);
       final items = response.manyData(Closet.fromJson) ?? [];
       closets.addAll(
         items.map((e) {
@@ -174,7 +173,6 @@ class ClosetsViewModel extends BlockableViewModel {
           context,
         ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
     } finally {
       loading = false;
       toggleBlocking(block: false, notify: true);

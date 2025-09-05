@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closets.viewmodel.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
 class MyClosetsScreen extends StatelessWidget {
@@ -70,143 +71,145 @@ class ClosetItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          // Top shadow
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            offset: const Offset(0, -2),
-            // goes upward
-            blurRadius: 4,
-            spreadRadius: 1,
-          ), // Bottom shadow
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            offset: const Offset(0, 2),
-            // goes downward
-            blurRadius: 4,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Top ListTile
-            // ListTile(
-            //   dense: true,
-            //   visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-            //   contentPadding: EdgeInsets.zero,
-            //   minVerticalPadding: 0,
-            //   title: Text(
-            //     closet.name ?? '',
-            //     style: TextStyle(
-            //       fontFamily: "PlaywriteUSModern",
-            //       fontWeight: FontWeight.normal,
-            //       fontSize: 14,
-            //       color: Color(0xFF3A3A3A),
-            //     ),
-            //   ),
-            //   subtitle: Text(
-            //     '${(closet.itemCount) + (closet.outfitCount)} Items',
-            //     style: TextStyle(
-            //       fontFamily: "PlaywriteUSModern",
-            //       fontWeight: FontWeight.normal,
-            //       fontSize: 14,
-            //       color: Color(0xFF877064),
-            //     ),
-            //   ),
-            // ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  closet.name ?? '',
-                  style: const TextStyle(
-                    fontFamily: "PlaywriteUSModern",
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: Color(0xFF3A3A3A),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                // small spacing between title & subtitle
-                Text(
-                  '${(closet.itemCount) + (closet.outfitCount)} Items',
-                  style: const TextStyle(
-                    fontFamily: "PlaywriteUSModern",
-                    fontWeight: FontWeight.normal,
-                    fontSize: 14,
-                    color: Color(0xFF877064),
-                  ),
-                ),
-              ],
+    return GestureDetector(
+      onTap: () {
+        NavigationHelper.navigateToClosetDetail(context, closet);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            // Top shadow
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              offset: const Offset(0, -2),
+              // goes upward
+              blurRadius: 4,
+              spreadRadius: 1,
+            ), // Bottom shadow
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              offset: const Offset(0, 2),
+              // goes downward
+              blurRadius: 4,
+              spreadRadius: 1,
             ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    // optional rounded corners
+                    child: Image.network(
+                      closet.image?.thumb ?? closet.defaultImage ?? '',
+                      width: 36,
+                      height: 36,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => const Icon(
+                        Icons.folder,
+                        size: 36,
+                        color: Color(0xFF877064),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
 
-            if ((closet.closetImages?.length ?? 0) > 0)
-              const SizedBox(height: 8),
+                  // Title & Subtitle
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        closet.name ?? '',
+                        style: const TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                          color: Color(0xFF3A3A3A),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        "${closet.itemCount} item(s) - ${closet.outfitCount} saved outfit(s)",
+                        style: const TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontWeight: FontWeight.normal,
+                          fontSize: 14,
+                          color: Color(0xFF877064),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
 
-            // Grid with 4 items
-            if ((closet.closetImages?.length ?? 0) > 0)
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: closet.closetImages?.length ?? 0,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                ),
-                itemBuilder: (context, index) {
-                  if (index < (closet.closetImages?.length ?? 0)) {
-                    return ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Stack(
-                        children: [
-                          // Your image
-                          Image.network(
-                            closet.closetImages![index].image ?? '',
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            height: double.infinity,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(color: Colors.grey.shade200);
-                            },
-                          ),
+              if ((closet.closetImages?.length ?? 0) > 0)
+                const SizedBox(height: 8),
 
-                          // Gradient overlay
-                          Container(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Colors.black.withValues(alpha: 0.5),
-                                  Colors.transparent,
-                                ],
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
+              // Grid with 4 items
+              if ((closet.closetImages?.length ?? 0) > 0)
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: closet.closetImages?.length ?? 0,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 8,
+                  ),
+                  itemBuilder: (context, index) {
+                    if (index < (closet.closetImages?.length ?? 0)) {
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Stack(
+                          children: [
+                            // Your image
+                            Image.network(
+                              closet.closetImages![index].image ?? '',
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              height: double.infinity,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(color: Colors.grey.shade200);
+                              },
+                            ),
+
+                            // Gradient overlay
+                            Container(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.black.withValues(alpha: 0.5),
+                                    Colors.transparent,
+                                  ],
+                                  begin: Alignment.bottomCenter,
+                                  end: Alignment.topCenter,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
-                  } else {
-                    return Container(
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(Icons.add, color: Colors.grey),
-                    );
-                  }
-                },
-              ),
-          ],
+                          ],
+                        ),
+                      );
+                    } else {
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Icon(Icons.add, color: Colors.grey),
+                      );
+                    }
+                  },
+                ),
+            ],
+          ),
         ),
       ),
     );

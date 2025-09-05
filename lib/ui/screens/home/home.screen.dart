@@ -257,7 +257,7 @@ class Home extends StatelessWidget {
                         decoration: BoxDecoration(
                           image: const DecorationImage(
                             image: AssetImage(
-                              'assets/images/button_closet.png',
+                              'assets/images/button.png',
                             ),
                             fit: BoxFit.cover,
                           ),

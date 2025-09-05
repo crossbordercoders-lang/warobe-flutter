@@ -46,4 +46,14 @@ abstract class ClosetEndpoint {
     @Query('per_page') int perPage = 10,
     @Query('include') String include = 'outfits,items',
   });
+
+  /// get outfits
+  @GET('home-wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> getHomeClosets({
+    @Query('page') int page = 1,
+    @Query('per_page') int perPage = 10,
+    @Query('include') String include = 'outfits,items',
+  });
 }

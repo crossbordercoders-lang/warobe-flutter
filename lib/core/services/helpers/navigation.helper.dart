@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 
 ///
@@ -74,6 +75,10 @@ class NavigationHelper {
 
   static void navigateToOutfitPopAndPush(BuildContext context, Outfit outfit) {
     context.router.root.popAndPush(OutfitRoute(data: outfit));
+  }
+
+  static void navigateToClosetDetail(BuildContext context, Closet closet) {
+    context.router.root.push(ClosetDetailRoute(closet: closet));
   }
 
   static void navigateFromNotification() {}

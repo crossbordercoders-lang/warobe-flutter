@@ -65,6 +65,7 @@ dependencies:
   material_design_icons_flutter: ^7.0.7296
   pinput: ^5.0.2
   phone_form_field: ^10.0.10
+  flutter_image_overlap: ^0.0.8
 
 dev_dependencies:
   flutter_test:
