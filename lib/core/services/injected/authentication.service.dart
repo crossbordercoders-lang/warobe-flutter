@@ -10,7 +10,9 @@ import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/models/setup.model.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/login.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/otp_request_dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/token.endpoint.dart';
@@ -104,8 +106,19 @@ class AuthenticationService {
           );
 
       if (isSuccess) {
-        EasyLoading.showSuccess('Login successful...');
-        if (context.mounted) NavigationHelper.navigateToHome(context);
+        final User? user = await authDAO.getUser();
+
+        if (user?.isPhoneVerified == false) {
+          try {
+            if (context.mounted) await resend(context, show: false);
+          } catch (e) {
+            return;
+          }
+          if (context.mounted) NavigationHelper.navigateToOTO(context, false);
+        } else {
+          EasyLoading.showSuccess('Login successful...');
+          if (context.mounted) NavigationHelper.navigateToHome(context);
+        }
       } else {
         EasyLoading.showError('Invalid user id or password');
       }
@@ -160,29 +173,101 @@ class AuthenticationService {
   ///
   /// Register
   ///
-  // Future<void> signup(BuildContext context, RegisterRequestDTO data) async {
-  //   try {
-  //     DialogService.of(context).showLoadingDialog();
-  //     final List<LoginResponseDTO> response = await authEndpoint.signup(
-  //       data,
-  //       "",
-  //     );
-  //     DialogService.of(context).closeLoadingDialog();
-  //     /*if (response.isNotEmpty && response.first.status == "Success") {
-  //     } else {
-  //       await DialogService.of(context)
-  //           .showError('Invalid details please try again later');
-  //     }*/
-  //   } catch (e) {
-  //     DialogService.of(context).closeLoadingDialog();
-  //     if (e is ErrorResponse) {
-  //       DialogService.of(context).showError(
-  //         'Something went wrong please try again',
-  //         title: 'MicroLabs',
-  //       );
-  //     }
-  //   }
-  // }
+  Future<void> signup(BuildContext context, RegisterRequestDTO data) async {
+    try {
+      EasyLoading.show(status: 'Registering...');
+      final DataResponse response = await authEndpoint.signup(data);
+      LoginResponseDTO? login = response.data(LoginResponseDTO.fromJson);
+      bool isSuccess =
+          login?.accessToken != null &&
+          login?.refreshToken != null &&
+          login?.expiresIn != null &&
+          await _processAuthentication(
+            login!.accessToken!,
+            login.refreshToken!,
+            login.expiresIn!,
+          );
+      if (isSuccess) {
+        EasyLoading.showSuccess(
+          'Registration successful, OTP sent to your mobile number',
+        );
+        if (context.mounted) NavigationHelper.navigateToOTO(context, true);
+      } else {
+        EasyLoading.showError('Invalid user id or password');
+      }
+    } on DioException catch (e) {
+      if (e is ErrorResponse) {
+        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
+      } else if (e.error is SocketException) {
+        EasyLoading.showError('Please check your Internet');
+      } else {
+        EasyLoading.showError('${e.message}');
+      }
+    } catch (e) {
+      EasyLoading.showError('Error $e');
+    } finally {
+      EasyLoading.dismiss();
+    }
+  }
+
+  ///
+  /// Register
+  ///
+  Future<void> verify(BuildContext context, OtpRequestDTO dto) async {
+    try {
+      EasyLoading.show(status: 'Verify User...');
+      final DataResponse response = await authEndpoint.verify(dto);
+      User? data = response.data(User.fromJson);
+
+      if (data != null) {
+        EasyLoading.showSuccess('Verification successful');
+
+        authState.setUser(data);
+        await authDAO.saveUser(data);
+
+        if (context.mounted) NavigationHelper.navigateToHome(context);
+      }
+    } on DioException catch (e) {
+      if (e is ErrorResponse) {
+        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
+      } else if (e.error is SocketException) {
+        EasyLoading.showError('Please check your Internet');
+      } else {
+        EasyLoading.showError('${e.message}');
+      }
+    } catch (e) {
+      EasyLoading.showError('Error $e');
+    } finally {
+      EasyLoading.dismiss();
+    }
+  }
+
+  ///
+  /// Register
+  ///
+  Future<void> resend(BuildContext context, {bool show = true}) async {
+    try {
+      if (show) EasyLoading.show(status: 'Resending OTP...');
+      final DataResponse response = await authEndpoint.resend();
+      User? data = response.data(User.fromJson);
+
+      if (data != null) {
+        EasyLoading.showSuccess('OTP sent successfully');
+      }
+    } on DioException catch (e) {
+      if (e is ErrorResponse) {
+        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
+      } else if (e.error is SocketException) {
+        EasyLoading.showError('Please check your Internet');
+      } else {
+        EasyLoading.showError('${e.message}');
+      }
+    } catch (e) {
+      EasyLoading.showError('Error $e');
+    } finally {
+      EasyLoading.dismiss();
+    }
+  }
 
   ///
   /// Initialize the service
@@ -292,8 +377,10 @@ class AuthenticationService {
   Future<void> reset({bool clear = true}) async {
     try {
       if (clear) authState.clearAll();
-
-      final User? user = await authDAO.getUser();
+      User? user;
+      try {
+        user = await authDAO.getUser();
+      } catch (_) {}
       final String? accessToken = await authDAO.getAccessToken();
       final String? userId = await authDAO.getCustomerVehicleId();
 

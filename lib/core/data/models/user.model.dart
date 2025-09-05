@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:wardrobe_flutter/core/data/resources/converters/gender.onverter.dart';
+import 'package:wardrobe_flutter/core/data/resources/converters/string.to.int.converter.dart';
 import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 
 part 'user.model.g.dart';
@@ -52,6 +53,13 @@ class User {
   @JsonKey(name: 'avatar')
   String? avatar;
 
+  @StringOrIntToIntConverter()
   @JsonKey(name: 'credits')
   int? credits;
+
+  @JsonKey(name: 'items_count')
+  int? itemCount;
+
+  @JsonKey(name: 'outfits_count')
+  int? outfitsCount;
 }

@@ -94,44 +94,59 @@ class Home extends StatelessWidget {
                           children: [
                             if (model.outfits.length == 4) ...{
                               _buildOutfitCard(
-                                '${model.outfits[0].ai?.original}',
+                                model.outfits[0].ai?.original ??
+                                    "assets/home/top.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[1].ai?.original}',
+                                model.outfits[1].ai?.original ??
+                                    "assets/home/bottom.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[2].ai?.original}',
+                                model.outfits[2].ai?.original ??
+                                    "assets/home/shoe.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[3].ai?.original}',
+                                model.outfits[3].ai?.original ??
+                                    "assets/home/cap.png",
                               ),
                             } else if (model.outfits.length == 3) ...{
                               _buildOutfitCard(
-                                '${model.outfits[0].ai?.original}',
+                                model.outfits[0].ai?.original ??
+                                    "assets/home/top.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[1].ai?.original}',
+                                model.outfits[1].ai?.original ??
+                                    "assets/home/bottom.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[2].ai?.original}',
+                                model.outfits[2].ai?.original ??
+                                    "assets/home/shoe.png",
                               ),
-                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/home/cap.png"),
                             } else if (model.outfits.length == 2) ...{
                               _buildOutfitCard(
-                                '${model.outfits[0].ai?.original}',
+                                model.outfits[0].ai?.original ??
+                                    "assets/home/top.png",
                               ),
                               _buildOutfitCard(
-                                '${model.outfits[1].ai?.original}',
+                                model.outfits[1].ai?.original ??
+                                    "assets/home/bottom.png",
                               ),
-                              _buildOutfitCard("assets/images/placeholder.png"),
-                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/home/shoe.png"),
+                              _buildOutfitCard("assets/home/cap.png"),
                             } else if (model.outfits.length == 1) ...{
                               _buildOutfitCard(
-                                '${model.outfits[0].ai?.original}',
+                                model.outfits[0].ai?.original ??
+                                    "assets/home/top.png",
                               ),
-                              _buildOutfitCard("assets/images/placeholder.png"),
-                              _buildOutfitCard("assets/images/placeholder.png"),
-                              _buildOutfitCard("assets/images/placeholder.png"),
+                              _buildOutfitCard("assets/home/bottom.png"),
+                              _buildOutfitCard("assets/home/shoe.png"),
+                              _buildOutfitCard("assets/home/cap.png"),
+                            } else ...{
+                              _buildOutfitCard("assets/home/top.png"),
+                              _buildOutfitCard("assets/home/bottom.png"),
+                              _buildOutfitCard("assets/home/shoe.png"),
+                              _buildOutfitCard("assets/home/cap.png"),
                             },
                           ],
                         ),
@@ -209,8 +224,7 @@ class Home extends StatelessWidget {
 
                               return _buildAlternativeLook(
                                 "${item.name}",
-                                item.outfits.first.ai?.original ??
-                                    item.items.first.images?.original,
+                                item.image?.original ?? item.defaultImage,
                               );
                             },
                             itemCount: model.closets.length,

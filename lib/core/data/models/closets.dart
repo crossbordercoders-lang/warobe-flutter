@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:wardrobe_flutter/core/data/models/closet.image.dart';
+import 'package:wardrobe_flutter/core/data/models/image.item.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 
@@ -40,6 +41,12 @@ class Closet {
   @JsonKey(name: 'item_count')
   final int itemCount;
 
+  @JsonKey(name: 'default_image')
+  final String? defaultImage;
+
+  @JsonKey(name: 'images')
+  final ImageItem? image;
+
   @JsonKey(includeFromJson: false, includeToJson: false)
   List<ClosetImage>? closetImages;
 
@@ -52,5 +59,7 @@ class Closet {
     this.outfits,
     this.itemCount,
     this.outfitCount,
+    this.defaultImage,
+    this.image,
   );
 }

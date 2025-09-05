@@ -44,11 +44,21 @@ class _LandingScreenState extends State<LandingScreen> {
         await _localStorage.retrieveBool('isTutorialVisited') ?? false;
 
     // Add delay before redirecting
-    Future.delayed(const Duration(seconds: 5), () {
+    Future.delayed(const Duration(seconds: 5), () async {
       if (mounted) {
         if (isTutorialVisited) {
           if (_authenticationService.authenticated) {
-            NavigationHelper.navigateToHome(context);
+            if (_authenticationService.user?.isPhoneVerified == true) {
+              NavigationHelper.navigateToHome(context);
+            } else if (_authenticationService.user?.isPhoneVerified == false) {
+              if (context.mounted) {
+                NavigationHelper.navigateToOTOOnly(context, false);
+              }
+            } else {
+              if (context.mounted) {
+                NavigationHelper.navigateToLogin(context);
+              }
+            }
           } else {
             NavigationHelper.navigateToLogin(context);
           }

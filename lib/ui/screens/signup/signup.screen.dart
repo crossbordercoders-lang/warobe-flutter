@@ -1,11 +1,9 @@
-import 'dart:developer';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl_mobile_field/intl_mobile_field.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/register.viewmodel.dart';
 
 @RoutePage()
@@ -120,7 +118,7 @@ class _Signup extends StatelessWidget {
 
                           _buildDropdown(
                             "Gender",
-                            ["Male", "Female", "Other"],
+                            ["Male", "Female"],
                             model.gender,
                             model,
                           ),
@@ -142,18 +140,38 @@ class _Signup extends StatelessWidget {
                             },
                           ),
 
-                          IntlMobileField(
-                            languageCode: "en",
-                            showDropdownIcon: false,
-                            initialCountryCode: model.country?.code,
-                            initialValue: '+${model.country?.dialCode}',
-                            fillColor: Colors.white,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(18),
-                              borderSide: BorderSide.none,
+                          PhoneFormField(
+                            validator: PhoneValidator.compose([
+                              PhoneValidator.required(context),
+                              PhoneValidator.validMobile(context),
+                            ]),
+
+                            initialValue: model.initialNumber,
+
+                            countrySelectorNavigator:
+                                const CountrySelectorNavigator.dialog(),
+                            onChanged: (phoneNumber) =>
+                                model.updatePhone(phoneNumber),
+
+                            enabled: true,
+                            isCountrySelectionEnabled: true,
+                            isCountryButtonPersistent: true,
+
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: "PlaywriteUSModern",
+                              fontWeight: FontWeight.w400,
+                              color: Colors.black,
                             ),
+                            // controller: model.mobileController,
                             decoration: InputDecoration(
-                              isDense: false,
+                              isDense: true,
+                              fillColor: Colors.white,
+                              filled: true,
+                              errorText: '',
                               hintText: 'Mobile Number',
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(18),
@@ -176,52 +194,14 @@ class _Signup extends StatelessWidget {
                                 horizontal: 16,
                               ),
                             ),
-                            dropdownTextStyle: TextStyle(
-                              fontSize: 16,
-                              fontFamily: "PlaywriteUSModern",
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black,
-                            ),
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontFamily: "PlaywriteUSModern",
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black,
-                            ),
-                            disableLengthCounter: true,
-                            textInputAction: TextInputAction.next,
-                            keyboardType: TextInputType.phone,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                            ],
-                            controller: model.phoneController,
-                            onCountryChanged: (country) {
-                              log('Country changed to: ${country.name}');
-                              model.selectedCountry(country);
-                            },
-                            onChanged: (mobile) {
-                              model.completeMobile(mobile);
-                            },
-                            // invalidNumberMessage:
-                            //     'Please enter a valid mobile number',
-                            showFieldCountryFlag: false,
-                            // 👈 Hides the flag
-                            validator: (mobile) {
-                              if (mobile == null) {
-                                return "Mobile number is required";
-                              } else if (mobile.completeNumber.isEmpty) {
-                                return "Mobile number is required";
-                              }
-                              return null;
-                            },
                           ),
 
-                          _buildTextField(
+                          _buildTextFieldPassword(
                             "Password",
                             model.passwordController,
                             Icons.lock,
                             node: model.passwordNode,
-                            obscureText: true,
+                            obscureText: model.obscureText,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return "Password required";
@@ -230,14 +210,27 @@ class _Signup extends StatelessWidget {
                               }
                               return null;
                             },
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                model.obscureText
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: Colors.grey,
+                              ),
+                              onPressed: () {
+                                model.updateVisibilityPassword(
+                                  !model.obscureText,
+                                );
+                              },
+                            ),
                           ),
 
-                          _buildTextField(
+                          _buildTextFieldPassword(
                             "Confirm Password",
                             model.confirmPasswordController,
                             Icons.lock_outline,
                             node: model.confirmPasswordNode,
-                            obscureText: true,
+                            obscureText: model.obscureTextConfirmPassword,
                             validator: (v) {
                               if (v == null || v.isEmpty) {
                                 return "Confirm your password";
@@ -246,6 +239,19 @@ class _Signup extends StatelessWidget {
                               }
                               return null;
                             },
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                model.obscureTextConfirmPassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                                color: Colors.grey,
+                              ),
+                              onPressed: () {
+                                model.updateVisibilityConfirmPassword(
+                                  !model.obscureTextConfirmPassword,
+                                );
+                              },
+                            ),
                           ),
 
                           _buildTextField(
@@ -393,6 +399,58 @@ class _Signup extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide.none,
         ),
+        errorText: "", // Always reserve space for error
+      ),
+    );
+  }
+
+  /// Reusable TextField with Material elevation
+  Widget _buildTextFieldPassword(
+    String hint,
+    TextEditingController controller,
+    IconData icon, {
+    TextInputType keyboardType = TextInputType.text,
+    String? Function(String?)? validator,
+    bool obscureText = false,
+    bool enabled = true,
+    FocusNode? node,
+    required IconButton suffixIcon,
+  }) {
+    return TextFormField(
+      controller: controller,
+      focusNode: node,
+      keyboardType: keyboardType,
+      validator: validator,
+      obscureText: obscureText,
+      enabled: enabled,
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(
+          fontSize: 16,
+          fontFamily: "PlaywriteUSModern",
+          fontWeight: FontWeight.w400,
+          color: Colors.black54,
+        ),
+        labelStyle: TextStyle(
+          fontSize: 16,
+          fontFamily: "PlaywriteUSModern",
+          fontWeight: FontWeight.w400,
+          color: Colors.black,
+        ),
+        prefixIcon: Icon(icon, color: Colors.black54),
+        filled: true,
+        fillColor: Colors.white,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 16,
+          horizontal: 16,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(18),
+          borderSide: BorderSide.none,
+        ),
+        errorText: "",
+        suffixIcon: suffixIcon,
       ),
     );
   }
@@ -411,6 +469,12 @@ class _Signup extends StatelessWidget {
           .map((e) => DropdownMenuItem(value: e, child: Text(e)))
           .toList(),
       validator: (v) => v == null ? "$label required" : null,
+      style: TextStyle(
+        fontSize: 16,
+        fontFamily: "PlaywriteUSModern",
+        fontWeight: FontWeight.w400,
+        color: Colors.black,
+      ),
       decoration: InputDecoration(
         hintText: label,
         hintStyle: TextStyle(
@@ -437,6 +501,7 @@ class _Signup extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           borderSide: BorderSide.none,
         ),
+        errorText: "", // Always reserve space for error
       ),
     );
   }

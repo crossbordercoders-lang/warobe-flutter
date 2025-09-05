@@ -205,6 +205,50 @@ class MyOutfitRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [OTPScreen]
+class OTPRoute extends PageRouteInfo<OTPRouteArgs> {
+  OTPRoute({Key? key, required bool isRegister, List<PageRouteInfo>? children})
+    : super(
+        OTPRoute.name,
+        args: OTPRouteArgs(key: key, isRegister: isRegister),
+        initialChildren: children,
+      );
+
+  static const String name = 'OTPRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<OTPRouteArgs>();
+      return OTPScreen(key: args.key, isRegister: args.isRegister);
+    },
+  );
+}
+
+class OTPRouteArgs {
+  const OTPRouteArgs({this.key, required this.isRegister});
+
+  final Key? key;
+
+  final bool isRegister;
+
+  @override
+  String toString() {
+    return 'OTPRouteArgs{key: $key, isRegister: $isRegister}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! OTPRouteArgs) return false;
+    return key == other.key && isRegister == other.isRegister;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ isRegister.hashCode;
+}
+
+/// generated route for
 /// [OnBoardingScreen]
 class OnBoardingRoute extends PageRouteInfo<void> {
   const OnBoardingRoute({List<PageRouteInfo>? children})

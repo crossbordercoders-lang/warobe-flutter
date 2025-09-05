@@ -1,14 +1,13 @@
 // ignore_for_file: public_member_api_docs
 
-import 'dart:developer';
-import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:intl_mobile_field/countries.dart';
-import 'package:intl_mobile_field/mobile_number.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/validator.helper.dart';
@@ -82,8 +81,7 @@ class RegisterViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<ConnectivityState, RegisterViewModel>(
-      create: (BuildContext context) =>
-          RegisterViewModel(AuthEndpoint())..getDialCodeFromCountryCode(),
+      create: (BuildContext context) => RegisterViewModel(AuthEndpoint()),
       update: (context, value, previous) =>
           previous!..updateConnectivityState(context, value),
       builder: builder,
@@ -99,9 +97,13 @@ class RegisterViewModel extends BlockableViewModel {
     return Provider.of<RegisterViewModel>(context, listen: listen);
   }
 
-  bool _obscureText = true;
+  bool _obscureTextPassword = true;
 
-  bool get obscureText => _obscureText;
+  bool get obscureText => _obscureTextPassword;
+
+  bool _obscureTextConfirmPassword = true;
+
+  bool get obscureTextConfirmPassword => _obscureTextConfirmPassword;
 
   void handleLogin(BuildContext context) async {
     if (!isConnected) {
@@ -126,11 +128,11 @@ class RegisterViewModel extends BlockableViewModel {
 
       if (validatePhoneNumber.isValid && validatePassword.isValid) {
         FocusScope.of(context).unfocus();
-        await authenticationService.authenticate(
-          context,
-          '${mobileNumber?.completeNumber}',
-          passwordController.text,
-        );
+        // await authenticationService.authenticate(
+        //   context,
+        //   '${mobileNumber?.completeNumber}',
+        //   passwordController.text,
+        // );
       } else {
         DialogService.of(context).showError(message);
       }
@@ -144,35 +146,31 @@ class RegisterViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  void updateVisibility(bool visibility) {
-    _obscureText = visibility;
+  void updateVisibilityPassword(bool visibility) {
+    _obscureTextPassword = visibility;
     notifyListeners();
   }
 
-  Country? country;
-  MobileNumber? mobileNumber;
-
-  void selectedCountry(Country value) {
-    country = value;
+  void updateVisibilityConfirmPassword(bool visibility) {
+    _obscureTextConfirmPassword = visibility;
     notifyListeners();
   }
 
-  void completeMobile(MobileNumber mobile) {
-    mobileNumber = mobile;
-    log(mobile.completeNumber);
-    notifyListeners();
+  IsoCode getCurrentIsoCode() {
+    final localeCode = ui.PlatformDispatcher.instance.locale.countryCode;
+
+    if (localeCode == null) return IsoCode.US; // fallback
+
+    return IsoCode.values.firstWhere(
+      (e) => e.name.toUpperCase() == localeCode,
+      orElse: () => IsoCode.US,
+    );
   }
 
-  Future<void> getDialCodeFromCountryCode() async {
-    country = countries.firstWhere((element) {
-      return element.code ==
-          (PlatformDispatcher.instance.locale.countryCode ?? 'US');
-    });
-    log(country!.code.toString());
-    log(country!.dialCode.toString());
-    log(country!.name.toString());
-    notifyListeners();
-  }
+  late PhoneNumber initialNumber = PhoneNumber(
+    isoCode: getCurrentIsoCode(),
+    nsn: '',
+  );
 
   void updateTerms(bool? val) {
     termsAgreed = val ?? false;
@@ -184,8 +182,41 @@ class RegisterViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  void handleSignUp(BuildContext context) {
-    if (formKey.currentState?.validate() == true) {
-    } else {}
+  Future<void> handleSignUp(BuildContext context) async {
+    final isFormValid = formKey.currentState?.validate() ?? false;
+
+    String message = "";
+
+    if (passwordController.text.isNotEmpty &&
+        confirmPasswordController.text.isNotEmpty &&
+        passwordController.text != confirmPasswordController.text) {
+      message = 'Password and confirm password should be equal';
+    }
+
+    if (isFormValid && message.isEmpty) {
+      FocusScope.of(context).unfocus();
+      await authenticationService.signup(
+        context,
+        RegisterRequestDTO(
+          username: usernameController.text,
+          firstName: firstNameController.text,
+          lastName: lastNameController.text,
+          gender: gender == 'Male' ? 1 : 2,
+          email: emailController.text,
+          countryCode: '+${initialNumber.countryCode}',
+          phoneNumber: initialNumber.nsn,
+          password: passwordController.text,
+          birthYear: birthYearController.text,
+          termsAgree: termsAgreed,
+        ),
+      );
+    } else {
+      DialogService.of(context).showError(message);
+    }
+  }
+
+  void updatePhone(PhoneNumber phoneNumber) {
+    initialNumber = phoneNumber;
+    notifyListeners();
   }
 }

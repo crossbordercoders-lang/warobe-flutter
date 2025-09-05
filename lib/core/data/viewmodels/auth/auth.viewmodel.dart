@@ -1,18 +1,14 @@
 // ignore_for_file: public_member_api_docs
 
-import 'dart:developer';
-import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:intl_mobile_field/countries.dart';
-import 'package:intl_mobile_field/mobile_number.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
-import 'package:wardrobe_flutter/core/services/helpers/validator.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
-import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
 ///
 /// [AuthViewModel]
@@ -37,8 +33,7 @@ class AuthViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<ConnectivityState, AuthViewModel>(
-      create: (BuildContext context) =>
-          AuthViewModel(AuthEndpoint())..getDialCodeFromCountryCode(),
+      create: (BuildContext context) => AuthViewModel(AuthEndpoint()),
       update: (context, value, previous) =>
           previous!..updateConnectivityState(context, value),
       builder: builder,
@@ -61,36 +56,21 @@ class AuthViewModel extends BlockableViewModel {
 
   bool get obscureText => _obscureText;
 
+  final formKey = GlobalKey<FormState>();
+
   void handleLogin(BuildContext context) async {
     if (!isConnected) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Please check your internet connection')),
       );
     } else {
-      // if (setupApi != null) {
-      String message = "";
-      ValidatorState validatePhoneNumber = ValidatorHelper.validatePhoneNumber(
-        userIdController.text,
-      );
-      ValidatorState validatePassword = ValidatorHelper.validatePassword(
-        passwordController.text,
-        minLength: null,
-      );
-      if (validatePhoneNumber.isNotValid) {
-        message += validatePhoneNumber.message.toString();
-      } else if (validatePassword.isNotValid) {
-        message += validatePassword.message.toString();
-      }
-
-      if (validatePhoneNumber.isValid && validatePassword.isValid) {
+      if (formKey.currentState!.validate()) {
         FocusScope.of(context).unfocus();
         await authenticationService.authenticate(
           context,
-          '${mobileNumber?.completeNumber}',
+          '+${initialNumber.countryCode}${initialNumber.nsn}',
           passwordController.text,
         );
-      } else {
-        DialogService.of(context).showError(message);
       }
     }
   }
@@ -107,28 +87,24 @@ class AuthViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  Country? country;
-  MobileNumber? mobileNumber;
+  IsoCode getCurrentIsoCode() {
+    final localeCode = ui.PlatformDispatcher.instance.locale.countryCode;
 
-  void selectedCountry(Country value) {
-    country = value;
-    notifyListeners();
+    if (localeCode == null) return IsoCode.US; // fallback
+
+    return IsoCode.values.firstWhere(
+      (e) => e.name.toUpperCase() == localeCode,
+      orElse: () => IsoCode.US,
+    );
   }
 
-  void completeMobile(MobileNumber mobile) {
-    mobileNumber = mobile;
-    log(mobile.completeNumber);
-    notifyListeners();
-  }
+  late PhoneNumber initialNumber = PhoneNumber(
+    isoCode: getCurrentIsoCode(),
+    nsn: '',
+  );
 
-  Future<void> getDialCodeFromCountryCode() async {
-    country = countries.firstWhere((element) {
-      return element.code ==
-          (PlatformDispatcher.instance.locale.countryCode ?? 'US');
-    });
-    log(country!.code.toString());
-    log(country!.dialCode.toString());
-    log(country!.name.toString());
+  void updatePhone(PhoneNumber phoneNumber) {
+    initialNumber = phoneNumber;
     notifyListeners();
   }
 }

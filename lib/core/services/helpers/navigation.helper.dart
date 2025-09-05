@@ -19,6 +19,23 @@ class NavigationHelper {
   }
 
   ///
+  /// Navigate to home
+  ///
+  static void navigateToOTO(BuildContext context, bool isRegister) {
+    context.router.root.push(OTPRoute(isRegister: isRegister));
+  }
+
+  ///
+  /// Navigate to home
+  ///
+  static void navigateToOTOOnly(BuildContext context, bool isRegister) {
+    context.router.root.pushAndPopUntil(
+      OTPRoute(isRegister: isRegister),
+      predicate: (_) => false,
+    );
+  }
+
+  ///
   /// Navigate to Login
   ///
   static void navigateToLogin(BuildContext context) {

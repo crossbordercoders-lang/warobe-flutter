@@ -4,10 +4,11 @@ import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
-import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/login.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/otp_request_dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
@@ -61,22 +62,22 @@ abstract class AuthEndpoint {
   Future<LoginResponseDTO> logout();
 
   /// registration
-  /// fixme update body object
-  // @POST('users')
-  // @Headers(<String, dynamic>{
-  //   'Content-Type': 'application/json',
-  // })
-  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  // Future<List<LoginResponseDTO>> signup(
-  //     @Body() RegisterRequestDTO dto, @Query('code') String? code);
+  @POST('register')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
+  Future<DataResponse> signup(@Body() RegisterRequestDTO dto);
 
-  /// userRegotp
-  // @POST('userRegotp')
-  // @Headers(<String, dynamic>{
-  //   'Content-Type': 'application/json',
-  // })
-  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  // Future<LoginResponseDTO> registerWithOtp(@Body() List<OtpRequestDTO> dto);
+  // verify
+  @PATCH('users/me/verify')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> verify(@Body() OtpRequestDTO dto);
+
+  // resend
+  @PATCH('users/me/resend')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> resend();
 
   /// Delete my account
   /// fixme update response

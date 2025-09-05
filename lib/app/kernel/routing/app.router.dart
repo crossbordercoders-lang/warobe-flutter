@@ -10,6 +10,7 @@ import 'package:wardrobe_flutter/ui/screens/closets/my.closets.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/image.combination.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/onboarding.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/otp/otp.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
@@ -57,5 +58,6 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AdaptiveRoute(page: OutfitRoute.page, path: '/outfit-detail'),
     AdaptiveRoute(page: AddItemRoute.page, path: '/add-items'),
+    AdaptiveRoute(page: OTPRoute.page, path: '/otp-screen'),
   ];
 }

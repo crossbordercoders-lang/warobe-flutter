@@ -19,7 +19,9 @@ User _$UserFromJson(Map<String, dynamic> json) => User()
   ..birthYear = json['birth_year'] as String?
   ..terms = (json['terms_agree'] as num?)?.toInt()
   ..avatar = json['avatar'] as String?
-  ..credits = (json['credits'] as num?)?.toInt();
+  ..credits = const StringOrIntToIntConverter().fromJson(json['credits'])
+  ..itemCount = (json['items_count'] as num?)?.toInt()
+  ..outfitsCount = (json['outfits_count'] as num?)?.toInt();
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'id': instance.id,
@@ -37,7 +39,12 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'birth_year': instance.birthYear,
   'terms_agree': instance.terms,
   'avatar': instance.avatar,
-  'credits': instance.credits,
+  'credits': _$JsonConverterToJson<Object?, int>(
+    instance.credits,
+    const StringOrIntToIntConverter().toJson,
+  ),
+  'items_count': instance.itemCount,
+  'outfits_count': instance.outfitsCount,
 };
 
 Json? _$JsonConverterToJson<Json, Value>(
