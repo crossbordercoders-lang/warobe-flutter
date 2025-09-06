@@ -60,112 +60,121 @@ class _Outfit extends StatelessWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async => model.getOutfits(context),
-        child: GridView.builder(
-          controller: model.scrollController,
-          padding: EdgeInsets.all(16.0),
-          physics: const BouncingScrollPhysics(),
-          itemCount: model.outfits.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 0.9,
-          ),
-          itemBuilder: (context, index) {
-            final item = model.outfits[index];
-            final isSelected = model.selectedOutfits.contains(item.id);
+        child: model.loading
+            ? Center(child: CircularProgressIndicator())
+            : model.outfits.isEmpty
+            ? EmptyOutfitWidget(
+                onAddOutfit: () => model.showCreateOutfitDialog(context),
+              )
+            : GridView.builder(
+                controller: model.scrollController,
+                padding: EdgeInsets.all(16.0),
+                physics: const BouncingScrollPhysics(),
+                itemCount: model.outfits.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 16,
+                  crossAxisSpacing: 16,
+                  childAspectRatio: 0.9,
+                ),
+                itemBuilder: (context, index) {
+                  final item = model.outfits[index];
+                  final isSelected = model.selectedOutfits.contains(item.id);
 
-            return GestureDetector(
-              onTap: () {
-                if (model.closet != null) {
-                  model.toggleSelect(item.id!);
-                } else {
-                  model.navigateToDetail(context, item);
-                }
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// Outfit Image with radius + shadow
-                  Expanded(
-                    child: Stack(
+                  return GestureDetector(
+                    onTap: () {
+                      if (model.closet != null) {
+                        model.toggleSelect(item.id!);
+                      } else {
+                        model.navigateToDetail(context, item);
+                      }
+                    },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              12,
-                            ), // Rounded corners
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.08),
-                                spreadRadius: 1,
-                                blurRadius: 6,
-                                offset: const Offset(
-                                  0,
-                                  3,
-                                ), // subtle shadow below
+                        /// Outfit Image with radius + shadow
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                    12,
+                                  ), // Rounded corners
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.08,
+                                      ),
+                                      spreadRadius: 1,
+                                      blurRadius: 6,
+                                      offset: const Offset(
+                                        0,
+                                        3,
+                                      ), // subtle shadow below
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.network(
+                                    item.ai?.thumb ?? '',
+                                    fit: BoxFit.cover,
+                                    width: double.infinity,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset(
+                                              "assets/images/placeholder.png",
+                                              fit: BoxFit.cover,
+                                            ),
+                                  ),
+                                ),
                               ),
+
+                              // ✅ Selection overlay
+                              if (model.closet != null)
+                                Positioned.fill(
+                                  child: AnimatedContainer(
+                                    duration: const Duration(milliseconds: 200),
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? Colors.black.withValues(alpha: 0.4)
+                                          : Colors.transparent,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: isSelected
+                                        ? const Center(
+                                            child: Icon(
+                                              Icons.check_circle,
+                                              color: Colors.white,
+                                              size: 40,
+                                            ),
+                                          )
+                                        : null,
+                                  ),
+                                ),
                             ],
                           ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.network(
-                              item.ai?.thumb ?? '',
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Image.asset(
-                                    "assets/images/placeholder.png",
-                                    fit: BoxFit.cover,
-                                  ),
-                            ),
+                        ),
+                        const SizedBox(height: 6),
+
+                        /// Outfit Title
+                        Text(
+                          item.name ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF121417),
                           ),
                         ),
-
-                        // ✅ Selection overlay
-                        if (model.closet != null)
-                          Positioned.fill(
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? Colors.black.withValues(alpha: 0.4)
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: isSelected
-                                  ? const Center(
-                                      child: Icon(
-                                        Icons.check_circle,
-                                        color: Colors.white,
-                                        size: 40,
-                                      ),
-                                    )
-                                  : null,
-                            ),
-                          ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 6),
-
-                  /// Outfit Title
-                  Text(
-                    item.name ?? '',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFamily: "PlaywriteUSModern",
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF121417),
-                    ),
-                  ),
-                ],
+                  );
+                },
               ),
-            );
-          },
-        ),
       ),
 
       // ✅ Floating button (only when items selected)
@@ -178,6 +187,77 @@ class _Outfit extends StatelessWidget {
               backgroundColor: Color(0xFFF5C587),
             )
           : null,
+    );
+  }
+}
+
+class EmptyOutfitWidget extends StatelessWidget {
+  final VoidCallback onAddOutfit;
+
+  const EmptyOutfitWidget({super.key, required this.onAddOutfit});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.white,
+      margin: EdgeInsets.symmetric(horizontal: 16),
+      child: SizedBox(
+        width: double.infinity,
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Wardrobe-like placeholder using an icon
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(
+                  Icons.checkroom, // wardrobe / clothes icon
+                  size: 64,
+                  color: Colors.grey,
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Title
+              Text(
+                "No outfits found",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: "PlaywriteUSModern",
+                  color: Color(0xFF171511),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              // Button
+              ElevatedButton.icon(
+                onPressed: onAddOutfit,
+                icon: const Icon(Icons.add),
+                label: const Text("Generate Outfit"),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  backgroundColor: Color(0xFFF5C587),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
