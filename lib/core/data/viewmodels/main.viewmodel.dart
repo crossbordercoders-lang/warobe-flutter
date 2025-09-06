@@ -4,7 +4,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
-import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
@@ -168,22 +167,12 @@ class MainViewModel extends BlockableViewModel {
       },
     );
 
-    if (result != null && result is String) {
+    if (result != null && result is String && context.mounted) {
       navigateToOutfitCombination(context, result);
     }
   }
 
-  void navigateToOutfitCombination(
-    BuildContext context,
-    String outfitName,
-  ) async {
-    dynamic result = await NavigationHelper.navigateToCreateOutfit(
-      context,
-      outfitName,
-    );
-
-    if (result != null && result is Outfit && context.mounted) {
-      NavigationHelper.navigateToOutfit(context, result);
-    }
+  void navigateToOutfitCombination(BuildContext context, String outfitName) {
+    NavigationHelper.navigateToCreateOutfit(context, outfitName);
   }
 }

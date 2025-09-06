@@ -222,9 +222,12 @@ class Home extends StatelessWidget {
                             itemBuilder: (context, index) {
                               final item = model.closets[index];
 
-                              return _buildAlternativeLook(
-                                "${item.name}",
-                                item.image?.original ?? item.defaultImage,
+                              return GestureDetector(
+                                onTap: () => model.navigateToClosetDetail(context, item),
+                                child: _buildAlternativeLook(
+                                  "${item.name}",
+                                  item.image?.original ?? item.defaultImage,
+                                ),
                               );
                             },
                             itemCount: model.closets.length,

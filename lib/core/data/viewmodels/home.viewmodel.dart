@@ -10,6 +10,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
@@ -93,5 +94,9 @@ class HomeViewModel extends BlockableViewModel {
       loading = false;
       toggleBlocking(block: false, notify: true);
     }
+  }
+
+  void navigateToClosetDetail(BuildContext context, Closet closet) {
+    NavigationHelper.navigateToClosetDetail(context, closet);
   }
 }

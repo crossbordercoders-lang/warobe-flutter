@@ -62,11 +62,11 @@ class NavigationHelper {
     return await context.router.root.push(AddItemRoute());
   }
 
-  static Future<dynamic> navigateToCreateOutfit(
+  static void navigateToCreateOutfit(
     BuildContext context,
     String outfitName,
-  ) async {
-    return await context.router.root.push(OutfitChooserRoute(name: outfitName));
+  )  {
+     context.router.root.push(OutfitChooserRoute(name: outfitName));
   }
 
   static void navigateToOutfit(BuildContext context, Outfit outfit) {
