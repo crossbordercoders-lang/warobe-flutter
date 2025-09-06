@@ -168,4 +168,8 @@ class ClosetDetailViewModel extends BlockableViewModel {
   void navigateToOutfitCombination(BuildContext context, String outfitName) {
     NavigationHelper.navigateToCreateOutfit(context, outfitName);
   }
+
+  void navigateToMyOutfits(BuildContext context) {
+    NavigationHelper.navigateToMyOutfits(context, closet);
+  }
 }

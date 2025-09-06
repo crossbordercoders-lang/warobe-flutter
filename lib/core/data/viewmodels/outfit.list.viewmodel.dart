@@ -1,9 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
@@ -18,7 +22,7 @@ class OutfitListViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  OutfitListViewModel() {
+  OutfitListViewModel({this.closet}) {
     user = authenticationService.user;
   }
 
@@ -26,6 +30,8 @@ class OutfitListViewModel extends BlockableViewModel {
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
+
+  final Closet? closet;
 
   ///
   User? user;
@@ -39,9 +45,10 @@ class OutfitListViewModel extends BlockableViewModel {
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
+    Closet? closet,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitListViewModel>(
-      create: (BuildContext context) => OutfitListViewModel()
+      create: (BuildContext context) => OutfitListViewModel(closet: closet)
         ..init(context)
         ..getOutfits(context),
       update: (_, AuthState state, OutfitListViewModel? previous) =>
@@ -65,6 +72,27 @@ class OutfitListViewModel extends BlockableViewModel {
   ///
   void update(AuthState state) async {
     user = state.user;
+    notifyListeners();
+  }
+
+  final Set<int> selectedOutfits = {}; // store outfit IDs
+
+  void toggleSelect(int outfitId) {
+    if (selectedOutfits.contains(outfitId)) {
+      selectedOutfits.remove(outfitId);
+    } else {
+      selectedOutfits.add(outfitId);
+    }
+    notifyListeners();
+  }
+
+  void toggleSelectAll() {
+    if (selectedOutfits.length == outfits.length) {
+      selectedOutfits.clear();
+    } else {
+      selectedOutfits.clear();
+      selectedOutfits.addAll(outfits.map((e) => e.id!));
+    }
     notifyListeners();
   }
 
@@ -92,14 +120,13 @@ class OutfitListViewModel extends BlockableViewModel {
           context,
         ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
     } finally {
       loading = false;
       toggleBlocking(block: false, notify: true);
     }
   }
 
-  init(BuildContext context) {
+  void init(BuildContext context) {
     scrollController.addListener(() {
       if (scrollController.position.pixels >=
           scrollController.position.maxScrollExtent - 200) {
@@ -124,7 +151,6 @@ class OutfitListViewModel extends BlockableViewModel {
           context,
         ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
     } finally {
       loading = false;
       toggleBlocking(block: false, notify: true);
@@ -133,5 +159,26 @@ class OutfitListViewModel extends BlockableViewModel {
 
   void navigateToDetail(BuildContext context, Outfit outfit) {
     NavigationHelper.navigateToOutfit(context, outfit);
+  }
+
+  Future<void> addToCloset(BuildContext context) async {
+    if (selectedOutfits.isEmpty) return;
+    EasyLoading.show(status: 'Adding outfit(s) to your closet');
+    try {
+      await _outfitEndpoint.outfitToCloset(
+        closet!.id!,
+        AddToWardrobeDTO(wardrobes: selectedOutfits.toList()),
+      );
+      EasyLoading.showSuccess('Outfit(s) added successfully to your closet');
+      if (context.mounted) AutoRouter.of(context).pop();
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

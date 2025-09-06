@@ -5,6 +5,7 @@ import 'package:retrofit/http.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/outfit/outfit.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
@@ -25,6 +26,15 @@ abstract class OutfitEndpoint {
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> outfits(@Body() OutfitDTO dto);
+
+  /// add outfits
+  @POST('outfits/{id}/wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> outfitToCloset(
+    @Path('id') int closetId,
+    @Body() AddToWardrobeDTO dto,
+  );
 
   /// add item image
   @PUT('outfits/{id}/save')

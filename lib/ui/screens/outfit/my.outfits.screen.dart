@@ -1,10 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.list.viewmodel.dart';
 
 @RoutePage()
 class MyOutfitScreen extends StatelessWidget {
-  const MyOutfitScreen({super.key});
+  const MyOutfitScreen({super.key, this.closet});
+
+  final Closet? closet;
 
   @override
   Widget build(BuildContext context) {
@@ -12,6 +15,7 @@ class MyOutfitScreen extends StatelessWidget {
       builder: (_, _) {
         return _Outfit();
       },
+      closet: closet,
     );
   }
 }
@@ -27,6 +31,11 @@ class _Outfit extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => AutoRouter.of(context).maybePop(),
+        ),
+        iconTheme: IconThemeData(color: Colors.black),
         title: const Text(
           "My Outfits",
           style: TextStyle(
@@ -36,6 +45,18 @@ class _Outfit extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
+        actions: [
+          if (model.closet != null && model.outfits.isNotEmpty)
+            IconButton(
+              onPressed: () => model.toggleSelectAll(),
+              icon: Icon(
+                model.selectedOutfits.length == model.outfits.length
+                    ? Icons.deselect
+                    : Icons.select_all,
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async => model.getOutfits(context),
@@ -52,43 +73,78 @@ class _Outfit extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final item = model.outfits[index];
+            final isSelected = model.selectedOutfits.contains(item.id);
+
             return GestureDetector(
-              onTap: () => model.navigateToDetail(context, item),
+              onTap: () {
+                if (model.closet != null) {
+                  model.toggleSelect(item.id!);
+                } else {
+                  model.navigateToDetail(context, item);
+                }
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   /// Outfit Image with radius + shadow
                   Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          12,
-                        ), // Rounded corners
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            spreadRadius: 1,
-                            blurRadius: 6,
-                            offset: const Offset(0, 3), // subtle shadow below
+                    child: Stack(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                              12,
+                            ), // Rounded corners
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.08),
+                                spreadRadius: 1,
+                                blurRadius: 6,
+                                offset: const Offset(
+                                  0,
+                                  3,
+                                ), // subtle shadow below
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.network(
-                          item.ai?.thumb ?? '',
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                          errorBuilder: (context, error, stackTrace) => Center(
-                            child: Image.asset(
-                              "assets/images/placeholder.png",
-                              fit: BoxFit.contain,
-                              width: 100,
-                              color: Colors.black.withValues(alpha: 0.5),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              item.ai?.thumb ?? '',
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Image.asset(
+                                    "assets/images/placeholder.png",
+                                    fit: BoxFit.cover,
+                                  ),
                             ),
                           ),
                         ),
-                      ),
+
+                        // ✅ Selection overlay
+                        if (model.closet != null)
+                          Positioned.fill(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? Colors.black.withValues(alpha: 0.4)
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: isSelected
+                                  ? const Center(
+                                      child: Icon(
+                                        Icons.check_circle,
+                                        color: Colors.white,
+                                        size: 40,
+                                      ),
+                                    )
+                                  : null,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -111,6 +167,17 @@ class _Outfit extends StatelessWidget {
           },
         ),
       ),
+
+      // ✅ Floating button (only when items selected)
+      floatingActionButton:
+          model.closet != null && model.selectedOutfits.isNotEmpty
+          ? FloatingActionButton.extended(
+              onPressed: () => model.addToCloset(context),
+              icon: const Icon(Icons.check),
+              label: const Text("Add to Closet"),
+              backgroundColor: Color(0xFFF5C587),
+            )
+          : null,
     );
   }
 }

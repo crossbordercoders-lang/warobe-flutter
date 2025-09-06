@@ -47,7 +47,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
         AutoRoute(page: MyClosetsRoute.page, path: 'my-closets'),
         AutoRoute(page: WardrobeRoute.page, path: 'my-wardrobe'),
-        // AutoRoute(page: MyOutfitRoute.page, path: 'my-outfits'),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
@@ -62,5 +61,6 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: AddItemRoute.page, path: '/add-items'),
     AdaptiveRoute(page: OTPRoute.page, path: '/otp-screen'),
     AdaptiveRoute(page: ClosetDetailRoute.page, path: '/closet-detail-screen'),
+    AdaptiveRoute(page: MyOutfitRoute.page, path: '/my-outfits'),
   ];
 }

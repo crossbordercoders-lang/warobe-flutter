@@ -62,11 +62,8 @@ class NavigationHelper {
     return await context.router.root.push(AddItemRoute());
   }
 
-  static void navigateToCreateOutfit(
-    BuildContext context,
-    String outfitName,
-  )  {
-     context.router.root.push(OutfitChooserRoute(name: outfitName));
+  static void navigateToCreateOutfit(BuildContext context, String outfitName) {
+    context.router.root.push(OutfitChooserRoute(name: outfitName));
   }
 
   static void navigateToOutfit(BuildContext context, Outfit outfit) {
@@ -82,4 +79,8 @@ class NavigationHelper {
   }
 
   static void navigateFromNotification() {}
+
+  static void navigateToMyOutfits(BuildContext context, Closet closet) {
+    context.router.root.push(MyOutfitRoute(closet: closet));
+  }
 }
