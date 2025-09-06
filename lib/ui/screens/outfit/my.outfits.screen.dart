@@ -108,7 +108,6 @@ class _Outfit extends StatelessWidget {
                 ],
               ),
             );
-            ;
           },
         ),
       ),

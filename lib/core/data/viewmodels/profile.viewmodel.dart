@@ -3,7 +3,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
@@ -19,7 +18,6 @@ class ProfileViewModel extends BlockableViewModel {
     user = authenticationService.user;
   }
 
-  UserEndpoint _userEndpoint = UserEndpoint();
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();

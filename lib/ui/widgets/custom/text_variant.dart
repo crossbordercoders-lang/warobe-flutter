@@ -163,9 +163,7 @@ class TextVariant extends StatelessWidget {
       case TextVariantType.custom:
         textStyle = style ?? textTheme.bodyMedium!;
         break;
-      default:
-        textStyle = textTheme.bodyMedium!;
-    }
+      }
 
     if (color != null) {
       textStyle = textStyle.copyWith(color: color);

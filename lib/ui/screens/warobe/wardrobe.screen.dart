@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/wardrobe.viewmodel.dart';
-import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 
 @RoutePage()
 class WardrobeScreen extends StatelessWidget {

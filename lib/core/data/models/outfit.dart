@@ -1,6 +1,6 @@
+import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:wardrobe_flutter/core/data/models/image.item.dart';
-import 'package:wardrobe_flutter/core/data/models/item.dart';
 
 part 'outfit.g.dart';
 
@@ -42,4 +42,10 @@ class Outfit {
     this.isLiked,
     this.review,
   );
+
+  String? getCreatedDate() {
+    final displayFormat = DateFormat('MMM dd yyyy');
+    DateTime dateTime = DateTime.parse(createdAt!);
+    return displayFormat.format(dateTime);
+  }
 }

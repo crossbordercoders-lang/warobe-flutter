@@ -246,7 +246,7 @@ class Home extends StatelessWidget {
                         padding: EdgeInsets.zero,
                         fixedSize: Size(
                           MediaQuery.of(context).size.width,
-                          56, // 🔹 fixed height
+                          48, // 🔹 fixed height
                         ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
@@ -256,9 +256,7 @@ class Home extends StatelessWidget {
                       child: Ink(
                         decoration: BoxDecoration(
                           image: const DecorationImage(
-                            image: AssetImage(
-                              'assets/images/button.png',
-                            ),
+                            image: AssetImage('assets/images/button.png'),
                             fit: BoxFit.cover,
                           ),
                           borderRadius: BorderRadius.circular(30),
@@ -289,18 +287,22 @@ class Home extends StatelessWidget {
                         NavigationHelper.navigateToAddItemScreen(context);
                       },
                       style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        padding: EdgeInsets.zero,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(30),
                         ),
-                        side: BorderSide(color: Colors.orange.shade300),
+                        side: BorderSide(color: Color(0xFFF3B772)),
+                        fixedSize: Size(
+                          MediaQuery.of(context).size.width,
+                          48, // 🔹 fixed height
+                        ),
                       ),
                       child: Text(
                         "My wardrobe",
                         style: TextStyle(
                           fontFamily: "PlaywriteUSModern",
                           fontSize: 16,
-                          color: Colors.orange.shade300,
+                          color: Color(0xFFF3B772),
                           fontWeight: FontWeight.w600,
                         ),
                       ),

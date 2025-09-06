@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart' show Dio, Options, RequestOptions, ResponseType;
 import 'package:retrofit/dio.dart';
