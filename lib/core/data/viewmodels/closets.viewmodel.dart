@@ -9,6 +9,7 @@ import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -185,16 +186,44 @@ class ClosetsViewModel extends BlockableViewModel {
 
   void initEventBus(BuildContext context) {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
-      if (event is ClosetUpdateEvent) {
+      if (event is ClosetListEvent) {
         if (event.refresh) {
-          wardrobeEventBus.complete(ClosetUpdateEvent());
           if (context.mounted) {
-            final updatedCloset = closets.firstWhere(
-              (element) => element.id == event.closet?.id,
+            final updatedCloset = closets.cast<Closet?>().firstWhere(
+              (element) => element?.id == event.closet?.id,
+              orElse: () => null,
             );
-            final index = closets.indexOf(updatedCloset);
-            if (event.closet != null) closets[index] = event.closet!;
+            if (updatedCloset != null) {
+              final index = closets.indexOf(updatedCloset);
+              if (event.closet != null) {
+                final e = event.closet!;
+                final list = <ClosetImage>[];
+                for (var element in e.outfits) {
+                  list.add(
+                    ClosetImage(
+                      element.id,
+                      element.name,
+                      'outfit',
+                      element.ai?.original,
+                    ),
+                  );
+                }
+                for (var element in e.items) {
+                  list.add(
+                    ClosetImage(
+                      element.id,
+                      element.name,
+                      'item',
+                      element.images?.original,
+                    ),
+                  );
+                }
+                e.closetImages = list;
+                closets[index] = e;
+              }
+            }
             notifyListeners();
+            wardrobeEventBus.complete(ClosetListEvent());
           }
         }
       }

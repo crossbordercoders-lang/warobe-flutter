@@ -180,7 +180,9 @@ class _Closet extends StatelessWidget {
                   const SizedBox(height: 16),
 
                   if (model.closet.outfits.isEmpty) ...{
-                    EmptyClosetWidget(onAddOutfit: () => model.navigateToMyOutfits(context),),
+                    EmptyClosetWidget(
+                      onAddOutfit: () => model.navigateToMyOutfits(context),
+                    ),
                   } else ...{
                     SizedBox(
                       height: 300,

@@ -181,15 +181,11 @@ class ClosetDetailViewModel extends BlockableViewModel {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
       if (event is ClosetUpdateEvent) {
         if (event.refresh) {
+          if (event.closet != null && context.mounted) {
+            closet = event.closet!;
+          }
+          notifyListeners();
           wardrobeEventBus.complete(ClosetUpdateEvent());
-
-          /**
-           * To update in closet list
-           */
-          wardrobeEventBus.fire(
-            ClosetUpdateEvent(refresh: true, closet: event.closet),
-          );
-          if (context.mounted) getCloset(context);
         }
       }
     });

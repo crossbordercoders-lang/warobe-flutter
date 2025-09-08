@@ -12,6 +12,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
@@ -180,6 +181,9 @@ class OutfitListViewModel extends BlockableViewModel {
       EasyLoading.showSuccess('Outfit(s) added successfully to your closet');
       wardrobeEventBus.fire(
         ClosetUpdateEvent(refresh: true, closet: updatedCloset),
+      );
+      wardrobeEventBus.fire(
+        ClosetListEvent(refresh: true, closet: updatedCloset),
       );
       if (context.mounted) AutoRouter.of(context).pop();
     } on DioException catch (e) {
