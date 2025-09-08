@@ -50,10 +50,8 @@ class _AddItem extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              /// Image placeholder
               DashedCircleImagePicker(
-                onTap:
-                    () {}, // onTap: () => model.showImagePickerOptions(context),
+                onTap: () => model.showImagePickerOptions(context),
                 image: model.imageFilePath,
               ),
 
@@ -524,102 +522,52 @@ class _AddItem extends StatelessWidget {
   }) {
     AddItemViewModel model = AddItemViewModel.provide(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontFamily: "PlaywriteUSModern",
-            color: Colors.black87,
-          ),
-        ),
-        const SizedBox(height: 4),
-        DropdownButtonFormField(
-          isExpanded: true,
-          items: items.map((e) {
-            return DropdownMenuItem(
-              value: e,
-              child: Row(
-                children: [
-                  Checkbox(
-                    value: model.selectedClosets.contains(e),
-                    onChanged: (checked) {
-                      // Need to notify Flutter UI
-                      (context as Element).markNeedsBuild();
-
-                      if (checked == true) {
-                        model.add(e);
-                      } else {
-                        model.remove(e);
-                      }
-                    },
-                  ),
-                  Text(
-                    e.name ?? '',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: "PlaywriteUSModern",
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-          onChanged: (value) {
-            // we don’t use this for single selection,
-            // multi-select handled in Checkbox above
-          },
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(
-              fontSize: 16,
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 14,
               fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey.shade400),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 12,
+              color: Colors.black87,
             ),
           ),
-        ),
 
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: -8,
-          children: model.selectedClosets.map((wardrobe) {
-            return Chip(
-              label: Text(
-                wardrobe.name ?? '',
-                style: const TextStyle(
-                  fontFamily: "PlaywriteUSModern",
-                  fontSize: 13,
+          const SizedBox(height: 4),
+
+          Wrap(
+            spacing: 8,
+            children: model.closets.map((wardrobe) {
+              final isSelected = model.selectedClosets.contains(wardrobe);
+
+              return FilterChip(
+                label: Text(
+                  wardrobe.name ?? '',
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: 13,
+                  ),
                 ),
-              ),
-              backgroundColor: Colors.brown.shade100,
-              deleteIcon: const Icon(Icons.close, size: 18),
-              onDeleted: () {
-                model.remove(wardrobe);
-              },
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            );
-          }).toList(),
-        ),
-      ],
+                selected: isSelected,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                selectedColor: Color(0xFFF5C587),
+                onSelected: (bool value) {
+                  if (value == true) {
+                    model.add(wardrobe);
+                  } else {
+                    model.remove(wardrobe);
+                  }
+                },
+              );
+            }).toList(),
+          ),
+        ],
+      ),
     );
   }
 }

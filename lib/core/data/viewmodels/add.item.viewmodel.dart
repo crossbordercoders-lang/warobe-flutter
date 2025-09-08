@@ -157,11 +157,7 @@ class AddItemViewModel extends BlockableViewModel {
   TextEditingController textEditingController = TextEditingController();
 
   // You can replace your old `image` function with this one.
-  void showImagePickerOptions(
-    BuildContext context,
-    AddItem item,
-    int index,
-  ) async {
+  void showImagePickerOptions(BuildContext context) async {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -178,7 +174,7 @@ class AddItemViewModel extends BlockableViewModel {
                   leading: const Icon(Icons.photo_library),
                   title: const Text('Choose from Gallery'),
                   onTap: () {
-                    _pickImage(ImageSource.gallery, item);
+                    _pickImage(ImageSource.gallery);
                     Navigator.of(context).pop(); // Close the bottom sheet
                   },
                 ), // Camera Option
@@ -186,7 +182,7 @@ class AddItemViewModel extends BlockableViewModel {
                   leading: const Icon(Icons.camera_alt),
                   title: const Text('Take a Photo'),
                   onTap: () {
-                    _pickImage(ImageSource.camera, item);
+                    _pickImage(ImageSource.camera);
                     Navigator.of(context).pop(); // Close the bottom sheet
                   },
                 ),
@@ -199,7 +195,7 @@ class AddItemViewModel extends BlockableViewModel {
   }
 
   // Helper function to handle the actual image picking
-  Future<void> _pickImage(ImageSource source, AddItem item) async {
+  Future<void> _pickImage(ImageSource source) async {
     final pickedFile = await ImagePicker().pickImage(
       source: source,
       imageQuality: 80, // Optional: You can set image quality
