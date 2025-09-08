@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/event_bus_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -8,8 +9,10 @@ import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [ClosetsViewModel]
@@ -43,6 +46,7 @@ class ClosetsViewModel extends BlockableViewModel {
     return ChangeNotifierProxyProvider<AuthState, ClosetsViewModel>(
       create: (BuildContext context) => ClosetsViewModel()
         ..init(context)
+        ..initEventBus(context)
         ..getMyClosets(context),
       update: (_, AuthState state, ClosetsViewModel? previous) =>
           previous!..update(state),
@@ -177,5 +181,23 @@ class ClosetsViewModel extends BlockableViewModel {
       loading = false;
       toggleBlocking(block: false, notify: true);
     }
+  }
+
+  void initEventBus(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is ClosetUpdateEvent) {
+        if (event.refresh) {
+          wardrobeEventBus.complete(ClosetUpdateEvent());
+          if (context.mounted) {
+            final updatedCloset = closets.firstWhere(
+              (element) => element.id == event.closet?.id,
+            );
+            final index = closets.indexOf(updatedCloset);
+            if (event.closet != null) closets[index] = event.closet!;
+            notifyListeners();
+          }
+        }
+      }
+    });
   }
 }

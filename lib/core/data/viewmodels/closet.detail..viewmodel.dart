@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -7,9 +8,11 @@ import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [ClosetDetailViewModel]
@@ -42,8 +45,9 @@ class ClosetDetailViewModel extends BlockableViewModel {
     required Closet closet,
   }) {
     return ChangeNotifierProxyProvider<AuthState, ClosetDetailViewModel>(
-      create: (BuildContext context) =>
-          ClosetDetailViewModel(closet: closet)..getCloset(context),
+      create: (BuildContext context) => ClosetDetailViewModel(closet: closet)
+        ..initEventBus(context)
+        ..getCloset(context),
       update: (_, AuthState state, ClosetDetailViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -171,5 +175,23 @@ class ClosetDetailViewModel extends BlockableViewModel {
 
   void navigateToMyOutfits(BuildContext context) {
     NavigationHelper.navigateToMyOutfits(context, closet);
+  }
+
+  void initEventBus(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is ClosetUpdateEvent) {
+        if (event.refresh) {
+          wardrobeEventBus.complete(ClosetUpdateEvent());
+
+          /**
+           * To update in closet list
+           */
+          wardrobeEventBus.fire(
+            ClosetUpdateEvent(refresh: true, closet: event.closet),
+          );
+          if (context.mounted) getCloset(context);
+        }
+      }
+    });
   }
 }

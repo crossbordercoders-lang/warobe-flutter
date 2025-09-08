@@ -66,6 +66,7 @@ dependencies:
   pinput: ^5.0.2
   phone_form_field: ^10.0.10
   flutter_image_overlap: ^0.0.8
+  event_bus_plus: ^0.7.0
 
 dev_dependencies:
   flutter_test:

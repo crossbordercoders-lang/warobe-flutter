@@ -1,7 +1,10 @@
+import 'package:event_bus_plus/res/event_bus.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/app/kernel/parameters.dart';
 import 'package:wardrobe_flutter/ui/screens/app.dart';
+
+final wardrobeEventBus = EventBus();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

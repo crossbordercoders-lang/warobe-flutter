@@ -7,13 +7,16 @@ import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart'
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/edit_wardrobe.dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [OutfitListViewModel]
@@ -27,6 +30,7 @@ class OutfitListViewModel extends BlockableViewModel {
   }
 
   final OutfitEndpoint _outfitEndpoint = OutfitEndpoint();
+  final ClosetEndpoint _closetEndpoint = ClosetEndpoint();
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
@@ -104,6 +108,8 @@ class OutfitListViewModel extends BlockableViewModel {
 
   var loading = false;
 
+  var isEmptyOutfits = false;
+
   void getOutfits(BuildContext context) async {
     totalPage = 1;
     currentPage = 1;
@@ -122,6 +128,7 @@ class OutfitListViewModel extends BlockableViewModel {
       }
     } finally {
       loading = false;
+      isEmptyOutfits = outfits.isEmpty;
       toggleBlocking(block: false, notify: true);
     }
   }
@@ -165,11 +172,15 @@ class OutfitListViewModel extends BlockableViewModel {
     if (selectedOutfits.isEmpty) return;
     EasyLoading.show(status: 'Adding outfit(s) to your closet');
     try {
-      await _outfitEndpoint.outfitToCloset(
+      final response = await _closetEndpoint.editCloset(
         closet!.id!,
-        AddToWardrobeDTO(wardrobes: selectedOutfits.toList()),
+        EditWardrobeDTO(name: closet!.name, outfits: selectedOutfits.toList()),
       );
+      final updatedCloset = response.data(Closet.fromJson);
       EasyLoading.showSuccess('Outfit(s) added successfully to your closet');
+      wardrobeEventBus.fire(
+        ClosetUpdateEvent(refresh: true, closet: updatedCloset),
+      );
       if (context.mounted) AutoRouter.of(context).pop();
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {

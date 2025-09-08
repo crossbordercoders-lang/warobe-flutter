@@ -5,6 +5,7 @@ import 'package:retrofit/http.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/edit_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
 part 'closet.endpoint.g.dart';
@@ -20,11 +21,15 @@ abstract class ClosetEndpoint {
   }
 
   /// add outfits
-  // @POST('outfits')
-  // @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  // Future<DataResponse> outfits(@Body() OutfitDTO dto);
-  //
+  @PUT('wardrobes/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> editCloset(
+    @Path('id') int closetId,
+    @Body() EditWardrobeDTO dto, {
+    @Query('include') String include = 'outfits,items',
+  });
+
   // /// add item image
   // @PUT('outfits/{id}/save')
   // @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})

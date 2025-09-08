@@ -18,6 +18,44 @@ class _ClosetEndpoint implements ClosetEndpoint {
   final ParseErrorLogger? errorLogger;
 
   @override
+  Future<DataResponse> editCloset(
+    int closetId,
+    EditWardrobeDTO dto, {
+    String include = 'outfits,items',
+  }) async {
+    final _extra = <String, dynamic>{'authenticate': true};
+    final queryParameters = <String, dynamic>{r'include': include};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(dto.toJson());
+    final _options = _setStreamType<DataResponse>(
+      Options(
+            method: 'PUT',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'application/json',
+          )
+          .compose(
+            _dio.options,
+            'wardrobes/${closetId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse _value;
+    try {
+      _value = DataResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<DataResponse> getClosets({
     int page = 1,
     int perPage = 10,
