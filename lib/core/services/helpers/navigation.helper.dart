@@ -59,7 +59,7 @@ class NavigationHelper {
   }
 
   static Future<dynamic> navigateToAddItemScreen(BuildContext context) async {
-    return await context.router.root.push(AddItemRoute());
+    return await context.router.root.push(AddWardrobeItemRoute());
   }
 
   static void navigateToCreateOutfit(BuildContext context, String outfitName) {
@@ -78,9 +78,20 @@ class NavigationHelper {
     context.router.root.push(ClosetDetailRoute(closet: closet));
   }
 
+  static void navigateToClosetDetailPopAndPush(
+    BuildContext context,
+    Closet closet,
+  ) {
+    context.router.root.popAndPush(ClosetDetailRoute(closet: closet));
+  }
+
   static void navigateFromNotification() {}
 
   static void navigateToMyOutfits(BuildContext context, Closet closet) {
     context.router.root.push(MyOutfitRoute(closet: closet));
+  }
+
+  static void navigateToCreateCloset(BuildContext context) {
+    context.router.root.push(CreateClosetRoute());
   }
 }

@@ -4,9 +4,12 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/ui/screens/addItem/add.item.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/addItem.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/addItem/detail/item.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/closets/create/create.closet.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/detail/closet.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/my.closets.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/home/home.screen.dart';
@@ -59,8 +62,11 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AdaptiveRoute(page: OutfitRoute.page, path: '/outfit-detail'),
     AdaptiveRoute(page: AddItemRoute.page, path: '/add-items'),
+    AdaptiveRoute(page: AddWardrobeItemRoute.page, path: '/add-wardrobe-item'),
     AdaptiveRoute(page: OTPRoute.page, path: '/otp-screen'),
     AdaptiveRoute(page: ClosetDetailRoute.page, path: '/closet-detail-screen'),
     AdaptiveRoute(page: MyOutfitRoute.page, path: '/my-outfits'),
+    AdaptiveRoute(page: ItemDetailRoute.page, path: '/item-detail'),
+    AdaptiveRoute(page: CreateClosetRoute.page, path: '/create-closet'),
   ];
 }

@@ -10,7 +10,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
-import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
@@ -188,6 +188,12 @@ class ClosetsViewModel extends BlockableViewModel {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
       if (event is ClosetListEvent) {
         if (event.refresh) {
+          if (event.isNew && context.mounted) {
+            getMyClosets(context);
+            wardrobeEventBus.complete(ClosetListEvent());
+            return;
+          }
+
           if (context.mounted) {
             final updatedCloset = closets.cast<Closet?>().firstWhere(
               (element) => element?.id == event.closet?.id,
@@ -228,5 +234,9 @@ class ClosetsViewModel extends BlockableViewModel {
         }
       }
     });
+  }
+
+  void navigateToCreateCloset(BuildContext context) {
+    NavigationHelper.navigateToCreateCloset(context);
   }
 }

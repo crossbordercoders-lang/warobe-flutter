@@ -40,6 +40,19 @@ class _Closets extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
+        iconTheme: IconThemeData(color: Colors.black87),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () {
+                model.navigateToCreateCloset(context);
+              },
+              tooltip: 'Create closet',
+            ),
+          ),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -48,7 +61,12 @@ class _Closets extends StatelessWidget {
         child: model.loading
             ? Center(child: CircularProgressIndicator())
             : ListView.separated(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.only(
+                  left: 16.0,
+                  top: 16.0,
+                  right: 16.0,
+                  bottom: 88.0,
+                ),
                 physics: BouncingScrollPhysics(),
                 primary: true,
                 itemBuilder: (context, index) {

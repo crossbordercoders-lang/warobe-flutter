@@ -74,12 +74,16 @@ class _WardrobeState extends State<_Wardrobe>
             color: Colors.black87,
           ),
         ),
+        iconTheme: IconThemeData(color: Colors.black87),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add, color: Color(0xFF121417)),
-            onPressed: () {
-              model.navigateToAddItems(context);
-            },
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () {
+                model.navigateToAddItems(context);
+              },
+            ),
           ),
         ],
         bottom: TabBar(

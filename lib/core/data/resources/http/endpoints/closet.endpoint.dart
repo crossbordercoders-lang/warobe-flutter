@@ -1,4 +1,7 @@
-import 'package:dio/dio.dart' show Dio, Options, RequestOptions, ResponseType;
+import 'dart:io';
+
+import 'package:dio/dio.dart'
+    show Dio, FormData, MultipartFile, Options, RequestOptions, ResponseType;
 import 'package:retrofit/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -19,6 +22,26 @@ abstract class ClosetEndpoint {
     final DioClient dio = injector<DioClient>();
     return _ClosetEndpoint(dio, baseUrl: Application().parameters.serverUrl);
   }
+
+  /// add outfits
+  @POST('wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> createCloset(
+    @Body() EditWardrobeDTO dto, {
+    @Query('include') String include = 'outfits,items',
+  });
+
+  /// add item image
+  @POST('wardrobes/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @MultiPart()
+  Future<DataResponse> closetImage(
+    @Path('id') int id,
+    @Part(name: "image") File image, {
+    @Query('include') String include = 'outfits,items',
+  });
 
   /// add outfits
   @PUT('wardrobes/{id}')

@@ -43,6 +43,22 @@ class AddItemRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AddWardrobeItemScreen]
+class AddWardrobeItemRoute extends PageRouteInfo<void> {
+  const AddWardrobeItemRoute({List<PageRouteInfo>? children})
+    : super(AddWardrobeItemRoute.name, initialChildren: children);
+
+  static const String name = 'AddWardrobeItemRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddWardrobeItemScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [AuthScreen]
 class AuthRoute extends PageRouteInfo<void> {
   const AuthRoute({List<PageRouteInfo>? children})
@@ -103,6 +119,22 @@ class ClosetDetailRouteArgs {
 
   @override
   int get hashCode => key.hashCode ^ closet.hashCode;
+}
+
+/// generated route for
+/// [CreateClosetScreen]
+class CreateClosetRoute extends PageRouteInfo<void> {
+  const CreateClosetRoute({List<PageRouteInfo>? children})
+    : super(CreateClosetRoute.name, initialChildren: children);
+
+  static const String name = 'CreateClosetRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CreateClosetScreen();
+    },
+  );
 }
 
 /// generated route for
@@ -183,6 +215,22 @@ class ImageCombinationRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const ImageCombinationScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [ItemDetailScreen]
+class ItemDetailRoute extends PageRouteInfo<void> {
+  const ItemDetailRoute({List<PageRouteInfo>? children})
+    : super(ItemDetailRoute.name, initialChildren: children);
+
+  static const String name = 'ItemDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ItemDetailScreen();
     },
   );
 }
