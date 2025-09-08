@@ -7,14 +7,15 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/endpoints/attributes.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
@@ -34,7 +35,7 @@ class AddItemViewModel extends BlockableViewModel {
 
   final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
   final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
-  final AttributesEndpoint _attributesEndpoint = AttributesEndpoint();
+  final ClosetEndpoint _closetEndpoint = ClosetEndpoint();
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
@@ -75,9 +76,14 @@ class AddItemViewModel extends BlockableViewModel {
 
   List<AddItem> items = <AddItem>[];
   List<Item> categories = <Item>[];
-  List<Item> occasions = <Item>[];
-  List<Item> seasons = <Item>[];
-  List<Item> patterns = <Item>[];
+  List<Closet> closets = <Closet>[];
+
+  Item? category;
+  List<Closet> selectedClosets = <Closet>[];
+
+  // List<Item> occasions = <Item>[];
+  // List<Item> seasons = <Item>[];
+  // List<Item> patterns = <Item>[];
 
   void init(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
@@ -86,15 +92,17 @@ class AddItemViewModel extends BlockableViewModel {
       // Use Future.wait to run all API calls in parallel
       final results = await Future.wait([
         _categoriesEndpoint.categories(),
-        _attributesEndpoint.occasions(),
-        _attributesEndpoint.seasons(),
-        _attributesEndpoint.patterns(),
+        _closetEndpoint.listWardrobes(),
+        // _attributesEndpoint.occasions(),
+        // _attributesEndpoint.seasons(),
+        // _attributesEndpoint.patterns(),
       ]);
 
       categories = results[0].manyData(Item.fromJson) ?? [];
-      occasions = results[1].manyData(Item.fromJson) ?? [];
-      seasons = results[2].manyData(Item.fromJson) ?? [];
-      patterns = results[3].manyData(Item.fromJson) ?? [];
+      closets = results[1].manyData(Closet.fromJson) ?? [];
+      // occasions = results[1].manyData(Item.fromJson) ?? [];
+      // seasons = results[2].manyData(Item.fromJson) ?? [];
+      // patterns = results[3].manyData(Item.fromJson) ?? [];
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(
@@ -119,9 +127,8 @@ class AddItemViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  void updateCategory(AddItem item, int index, Item? value) {
-    item.category = value;
-    items[index] = item;
+  void updateCategory(Item? value) {
+    category = value;
     notifyListeners();
   }
 
@@ -142,6 +149,12 @@ class AddItemViewModel extends BlockableViewModel {
     items[index] = item;
     notifyListeners();
   }
+
+  final formKey = GlobalKey<FormState>();
+
+  String? imageFilePath;
+
+  TextEditingController textEditingController = TextEditingController();
 
   // You can replace your old `image` function with this one.
   void showImagePickerOptions(
@@ -193,7 +206,7 @@ class AddItemViewModel extends BlockableViewModel {
     );
 
     if (pickedFile != null) {
-      item.file = pickedFile.path;
+      imageFilePath = pickedFile.path;
     }
 
     notifyListeners();
@@ -310,6 +323,16 @@ class AddItemViewModel extends BlockableViewModel {
 
   void removeItem(int index) {
     items.removeAt(index);
+    notifyListeners();
+  }
+
+  void add(Closet closet) {
+    selectedClosets.add(closet);
+    notifyListeners();
+  }
+
+  void remove(Closet closet) {
+    selectedClosets.remove(closet);
     notifyListeners();
   }
 }

@@ -89,7 +89,7 @@ class ClosetsViewModel extends BlockableViewModel {
       closets.addAll(
         items.map((e) {
           final list = <ClosetImage>[];
-          for (var element in e.outfits) {
+          for (var element in e.outfits ?? []) {
             list.add(
               ClosetImage(
                 element.id,
@@ -99,7 +99,7 @@ class ClosetsViewModel extends BlockableViewModel {
               ),
             );
           }
-          for (var element in e.items) {
+          for (var element in e.items ?? []) {
             list.add(
               ClosetImage(
                 element.id,
@@ -147,7 +147,7 @@ class ClosetsViewModel extends BlockableViewModel {
       closets.addAll(
         items.map((e) {
           final list = <ClosetImage>[];
-          for (var element in e.outfits) {
+          for (var element in e.outfits ?? []) {
             list.add(
               ClosetImage(
                 element.id,
@@ -157,7 +157,7 @@ class ClosetsViewModel extends BlockableViewModel {
               ),
             );
           }
-          for (var element in e.items) {
+          for (var element in e.items ?? []) {
             list.add(
               ClosetImage(
                 element.id,
@@ -204,7 +204,7 @@ class ClosetsViewModel extends BlockableViewModel {
               if (event.closet != null) {
                 final e = event.closet!;
                 final list = <ClosetImage>[];
-                for (var element in e.outfits) {
+                for (var element in e.outfits ?? []) {
                   list.add(
                     ClosetImage(
                       element.id,
@@ -214,7 +214,7 @@ class ClosetsViewModel extends BlockableViewModel {
                     ),
                   );
                 }
-                for (var element in e.items) {
+                for (var element in e.items ?? []) {
                   list.add(
                     ClosetImage(
                       element.id,

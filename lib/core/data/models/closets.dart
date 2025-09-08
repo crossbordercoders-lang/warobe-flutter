@@ -30,16 +30,16 @@ class Closet {
   final String? updatedAt;
 
   @JsonKey(name: 'items')
-  final List<Wardrobe> items;
+  final List<Wardrobe>? items;
 
   @JsonKey(name: 'outfits')
-  final List<Outfit> outfits;
+  final List<Outfit>? outfits;
 
   @JsonKey(name: 'outfit_count')
-  final int outfitCount;
+  final int? outfitCount;
 
   @JsonKey(name: 'item_count')
-  final int itemCount;
+  final int? itemCount;
 
   @JsonKey(name: 'default_image')
   final String? defaultImage;

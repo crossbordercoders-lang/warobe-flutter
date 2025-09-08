@@ -11,14 +11,14 @@ Closet _$ClosetFromJson(Map<String, dynamic> json) => Closet(
   json['name'] as String?,
   json['created_at'] as String?,
   json['updated_at'] as String?,
-  (json['items'] as List<dynamic>)
-      .map((e) => Wardrobe.fromJson(e as Map<String, dynamic>))
+  (json['items'] as List<dynamic>?)
+      ?.map((e) => Wardrobe.fromJson(e as Map<String, dynamic>))
       .toList(),
-  (json['outfits'] as List<dynamic>)
-      .map((e) => Outfit.fromJson(e as Map<String, dynamic>))
+  (json['outfits'] as List<dynamic>?)
+      ?.map((e) => Outfit.fromJson(e as Map<String, dynamic>))
       .toList(),
-  (json['item_count'] as num).toInt(),
-  (json['outfit_count'] as num).toInt(),
+  (json['item_count'] as num?)?.toInt(),
+  (json['outfit_count'] as num?)?.toInt(),
   json['default_image'] as String?,
   json['images'] == null
       ? null
@@ -30,8 +30,8 @@ Map<String, dynamic> _$ClosetToJson(Closet instance) => <String, dynamic>{
   'name': instance.name,
   'created_at': instance.createdAt,
   'updated_at': instance.updatedAt,
-  'items': instance.items.map((e) => e.toJson()).toList(),
-  'outfits': instance.outfits.map((e) => e.toJson()).toList(),
+  'items': instance.items?.map((e) => e.toJson()).toList(),
+  'outfits': instance.outfits?.map((e) => e.toJson()).toList(),
   'outfit_count': instance.outfitCount,
   'item_count': instance.itemCount,
   'default_image': instance.defaultImage,

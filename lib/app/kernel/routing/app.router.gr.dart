@@ -27,22 +27,6 @@ class AddExpenseRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [AddItemScreen]
-class AddItemRoute extends PageRouteInfo<void> {
-  const AddItemRoute({List<PageRouteInfo>? children})
-    : super(AddItemRoute.name, initialChildren: children);
-
-  static const String name = 'AddItemRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const AddItemScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [AddWardrobeItemScreen]
 class AddWardrobeItemRoute extends PageRouteInfo<void> {
   const AddWardrobeItemRoute({List<PageRouteInfo>? children})

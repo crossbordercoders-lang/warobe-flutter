@@ -30,9 +30,9 @@ class _Closet extends StatelessWidget {
     const double overlapAmount = 20; // How much to shift each image to the left
 
     final width =
-        (model.closet.items.length > maxVisibleImages
+        ((model.closet.items?.length ?? 0) > maxVisibleImages
                 ? maxVisibleImages
-                : model.closet.items.length) *
+                : (model.closet.items?.length ?? 0)) *
             overlapAmount +
         (imageRadius * 2 - overlapAmount);
 
@@ -109,18 +109,19 @@ class _Closet extends StatelessWidget {
                         ),
 
                         // 🔹 Saved outfits preview
-                        if (model.closet.items.isNotEmpty) ...{
+                        if (model.closet.items?.isNotEmpty == true) ...{
                           SizedBox(
                             width: width,
                             height: imageRadius * 2,
                             child: Stack(
                               children: [
                                 ...List.generate(
-                                  model.closet.items.length > maxVisibleImages
+                                  (model.closet.items?.length ?? 0) >
+                                          maxVisibleImages
                                       ? maxVisibleImages
-                                      : model.closet.items.length,
+                                      : (model.closet.items?.length ?? 0),
                                   (index) {
-                                    final item = model.closet.items[index];
+                                    final item = model.closet.items![index];
                                     return Positioned(
                                       left: index * overlapAmount,
                                       child: CircleAvatar(
@@ -135,7 +136,7 @@ class _Closet extends StatelessWidget {
                                 ),
 
                                 // This part also remains the same, it conditionally adds the counter
-                                if (model.closet.items.length >
+                                if ((model.closet.items?.length ?? 0) >
                                     maxVisibleImages)
                                   Positioned(
                                     right: 0,
@@ -144,7 +145,7 @@ class _Closet extends StatelessWidget {
                                       backgroundColor: const Color(0xFFF2EDEB),
                                       radius: imageRadius,
                                       child: Text(
-                                        "+${model.closet.items.length - maxVisibleImages}",
+                                        "+${(model.closet.items?.length ?? 0) - maxVisibleImages}",
                                         style: const TextStyle(
                                           color: Colors.black54,
                                           fontWeight: FontWeight.bold,
@@ -179,7 +180,7 @@ class _Closet extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  if (model.closet.outfits.isEmpty) ...{
+                  if (model.closet.outfits?.isEmpty == true) ...{
                     EmptyClosetWidget(
                       onAddOutfit: () => model.navigateToMyOutfits(context),
                     ),
@@ -189,10 +190,10 @@ class _Closet extends StatelessWidget {
                       child: ListView.separated(
                         padding: EdgeInsets.symmetric(horizontal: 16),
                         scrollDirection: Axis.horizontal,
-                        itemCount: model.closet.outfits.length,
+                        itemCount: model.closet.outfits?.length ?? 0,
                         separatorBuilder: (_, _) => const SizedBox(width: 12),
                         itemBuilder: (context, index) {
-                          final item = model.closet.outfits[index];
+                          final item = model.closet.outfits![index];
                           final createdOn = item.getCreatedDate();
                           debugPrint('item.getCreatedDate() $createdOn');
 
@@ -330,9 +331,9 @@ class _Closet extends StatelessWidget {
                     ),
                   ),
 
-                  if (model.closet.items.isNotEmpty) ...{
+                  if (model.closet.items?.isNotEmpty == true) ...{
                     GridView.builder(
-                      itemCount: model.closet.items.length,
+                      itemCount: (model.closet.items?.length ?? 0),
                       padding: EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 20,
@@ -347,7 +348,7 @@ class _Closet extends StatelessWidget {
                             childAspectRatio: 1,
                           ),
                       itemBuilder: (context, index) {
-                        final item = model.closet.items[index];
+                        final item = model.closet.items![index];
 
                         return Container(
                           decoration: BoxDecoration(

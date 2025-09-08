@@ -86,6 +86,14 @@ abstract class ClosetEndpoint {
   });
 
   /// get outfits
+  @GET('list-wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> listWardrobes({
+    @Query('include') String include = 'outfits,items',
+  });
+
+  /// get outfits
   @GET('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
