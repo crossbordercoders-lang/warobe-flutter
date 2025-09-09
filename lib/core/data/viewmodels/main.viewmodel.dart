@@ -100,6 +100,9 @@ class MainViewModel extends BlockableViewModel {
   }
 
   void showCreateOutfitDialog(BuildContext context) async {
+    context.router.root.push(OutfitRoute(data: null));
+    return;
+
     final TextEditingController controller = TextEditingController();
 
     dynamic result = await showDialog(

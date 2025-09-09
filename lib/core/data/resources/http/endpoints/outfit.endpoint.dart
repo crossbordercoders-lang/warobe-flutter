@@ -42,6 +42,16 @@ abstract class OutfitEndpoint {
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> save();
 
+  /// add item image
+  @PUT('outfits/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> update(
+    @Path('id') int id,
+    @Body() AddToWardrobeDTO dto, {
+    @Query('include') String include = 'seasons,occasions',
+  });
+
   /// delete outfits
   @DELETE('outfits/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})

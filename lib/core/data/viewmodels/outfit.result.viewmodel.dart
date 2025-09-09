@@ -1,10 +1,12 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
@@ -24,7 +26,6 @@ class OutfitResultViewModel extends BlockableViewModel {
   }
 
   final OutfitEndpoint _outfitEndpoint = OutfitEndpoint();
-  final ClosetEndpoint _closetEndpoint = ClosetEndpoint();
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
@@ -235,4 +236,47 @@ class OutfitResultViewModel extends BlockableViewModel {
   void navigateToOutfitCombination(BuildContext context, String outfitName) {
     NavigationHelper.navigateToCreateOutfit(context, outfitName);
   }
+
+  final reasons = <Reason>[
+    Reason('color', 'Didn\'t like color'),
+    Reason('fit', 'Didn\'t like fit'),
+    Reason('style', 'Didn\'t like style'),
+    Reason('other', 'Other'),
+  ];
+  String? selectedReason;
+  final TextEditingController notesController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  void updateReason(String? value) {
+    selectedReason = value;
+    notifyListeners();
+  }
+
+  void dislikeOutfit(BuildContext context, String reason) async {
+    try {
+      EasyLoading.show(status: 'Updating outfit');
+      await _outfitEndpoint.update(
+        outfit!.id!,
+        AddToWardrobeDTO(isLiked: false, review: reason),
+      );
+      EasyLoading.showSuccess('Updated successfully');
+      if (context.mounted) AutoRouter.of(context).pop();
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+}
+
+class Reason {
+  final String key;
+  final String value;
+
+  Reason(this.key, this.value);
 }

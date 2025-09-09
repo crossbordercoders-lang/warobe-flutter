@@ -17,10 +17,37 @@ class AddToWardrobeDTO {
   ///
   /// wardrobes
   ///
-  final List<int> wardrobes;
+  final List<int>? wardrobes;
+
+  ///
+  /// wardrobes
+  ///
+  final List<int>? seasons;
+
+  ///
+  /// wardrobes
+  ///
+  final List<int>? occasions;
+
+  ///
+  /// wardrobes
+  ///
+  @JsonKey(name: 'is_liked')
+  final bool? isLiked;
+
+  ///
+  /// wardrobes
+  ///
+  final String? review;
 
   ///
   /// Constructor
   ///
-  AddToWardrobeDTO({required this.wardrobes});
+  AddToWardrobeDTO({
+    this.seasons,
+    this.occasions,
+    this.isLiked,
+    this.review,
+    this.wardrobes,
+  });
 }
