@@ -12,6 +12,9 @@ AddItemDTO _$AddItemDTOFromJson(Map<String, dynamic> json) => AddItemDTO(
   pattern: (json['pattern_id'] as num?)?.toInt(),
   season: (json['season_id'] as num?)?.toInt(),
   occasion: (json['occasion_id'] as num?)?.toInt(),
+  wardrobes: (json['wardrobes'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList(),
 );
 
 Map<String, dynamic> _$AddItemDTOToJson(AddItemDTO instance) =>
@@ -21,4 +24,5 @@ Map<String, dynamic> _$AddItemDTOToJson(AddItemDTO instance) =>
       'pattern_id': instance.pattern,
       'season_id': instance.season,
       'occasion_id': instance.occasion,
+      'wardrobes': instance.wardrobes,
     };

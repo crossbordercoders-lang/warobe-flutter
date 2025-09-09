@@ -44,6 +44,9 @@ class AddItemDTO {
   final int? occasion;
 
   ///
+  final List<int>? wardrobes;
+
+  ///
   /// Constructor
   ///
   AddItemDTO({
@@ -52,5 +55,6 @@ class AddItemDTO {
     this.pattern,
     this.season,
     this.occasion,
+    this.wardrobes,
   });
 }

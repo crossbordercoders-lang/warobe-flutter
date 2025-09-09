@@ -11,7 +11,6 @@ import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
@@ -169,7 +168,11 @@ class AddItemViewModel extends BlockableViewModel {
     try {
       // STEP 1: Add the item's details (name, category, etc.)
       DataResponse response = await _addItemEndpoint.item(
-        AddItemDTO(name: textEditingController.text, category: category!.id!),
+        AddItemDTO(
+          name: textEditingController.text,
+          category: category!.id!,
+          wardrobes: selectedClosets.map((e) => e.id!).toList(),
+        ),
       );
 
       // Extract the new item's ID from the response
@@ -181,17 +184,6 @@ class AddItemViewModel extends BlockableViewModel {
           imageFilePath != null &&
           imageFilePath!.isNotEmpty) {
         await _addItemEndpoint.image(itemId, File(imageFilePath.toString()));
-
-        try {
-          await _addItemEndpoint.itemToWardrobe(
-            itemId,
-            AddToWardrobeDTO(
-              wardrobes: selectedClosets.map((e) => e.id!).toList(),
-            ),
-          );
-        } catch (e) {
-          debugPrint("Failed to add wardrobe : $e");
-        }
       }
     } catch (e) {
       // If anything fails for this item, print a message and rethrow the error.

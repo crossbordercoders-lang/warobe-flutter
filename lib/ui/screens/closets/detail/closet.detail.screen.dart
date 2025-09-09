@@ -28,13 +28,15 @@ class _Closet extends StatelessWidget {
     const int maxVisibleImages = 2;
     const double imageRadius = 20;
     const double overlapAmount = 20; // How much to shift each image to the left
+    final itemsListCount = model.closet.items?.length ?? 0;
 
-    final width =
-        ((model.closet.items?.length ?? 0) > maxVisibleImages
-                ? maxVisibleImages
-                : (model.closet.items?.length ?? 0)) *
-            overlapAmount +
-        (imageRadius * 2 - overlapAmount);
+    double width = itemsListCount > 2
+        ? 80
+        : (itemsListCount > maxVisibleImages
+                      ? maxVisibleImages
+                      : itemsListCount) *
+                  overlapAmount +
+              (imageRadius * 2 - overlapAmount);
 
     debugPrint('width $width');
 
@@ -116,10 +118,9 @@ class _Closet extends StatelessWidget {
                             child: Stack(
                               children: [
                                 ...List.generate(
-                                  (model.closet.items?.length ?? 0) >
-                                          maxVisibleImages
+                                  itemsListCount > maxVisibleImages
                                       ? maxVisibleImages
-                                      : (model.closet.items?.length ?? 0),
+                                      : itemsListCount,
                                   (index) {
                                     final item = model.closet.items![index];
                                     return Positioned(
@@ -136,8 +137,7 @@ class _Closet extends StatelessWidget {
                                 ),
 
                                 // This part also remains the same, it conditionally adds the counter
-                                if ((model.closet.items?.length ?? 0) >
-                                    maxVisibleImages)
+                                if (itemsListCount > maxVisibleImages)
                                   Positioned(
                                     right: 0,
                                     // Using right: 0 works well with a fixed width
@@ -145,7 +145,7 @@ class _Closet extends StatelessWidget {
                                       backgroundColor: const Color(0xFFF2EDEB),
                                       radius: imageRadius,
                                       child: Text(
-                                        "+${(model.closet.items?.length ?? 0) - maxVisibleImages}",
+                                        "+${itemsListCount - maxVisibleImages}",
                                         style: const TextStyle(
                                           color: Colors.black54,
                                           fontWeight: FontWeight.bold,
@@ -321,7 +321,7 @@ class _Closet extends StatelessWidget {
 
                   if (model.closet.items?.isNotEmpty == true) ...{
                     GridView.builder(
-                      itemCount: (model.closet.items?.length ?? 0),
+                      itemCount: itemsListCount,
                       padding: EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 20,
