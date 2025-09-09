@@ -420,28 +420,31 @@ class OutfitChooserRouteArgs {
 }
 
 /// generated route for
-/// [OutfitScreen]
-class OutfitRoute extends PageRouteInfo<OutfitRouteArgs> {
-  OutfitRoute({Key? key, required Outfit? data, List<PageRouteInfo>? children})
-    : super(
-        OutfitRoute.name,
-        args: OutfitRouteArgs(key: key, data: data),
-        initialChildren: children,
-      );
+/// [OutfitResultScreen]
+class OutfitResultRoute extends PageRouteInfo<OutfitResultRouteArgs> {
+  OutfitResultRoute({
+    Key? key,
+    required Outfit? data,
+    List<PageRouteInfo>? children,
+  }) : super(
+         OutfitResultRoute.name,
+         args: OutfitResultRouteArgs(key: key, data: data),
+         initialChildren: children,
+       );
 
-  static const String name = 'OutfitRoute';
+  static const String name = 'OutfitResultRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<OutfitRouteArgs>();
-      return OutfitScreen(key: args.key, data: args.data);
+      final args = data.argsAs<OutfitResultRouteArgs>();
+      return OutfitResultScreen(key: args.key, data: args.data);
     },
   );
 }
 
-class OutfitRouteArgs {
-  const OutfitRouteArgs({this.key, required this.data});
+class OutfitResultRouteArgs {
+  const OutfitResultRouteArgs({this.key, required this.data});
 
   final Key? key;
 
@@ -449,13 +452,13 @@ class OutfitRouteArgs {
 
   @override
   String toString() {
-    return 'OutfitRouteArgs{key: $key, data: $data}';
+    return 'OutfitResultRouteArgs{key: $key, data: $data}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! OutfitRouteArgs) return false;
+    if (other is! OutfitResultRouteArgs) return false;
     return key == other.key && data == other.data;
   }
 

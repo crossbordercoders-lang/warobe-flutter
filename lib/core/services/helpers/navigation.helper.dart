@@ -67,11 +67,11 @@ class NavigationHelper {
   }
 
   static void navigateToOutfit(BuildContext context, Outfit outfit) {
-    context.router.root.push(OutfitRoute(data: outfit));
+    context.router.root.push(OutfitResultRoute(data: outfit));
   }
 
   static void navigateToOutfitPopAndPush(BuildContext context, Outfit outfit) {
-    context.router.root.popAndPush(OutfitRoute(data: outfit));
+    context.router.root.popAndPush(OutfitResultRoute(data: outfit));
   }
 
   static void navigateToClosetDetail(BuildContext context, Closet closet) {

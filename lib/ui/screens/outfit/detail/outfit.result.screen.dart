@@ -8,10 +8,10 @@ import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.result.viewmodel.dart';
 
 @RoutePage()
-class OutfitScreen extends StatelessWidget {
+class OutfitResultScreen extends StatelessWidget {
   final Outfit? data;
 
-  const OutfitScreen({super.key, required this.data});
+  const OutfitResultScreen({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
