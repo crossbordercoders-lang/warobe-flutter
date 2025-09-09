@@ -28,7 +28,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.wardrobe.wardrobe_flutter"
+        applicationId = "com.wardrobe.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
