@@ -94,6 +94,40 @@ class _AddItemEndpoint implements AddItemEndpoint {
   }
 
   @override
+  Future<DataResponse> itemToWardrobe(int id, AddToWardrobeDTO dto) async {
+    final _extra = <String, dynamic>{'authenticate': true};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(dto.toJson());
+    final _options = _setStreamType<DataResponse>(
+      Options(
+            method: 'POST',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'application/json',
+          )
+          .compose(
+            _dio.options,
+            'items/${id}/wardrobes',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DataResponse _value;
+    try {
+      _value = DataResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<DataResponse> deleteItem(int id) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{};

@@ -8,6 +8,7 @@ import 'package:retrofit/http.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dio/dio.client.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 
@@ -39,11 +40,17 @@ abstract class AddItemEndpoint {
     @Part(name: "image") File image, // or MultipartFile
   );
 
+  /// add item image
+  @POST('items/{id}/wardrobes')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> itemToWardrobe(@Path('id') int id, @Body() AddToWardrobeDTO dto);
+
   /// delete item
   @DELETE('items/{item}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<DataResponse> deleteItem(@Path('item') int id);
+  Future<void> deleteItem(@Path('item') int id);
 
   /// delete item image
   @DELETE('items/{item}/image/{image}')

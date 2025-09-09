@@ -106,7 +106,7 @@ class _AddItem extends StatelessWidget {
 
                       const SizedBox(height: 16),
 
-                      _buildDropdownMultiple(
+                      _buildSelectChipMultiple(
                         'Wardrobes',
                         'Choose wardrobes',
                         context,
@@ -119,272 +119,36 @@ class _AddItem extends StatelessWidget {
                 ),
               ),
 
-              // Expanded(
-              //   child: ListView.separated(
-              //     shrinkWrap: true,
-              //     padding: EdgeInsets.all(16),
-              //     physics: BouncingScrollPhysics(),
-              //     primary: true,
-              //     itemCount: model.items.length,
-              //     itemBuilder: (context, index) {
-              //       AddItem item = model.items[index];
-              //
-              //       return Stack(
-              //         children: [
-              //           Column(
-              //             crossAxisAlignment: CrossAxisAlignment.stretch,
-              //             children: [
-              //               GestureDetector(
-              //                 onTap: () {
-              //                   model.showImagePickerOptions(
-              //                     context,
-              //                     item,
-              //                     index,
-              //                   );
-              //                 },
-              //                 child: Container(
-              //                   height: 140,
-              //                   decoration: BoxDecoration(
-              //                     color: const Color(0xFFF7C27D),
-              //                     borderRadius: BorderRadius.circular(16),
-              //                   ),
-              //                   child: Center(
-              //                     child: item.file == null
-              //                         ? Column(
-              //                             mainAxisAlignment:
-              //                                 MainAxisAlignment.center,
-              //                             children: const [
-              //                               Icon(
-              //                                 Icons.camera_alt,
-              //                                 size: 40,
-              //                                 color: Colors.white,
-              //                               ),
-              //                               SizedBox(height: 8),
-              //                               Text(
-              //                                 "Take a Photo",
-              //                                 style: TextStyle(
-              //                                   fontSize: 16,
-              //                                   fontWeight: FontWeight.bold,
-              //                                   fontFamily: "PlaywriteUSModern",
-              //                                   color: Colors.white,
-              //                                 ),
-              //                               ),
-              //                             ],
-              //                           )
-              //                         : ClipRRect(
-              //                             borderRadius: BorderRadius.circular(
-              //                               16,
-              //                             ),
-              //                             child: Image.file(
-              //                               File(item.file.toString()),
-              //                               height: 140,
-              //                               width: double.infinity,
-              //                               fit: BoxFit.cover,
-              //                             ),
-              //                           ),
-              //                   ),
-              //                 ),
-              //               ),
-              //
-              //               const SizedBox(height: 16),
-              //
-              //               Card(
-              //                 shape: RoundedRectangleBorder(
-              //                   borderRadius: BorderRadius.circular(16),
-              //                 ),
-              //                 elevation: 4,
-              //                 child: Column(
-              //                   children: [
-              //                     // NEW: Name Text Field
-              //                     TextFormField(
-              //                       onChanged: (value) {
-              //                         model.updateItem(item, index, value);
-              //                       },
-              //                       onFieldSubmitted: (value) {
-              //                         model.updateItem(item, index, value);
-              //                       },
-              //                       decoration: InputDecoration(
-              //                         hintText:
-              //                             "Enter item name (e.g., Blue Denim Jacket)",
-              //                         filled: true,
-              //                         fillColor: Colors.white,
-              //                         border: OutlineInputBorder(
-              //                           borderRadius: BorderRadius.only(
-              //                             topLeft: Radius.circular(16),
-              //                             topRight: Radius.circular(16),
-              //                           ),
-              //                           borderSide: BorderSide.none,
-              //                         ),
-              //                         hintStyle: const TextStyle(
-              //                           color: Colors.grey,
-              //                           fontSize: 14,
-              //                           fontWeight: FontWeight.w500,
-              //                           fontFamily: "PlaywriteUSModern",
-              //                         ),
-              //                         labelStyle: const TextStyle(
-              //                           color: Colors.black,
-              //                           fontSize: 14,
-              //                           fontWeight: FontWeight.w500,
-              //                           fontFamily: "PlaywriteUSModern",
-              //                         ),
-              //                       ),
-              //                     ),
-              //                     Divider(color: Colors.grey, height: 1),
-              //                     _buildStyledDropdown(
-              //                       borderRadius: BorderRadius.all(
-              //                         Radius.circular(0),
-              //                       ),
-              //                       placeholder: "Choose category *",
-              //                       items: model.categories,
-              //                       value: item.category,
-              //                       onChanged: (value) => model.updateCategory(
-              //                         item,
-              //                         index,
-              //                         value,
-              //                       ),
-              //                     ),
-              //                     Divider(color: Colors.grey, height: 1),
-              //                     // _buildStyledDropdown(
-              //                     //   borderRadius: BorderRadius.all(
-              //                     //     Radius.circular(0),
-              //                     //   ),
-              //                     //   placeholder: "Choose occasion",
-              //                     //   items: model.occasions,
-              //                     //   value: item.occasion,
-              //                     //   onChanged: (value) => model.updateOccasion(
-              //                     //     item,
-              //                     //     index,
-              //                     //     value,
-              //                     //   ),
-              //                     // ),
-              //                     Divider(color: Colors.grey, height: 1),
-              //                     // _buildStyledDropdown(
-              //                     //   borderRadius: BorderRadius.all(
-              //                     //     Radius.circular(0),
-              //                     //   ),
-              //                     //   placeholder: "Choose season",
-              //                     //   items: model.seasons,
-              //                     //   value: item.season,
-              //                     //   onChanged: (value) =>
-              //                     //       model.updateSeason(item, index, value),
-              //                     // ),
-              //                     Divider(color: Colors.grey, height: 1),
-              //                     // _buildStyledDropdown(
-              //                     //   borderRadius: BorderRadius.only(
-              //                     //     bottomLeft: Radius.circular(16),
-              //                     //     bottomRight: Radius.circular(16),
-              //                     //   ),
-              //                     //   placeholder: "Choose pattern",
-              //                     //   items: model.patterns,
-              //                     //   value: item.pattern,
-              //                     //   onChanged: (value) =>
-              //                     //       model.updatePattern(item, index, value),
-              //                     // ),
-              //                   ],
-              //                 ),
-              //               ),
-              //             ],
-              //           ),
-              //
-              //           if (index != 0)
-              //             Positioned(
-              //               top: 8, // Adjusted for new button style
-              //               right: 8, // Adjusted for new button style
-              //               child: OutlinedButton.icon(
-              //                 onPressed: () {
-              //                   model.removeItem(index);
-              //                 },
-              //                 label: const Text("Delete Item"), // Text
-              //                 style: OutlinedButton.styleFrom(
-              //                   foregroundColor: Colors.redAccent,
-              //                   // Color for icon and text
-              //                   side: const BorderSide(color: Colors.redAccent),
-              //                   // Border color
-              //                   backgroundColor: Colors.white,
-              //                   // A solid background
-              //                   shape: RoundedRectangleBorder(
-              //                     borderRadius: BorderRadius.circular(
-              //                       20,
-              //                     ), // Rounded corners
-              //                   ),
-              //                   padding: const EdgeInsets.symmetric(
-              //                     horizontal: 12,
-              //                     vertical: 8,
-              //                   ),
-              //                 ),
-              //               ),
-              //             ),
-              //         ],
-              //       );
-              //     },
-              //     separatorBuilder: (BuildContext context, int index) {
-              //       return SizedBox(height: 16);
-              //     },
-              //   ),
-              // ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
 
               /// Buttons
               Align(
                 alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            side: const BorderSide(color: Color(0xFFF7C27D)),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 14,
-                            ),
-                          ),
-                          onPressed: () {
-                            model.addDuplicate();
-                          },
-                          child: const Text(
-                            "Duplicate",
-                            style: TextStyle(
-                              color: Color(0xFFF7C27D),
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: "PlaywriteUSModern",
-                            ),
-                          ),
-                        ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFFF7C27D),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(25),
                       ),
-                      Expanded(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFFF7C27D),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 14,
-                            ),
-                          ),
-                          onPressed: () {
-                            model.submitAllItems(context);
-                          },
-                          child: const Text(
-                            "Save to Wardrobe",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: "PlaywriteUSModern",
-                            ),
-                          ),
-                        ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 14,
                       ),
-                    ],
+                    ),
+                    onPressed: () {
+                      model.submitAllItems(context);
+                    },
+                    child: const Text(
+                      "Save to Wardrobe",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: "PlaywriteUSModern",
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -412,7 +176,7 @@ class _AddItem extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         TextFormField(
           controller: controller,
           validator: validator,
@@ -463,23 +227,27 @@ class _AddItem extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         DropdownButtonFormField(
+          hint: Text(
+            hint,
+            style: const TextStyle(
+              fontSize: 16,
+              fontFamily: "PlaywriteUSModern",
+              color: Colors.black54,
+            ),
+          ),
           items: items
               .map(
                 (e) => DropdownMenuItem(
                   value: e,
-                  child: Row(
-                    children: [
-                      Text(
-                        e.name ?? '',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: "PlaywriteUSModern",
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    e.name ?? '',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "PlaywriteUSModern",
+                    ),
                   ),
                 ),
               )
@@ -506,13 +274,17 @@ class _AddItem extends StatelessWidget {
               vertical: 12,
             ),
           ),
+          validator: (value) {
+            if (value == null) return 'Category should not be blank';
+            return null;
+          },
         ),
       ],
     );
   }
 
   /// Custom styled dropdown (flat, with icon + beige background)
-  Widget _buildDropdownMultiple(
+  Widget _buildSelectChipMultiple(
     String label,
     String hint,
     BuildContext context, {
@@ -536,7 +308,7 @@ class _AddItem extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
 
           Wrap(
             spacing: 8,

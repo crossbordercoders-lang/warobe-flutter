@@ -45,16 +45,9 @@ class RootScreenBody extends StatelessWidget {
               tabs: [
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF3B772),
+                  selectedColor: const Color(0xFFF5C587),
                   isSelected: tabsRouter.activeIndex == 0,
                   title: 'Home',
-                  titleStyle: TextStyle(
-                    color: tabsRouter.activeIndex == 0
-                        ? const Color(0xFFF3B772)
-                        : Colors.black,
-                    fontFamily: "PlaywriteUSTrad",
-                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
-                  ),
                   icon: Icon(
                     MdiIcons.homeOutline,
                     size: isSmall ? 20 : 22,
@@ -69,19 +62,20 @@ class RootScreenBody extends StatelessWidget {
                       model.showCreateOutfitDialog(context);
                     },
                   ),
+                ).copyWith(
+                  titleStyle: TextStyle(
+                    color: tabsRouter.activeIndex == 0
+                        ? const Color(0xFFF3B772)
+                        : Colors.black,
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
+                  ),
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF3B772),
+                  selectedColor: const Color(0xFFF5C587),
                   isSelected: tabsRouter.activeIndex == 1,
                   title: 'Closet',
-                  titleStyle: TextStyle(
-                    color: tabsRouter.activeIndex == 1
-                        ? const Color(0xFFF3B772)
-                        : Colors.black,
-                    fontFamily: "PlaywriteUSTrad",
-                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
-                  ),
                   icon: Icon(
                     MdiIcons.wardrobeOutline,
                     size: isSmall ? 20 : 22,
@@ -96,19 +90,20 @@ class RootScreenBody extends StatelessWidget {
                       model.showCreateOutfitDialog(context);
                     },
                   ),
+                ).copyWith(
+                  titleStyle: TextStyle(
+                    color: tabsRouter.activeIndex == 1
+                        ? const Color(0xFFF3B772)
+                        : Colors.black,
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
+                  ),
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF3B772),
+                  selectedColor: const Color(0xFFF5C587),
                   isSelected: tabsRouter.activeIndex == 2,
                   title: 'Warobe',
-                  titleStyle: TextStyle(
-                    color: tabsRouter.activeIndex == 20
-                        ? const Color(0xFFF3B772)
-                        : Colors.black,
-                    fontFamily: "PlaywriteUSTrad",
-                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
-                  ),
                   icon: Icon(
                     MdiIcons.tshirtCrewOutline,
                     size: isSmall ? 20 : 22,
@@ -123,19 +118,20 @@ class RootScreenBody extends StatelessWidget {
                       model.showCreateOutfitDialog(context);
                     },
                   ),
+                ).copyWith(
+                  titleStyle: TextStyle(
+                    color: tabsRouter.activeIndex == 20
+                        ? const Color(0xFFF3B772)
+                        : Colors.black,
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
+                  ),
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF3B772),
+                  selectedColor: const Color(0xFFF5C587),
                   isSelected: tabsRouter.activeIndex == 3,
                   title: 'Account',
-                  titleStyle: TextStyle(
-                    color: tabsRouter.activeIndex == 3
-                        ? const Color(0xFFF3B772)
-                        : Colors.black,
-                    fontFamily: "PlaywriteUSTrad",
-                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
-                  ),
                   icon: Icon(
                     MdiIcons.accountOutline,
                     size: isSmall ? 20 : 22,
@@ -149,6 +145,14 @@ class RootScreenBody extends StatelessWidget {
                     onTap: () {
                       model.showCreateOutfitDialog(context);
                     },
+                  ),
+                ).copyWith(
+                  titleStyle: TextStyle(
+                    color: tabsRouter.activeIndex == 3
+                        ? const Color(0xFFF3B772)
+                        : Colors.black,
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
                   ),
                 ),
               ],

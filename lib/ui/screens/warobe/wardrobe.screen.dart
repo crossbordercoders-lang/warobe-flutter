@@ -239,9 +239,8 @@ class _CategoryPageState extends State<CategoryPage> {
                         errorBuilder: (context, error, stackTrace) => Center(
                           child: Image.asset(
                             "assets/images/placeholder.png",
-                            fit: BoxFit.contain,
-                            width: 100,
-                            color: Colors.black.withValues(alpha: 0.5),
+                            fit: BoxFit.cover,
+                            width: double.infinity,
                           ),
                         ),
                       ),

@@ -46,88 +46,98 @@ class _CreateCloset extends StatelessWidget {
       ),
 
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          child: Container(
-            color: Colors.red,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                /// Image placeholder
-                DashedCircleImagePicker(
-                  onTap: () => model.showImagePickerOptions(context),
-                  image: model.imageFilePath,
-                ),
+        child: Stack(
+          fit: StackFit.expand,
 
-                const SizedBox(height: 24),
-
-                /// Form
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 20,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 6,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Form(
-                    key: model.formKey,
-                    child: Column(
-                      children: [
-                        _buildTextField(
-                          "Closet Name",
-                          "e.a. Formal, Casual, To donate",
-                          model.textEditingController,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Closet name should not be blank';
-                            }
-                            return null;
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 30),
-
-                /// Add button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      model.createCloset(context);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF5C587),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                    ),
-                    child: const Text(
-                      "Create",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontFamily: "PlaywriteUSModern",
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+          children: [
+            Positioned.fill(
+              child: Image.asset('assets/images/bg.png', fit: BoxFit.cover),
             ),
-          ),
+
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    /// Image placeholder
+                    DashedCircleImagePicker(
+                      onTap: () => model.showImagePickerOptions(context),
+                      image: model.imageFilePath,
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    /// Form
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 20,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.transparent,
+                            blurRadius: 6,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
+                      ),
+                      child: Form(
+                        key: model.formKey,
+                        child: Column(
+                          children: [
+                            _buildTextField(
+                              "Closet Name",
+                              "e.a. Formal, Casual, To donate",
+                              model.textEditingController,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Closet name should not be blank';
+                                }
+                                return null;
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    /// Add button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          model.createCloset(context);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFF5C587),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                        ),
+                        child: const Text(
+                          "Create",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontFamily: "PlaywriteUSModern",
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -156,6 +166,8 @@ class _CreateCloset extends StatelessWidget {
           validator: validator,
           decoration: InputDecoration(
             hintText: hint,
+            fillColor: Colors.white,
+            filled: true,
             hintStyle: const TextStyle(
               fontSize: 16,
               fontFamily: "PlaywriteUSModern",
@@ -164,11 +176,11 @@ class _CreateCloset extends StatelessWidget {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey.shade400),
+              borderSide: BorderSide(color: Colors.white),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Colors.grey, width: 1.5),
+              borderSide: BorderSide(color: Colors.white),
             ),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,

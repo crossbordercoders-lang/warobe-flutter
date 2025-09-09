@@ -289,27 +289,15 @@ class _Closet extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
-                          backgroundColor: Colors.transparent,
+                          backgroundColor: Color(0xFFF5C587),
                         ),
-                        child: Ink(
-                          decoration: BoxDecoration(
-                            image: const DecorationImage(
-                              image: AssetImage('assets/images/button.png'),
-                              fit: BoxFit.cover,
-                            ),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Container(
-                            alignment: Alignment.center,
-                            child: const Text(
-                              "Generate New Outfit",
-                              style: TextStyle(
-                                fontFamily: "PlaywriteUSModern",
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                        child: const Text(
+                          "Generate Outfit",
+                          style: TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),

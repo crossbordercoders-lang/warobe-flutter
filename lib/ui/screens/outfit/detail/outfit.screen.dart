@@ -2,45 +2,61 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/outfit.data.viewmodel.dart';
 
 @RoutePage()
-class OutfitScreen extends StatefulWidget {
+class OutfitScreen extends StatelessWidget {
   final Outfit? data;
 
   const OutfitScreen({super.key, required this.data});
 
   @override
-  State<OutfitScreen> createState() => _OutfitScreenState();
+  Widget build(BuildContext context) {
+    return OutfitResultViewModel.buildWithProvider(
+      builder: (_, _) {
+        return _Outfit(data: data);
+      },
+      outfit: data,
+    );
+  }
 }
 
-class _OutfitScreenState extends State<OutfitScreen>
-    with SingleTickerProviderStateMixin {
+class _Outfit extends StatefulWidget {
+  final Outfit? data;
+
+  const _Outfit({required this.data});
+
+  @override
+  State<_Outfit> createState() => _OutfitState();
+}
+
+class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+
   late Animation<double> _fade;
+
   late Animation<double> _scale;
 
   @override
   void initState() {
     super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
 
-    if (widget.data != null) {
-      _controller = AnimationController(
-        vsync: this,
-        duration: const Duration(milliseconds: 600),
-      );
+    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _scale = Tween<double>(
+      begin: 0.95,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-      _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
-      _scale = Tween<double>(
-        begin: 0.95,
-        end: 1.0,
-      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-
-      Timer(const Duration(milliseconds: 500), () {
-        if (mounted) _controller.forward();
-      });
-    }
+    Timer(const Duration(milliseconds: 500), () {
+      if (mounted) _controller.forward();
+    });
   }
 
   @override
@@ -53,15 +69,19 @@ class _OutfitScreenState extends State<OutfitScreen>
 
   @override
   Widget build(BuildContext context) {
+    OutfitResultViewModel model = OutfitResultViewModel.provide(context);
+
     return Scaffold(
       backgroundColor: const Color(0xFFF0F0F8),
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => AutoRouter.of(context).maybePop(),
         ),
+        iconTheme: IconThemeData(color: Colors.black),
         centerTitle: true,
         title: const Text(
           'Your Outfit',
@@ -73,65 +93,164 @@ class _OutfitScreenState extends State<OutfitScreen>
           ),
         ),
       ),
-      body: widget.data == null
-          ? SizedBox.shrink()
-          : Stack(
-              children: [
-                Positioned.fill(
-                  child: widget.data?.ai?.original?.isNotEmpty == true
-                      ? FadeTransition(
-                          opacity: _fade,
-                          child: ScaleTransition(
-                            scale: _scale,
-                            child: PhotoView(
-                              imageProvider: NetworkImage(
-                                widget.data!.ai!.original!,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            children: [
+              FadeTransition(
+                opacity: _fade,
+                child: ScaleTransition(
+                  scale: _scale,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Card(
+                      color: Colors.white,
+                      elevation: 4,
+                      child: AspectRatio(
+                        aspectRatio: 3 / 4,
+                        child: model.outfit?.ai?.original != null
+                            ? PhotoView(
+                                imageProvider: NetworkImage(
+                                  model.outfit!.ai!.original!,
+                                ),
+                                backgroundDecoration: const BoxDecoration(
+                                  color: Color(0xFFF0F0F8),
+                                ),
+                                initialScale: PhotoViewComputedScale.contained,
+                              )
+                            : Center(
+                                child: Text(
+                                  "No image available",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                  ),
+                                ),
                               ),
-                              backgroundDecoration: const BoxDecoration(
-                                color: Color(0xFFF0F0F8),
-                              ),
-                              initialScale: PhotoViewComputedScale.contained,
-                            ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // "What you think?" text
+              const Text(
+                "What you think?",
+                style: TextStyle(
+                  fontSize: 24,
+                  fontFamily: "PlaywriteUSModern",
+                  fontWeight: FontWeight.normal,
+                  color: Color(0xFF38312B),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Buttons row
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Dislike button
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          // handle dislike
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFE8EBF0),
+                          foregroundColor: Colors.black87,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                        )
-                      : const Center(
-                          child: Text(
-                            "No image available",
-                            style: TextStyle(fontSize: 16, color: Colors.grey),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 16,
                           ),
                         ),
-                ),
-                if (widget.data?.name?.isNotEmpty == true)
-                  Positioned(
-                    bottom: 32,
-                    left: 0,
-                    right: 0,
-                    child: FadeTransition(
-                      opacity: _fade,
-                      child: ScaleTransition(
-                        scale: _scale,
-                        child: Center(
-                          child: Container(
-                            color: Colors.white70,
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 8,
-                              horizontal: 16,
-                            ),
-                            child: Text(
-                              widget.data?.name ?? '',
-                              style: const TextStyle(
-                                fontSize: 18,
-                                color: Color(0xFF3B2E2E),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                        icon: Icon(MdiIcons.heartBroken, color: Colors.black54),
+                        label: const Text(
+                          "tell us why",
+                          style: TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            fontSize: 14,
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
+                    const SizedBox(width: 16),
+                    // Save button
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          // handle save
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFF9D885),
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
+                        ),
+                        icon: Icon(MdiIcons.heart, color: Colors.black87),
+                        label: const Text(
+                          "Save",
+                          style: TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              // Credit balance
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: Colors.grey.shade300, width: 1),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.credit_card, color: Colors.pinkAccent, size: 18),
+                    SizedBox(width: 6),
+                    Text(
+                      "Credit Balance: ${model.user?.credits}",
+                      style: TextStyle(
+                        fontFamily: "PlaywriteUSModern",
+                        fontSize: 14,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
