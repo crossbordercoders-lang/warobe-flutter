@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
-import 'package:wardrobe_flutter/core/data/viewmodels/outfit.data.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/outfit.result.viewmodel.dart';
 
 @RoutePage()
 class OutfitScreen extends StatelessWidget {
