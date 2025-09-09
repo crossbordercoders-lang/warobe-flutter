@@ -69,6 +69,13 @@ class HomeViewModel extends BlockableViewModel {
   List<Outfit> outfits = <Outfit>[];
   List<Closet> closets = <Closet>[];
 
+  final List<String> outfitAssets = [
+    'assets/home/top.png',
+    'assets/home/bottom.png',
+    'assets/home/shoe.png',
+    'assets/home/cap.png',
+  ];
+
   bool loading = false;
 
   void getHome(BuildContext context) async {
@@ -98,5 +105,86 @@ class HomeViewModel extends BlockableViewModel {
 
   void navigateToClosetDetail(BuildContext context, Closet closet) {
     NavigationHelper.navigateToClosetDetail(context, closet);
+  }
+
+  void navigateToOutfitDetail(BuildContext context, Outfit outfit) {
+    NavigationHelper.navigateToOutfitDetail(context, outfit);
+  }
+
+  void showCreateOutfitDialog(BuildContext context) async {
+    final TextEditingController controller = TextEditingController();
+
+    dynamic result = await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          backgroundColor: Colors.white,
+          title: const Text(
+            "Create your outfit name",
+            style: TextStyle(
+              fontSize: 20,
+              fontFamily: "PlaywriteUSModern",
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+          content: TextFormField(
+            controller: controller,
+            decoration: InputDecoration(
+              hintText: "Enter outfit name",
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.zero,
+              ),
+              hintStyle: const TextStyle(
+                fontSize: 16,
+                fontFamily: "PlaywriteUSModern",
+                fontWeight: FontWeight.w400,
+                color: Colors.black54,
+              ),
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 16,
+                horizontal: 16,
+              ),
+              labelStyle: const TextStyle(
+                fontSize: 16,
+                fontFamily: "PlaywriteUSModern",
+                fontWeight: FontWeight.w400,
+                color: Colors.black,
+              ),
+            ),
+            textInputAction: TextInputAction.done,
+            keyboardType: TextInputType.text,
+            textCapitalization: TextCapitalization.words,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context), // dismiss
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                String outfitName = controller.text.trim();
+                if (outfitName.isNotEmpty) {
+                  Navigator.pop(context, outfitName); // dismiss dialog
+                }
+              },
+              child: const Text("Create"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (result != null && result is String && context.mounted) {
+      navigateToOutfitCombination(context, result);
+    }
+  }
+
+  void navigateToOutfitCombination(BuildContext context, String outfitName) {
+    NavigationHelper.navigateToCreateOutfit(context, outfitName);
   }
 }

@@ -66,8 +66,8 @@ class NavigationHelper {
     context.router.root.push(OutfitChooserRoute(name: outfitName));
   }
 
-  static void navigateToOutfit(BuildContext context, Outfit outfit) {
-    context.router.root.push(OutfitResultRoute(data: outfit));
+  static void navigateToOutfitDetail(BuildContext context, Outfit outfit) {
+    context.router.root.push(OutfitDetailRoute(outfit: outfit));
   }
 
   static void navigateToOutfitPopAndPush(BuildContext context, Outfit outfit) {

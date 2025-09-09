@@ -1,9 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 
 @RoutePage()
-class ItemDetailScreen extends StatelessWidget {
-  const ItemDetailScreen({super.key});
+class OutfitDetailScreen extends StatelessWidget {
+  const OutfitDetailScreen({super.key, required this.outfit});
+
+  final Outfit outfit;
 
   @override
   Widget build(BuildContext context) {

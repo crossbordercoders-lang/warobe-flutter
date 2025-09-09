@@ -129,7 +129,7 @@ class OutfitResultViewModel extends BlockableViewModel {
   void init(BuildContext context) {}
 
   void navigateToDetail(BuildContext context, Outfit outfit) {
-    NavigationHelper.navigateToOutfit(context, outfit);
+    NavigationHelper.navigateToOutfitDetail(context, outfit);
   }
 
   Future<void> addToCloset(BuildContext context) async {

@@ -19,7 +19,7 @@ class Outfit {
 
   final String? name;
 
-  final ImageItem? ai;
+  ImageItem? ai;
 
   @JsonKey(name: 'created_at')
   final String? createdAt;

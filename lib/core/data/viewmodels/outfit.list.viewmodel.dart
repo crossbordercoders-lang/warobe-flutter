@@ -166,7 +166,7 @@ class OutfitListViewModel extends BlockableViewModel {
   }
 
   void navigateToDetail(BuildContext context, Outfit outfit) {
-    NavigationHelper.navigateToOutfit(context, outfit);
+    NavigationHelper.navigateToOutfitDetail(context, outfit);
   }
 
   Future<void> addToCloset(BuildContext context) async {

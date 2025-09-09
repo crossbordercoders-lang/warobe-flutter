@@ -420,6 +420,53 @@ class OutfitChooserRouteArgs {
 }
 
 /// generated route for
+/// [OutfitDetailScreen]
+class OutfitDetailRoute extends PageRouteInfo<OutfitDetailRouteArgs> {
+  OutfitDetailRoute({
+    Key? key,
+    required Outfit outfit,
+    List<PageRouteInfo>? children,
+  }) : super(
+         OutfitDetailRoute.name,
+         args: OutfitDetailRouteArgs(key: key, outfit: outfit),
+         initialChildren: children,
+       );
+
+  static const String name = 'OutfitDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<OutfitDetailRouteArgs>();
+      return OutfitDetailScreen(key: args.key, outfit: args.outfit);
+    },
+  );
+}
+
+class OutfitDetailRouteArgs {
+  const OutfitDetailRouteArgs({this.key, required this.outfit});
+
+  final Key? key;
+
+  final Outfit outfit;
+
+  @override
+  String toString() {
+    return 'OutfitDetailRouteArgs{key: $key, outfit: $outfit}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! OutfitDetailRouteArgs) return false;
+    return key == other.key && outfit == other.outfit;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ outfit.hashCode;
+}
+
+/// generated route for
 /// [OutfitResultScreen]
 class OutfitResultRoute extends PageRouteInfo<OutfitResultRouteArgs> {
   OutfitResultRoute({

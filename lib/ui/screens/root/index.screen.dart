@@ -31,7 +31,6 @@ class RootScreenBody extends StatelessWidget {
         HomeRoute(),
         MyClosetsRoute(),
         WardrobeRoute(),
-        // MyOutfitRoute(),
         ProfileRoute(),
       ],
       bottomNavigationBuilder: (context, tabsRouter) {
@@ -56,12 +55,6 @@ class RootScreenBody extends StatelessWidget {
                         : Colors.black,
                   ),
                   onTap: () => tabsRouter.setActiveIndex(0),
-                  floatyActionButton: FloatyActionButton(
-                    icon: Icon(Icons.add),
-                    onTap: () {
-                      model.showCreateOutfitDialog(context);
-                    },
-                  ),
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 0
@@ -86,8 +79,9 @@ class RootScreenBody extends StatelessWidget {
                   onTap: () => tabsRouter.setActiveIndex(1),
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
+                    backgroundColor: const Color(0xFFF5C587),
                     onTap: () {
-                      model.showCreateOutfitDialog(context);
+                      model.navigateToCreateCloset(context);
                     },
                   ),
                 ).copyWith(
@@ -114,8 +108,9 @@ class RootScreenBody extends StatelessWidget {
                   onTap: () => tabsRouter.setActiveIndex(2),
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(Icons.add),
+                    backgroundColor: const Color(0xFFF5C587),
                     onTap: () {
-                      model.showCreateOutfitDialog(context);
+                      model.navigateToCreateItem(context);
                     },
                   ),
                 ).copyWith(
@@ -140,12 +135,6 @@ class RootScreenBody extends StatelessWidget {
                         : Colors.black,
                   ),
                   onTap: () => tabsRouter.setActiveIndex(3),
-                  floatyActionButton: FloatyActionButton(
-                    icon: Icon(Icons.add),
-                    onTap: () {
-                      model.showCreateOutfitDialog(context);
-                    },
-                  ),
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 3
