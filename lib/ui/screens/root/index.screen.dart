@@ -97,7 +97,7 @@ class RootScreenBody extends StatelessWidget {
                   margin: EdgeInsets.zero,
                   selectedColor: const Color(0xFFF5C587),
                   isSelected: tabsRouter.activeIndex == 2,
-                  title: 'Warobe',
+                  title: 'Items',
                   icon: Icon(
                     MdiIcons.tshirtCrewOutline,
                     size: isSmall ? 20 : 22,

@@ -248,44 +248,25 @@ class _CentralDisplayArea extends StatelessWidget {
                 onTap: () {
                   if (!model.isCreatingOutfit) model.generateOutfit(context);
                 }, // your handler
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0.9, end: 1.05),
-                  duration: const Duration(seconds: 1),
-                  curve: Curves.easeInOut,
-                  builder: (context, scale, child) {
-                    return Transform.scale(scale: scale, child: child);
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    width: centerSize,
-                    height: centerSize,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFF5C587),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color(0xFFF5C587),
-                          blurRadius: 20,
-                          spreadRadius: 5,
-                        ),
-                      ],
-                    ),
-
-                    child: model.isCreatingOutfit
-                        ? InstantLottie()
-                        : const Center(
-                            child: Text(
-                              'Generate\nOutfit',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: "PlaywriteUSModern",
-                                color: Colors.black,
-                                fontWeight: FontWeight.normal,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ),
+                child: Container(
+                  alignment: Alignment.center,
+                  width: centerSize,
+                  height: centerSize,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF5C587),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0xFFF5C587),
+                        blurRadius: 20,
+                        spreadRadius: 5,
+                      ),
+                    ],
                   ),
+
+                  child: model.isCreatingOutfit
+                      ? InstantLottie()
+                      : PulseText(),
                 ),
               ),
             ] else ...[
@@ -569,6 +550,49 @@ class _CreditSection extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class PulseText extends StatefulWidget {
+  const PulseText({super.key});
+
+  @override
+  State<PulseText> createState() => _PulseTextState();
+}
+
+class _PulseTextState extends State<PulseText> {
+  bool _bigger = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      duration: const Duration(seconds: 1),
+      curve: Curves.easeInOut,
+      tween: Tween<double>(
+        begin: 1.0,
+        end: _bigger ? 1.1 : 1.0, // toggle between 1.0 and 1.1
+      ),
+      onEnd: () {
+        setState(() {
+          _bigger = !_bigger; // reverse animation each time
+        });
+      },
+      builder: (context, scale, child) {
+        return Transform.scale(scale: scale, child: child);
+      },
+      child: const Center(
+        child: Text(
+          'Generate\nOutfit',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: "PlaywriteUSModern",
+            color: Colors.black,
+            fontWeight: FontWeight.w600,
+            fontSize: 18,
+          ),
+        ),
       ),
     );
   }

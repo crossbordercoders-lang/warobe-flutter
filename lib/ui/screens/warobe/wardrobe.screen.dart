@@ -66,7 +66,7 @@ class _WardrobeState extends State<_Wardrobe>
         elevation: 0,
         centerTitle: true,
         title: const Text(
-          "My Wardrobe",
+          "My Items",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
