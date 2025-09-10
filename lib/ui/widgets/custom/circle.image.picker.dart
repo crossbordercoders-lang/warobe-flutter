@@ -8,11 +8,14 @@ class DashedCircleImagePicker extends StatelessWidget {
     super.key,
     required this.onTap,
     required this.image,
+    this.url,
   });
 
   final VoidCallback onTap;
 
   final String? image;
+
+  final String? url;
 
   @override
   Widget build(BuildContext context) {
@@ -40,13 +43,24 @@ class DashedCircleImagePicker extends StatelessWidget {
 
               // Camera Icon
               if (image == null) ...{
-                Center(
-                  child: Icon(
-                    Icons.camera_alt_outlined,
-                    color: const Color(0xFFD6C7BB),
-                    size: 48,
+                if (url == null) ...{
+                  Center(
+                    child: Icon(
+                      Icons.camera_alt_outlined,
+                      color: const Color(0xFFD6C7BB),
+                      size: 48,
+                    ),
                   ),
-                ),
+                } else ...{
+                  ClipOval(
+                    child: Image.network(
+                      url.toString(),
+                      fit: BoxFit.cover,
+                      width: 160,
+                      height: 160,
+                    ),
+                  ),
+                },
               } else ...{
                 ClipOval(
                   child: Image.file(

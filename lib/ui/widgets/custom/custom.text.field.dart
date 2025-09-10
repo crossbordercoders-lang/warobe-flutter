@@ -39,6 +39,11 @@ class CustomTextField extends StatelessWidget {
           validator: validator,
           enabled: enabled,
           readOnly: readOnly ?? false,
+          style: const TextStyle(
+            fontSize: 16,
+            fontFamily: "PlaywriteUSModern",
+            color: Colors.black87,
+          ),
           decoration: InputDecoration(
             hintText: hint,
             labelText: value,
@@ -46,6 +51,11 @@ class CustomTextField extends StatelessWidget {
               fontSize: 16,
               fontFamily: "PlaywriteUSModern",
               color: Colors.black54,
+            ),
+            labelStyle: const TextStyle(
+              fontSize: 16,
+              fontFamily: "PlaywriteUSModern",
+              color: Colors.black87,
             ),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             enabledBorder: OutlineInputBorder(

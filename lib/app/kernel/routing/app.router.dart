@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/add.item.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/detail/item.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';

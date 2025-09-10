@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/image.item.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 
@@ -36,6 +37,8 @@ class Wardrobe {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
+  final List<Closet>? wardrobes;
+
   Wardrobe(
     this.id,
     this.name,
@@ -46,5 +49,6 @@ class Wardrobe {
     this.images,
     this.createdAt,
     this.updatedAt,
+    this.wardrobes,
   );
 }

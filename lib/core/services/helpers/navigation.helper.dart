@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 
 ///
 /// [NavigationHelper]
@@ -58,8 +59,13 @@ class NavigationHelper {
     context.router.root.pushAndPopUntil(RootRoute(), predicate: (_) => false);
   }
 
-  static Future<dynamic> navigateToAddItemScreen(BuildContext context) async {
-    return await context.router.root.push(AddWardrobeItemRoute());
+  static Future<dynamic> navigateToAddItemScreen(
+    BuildContext context,
+    Wardrobe? wardrobe,
+  ) async {
+    return await context.router.root.push(
+      AddWardrobeItemRoute(wardrobe: wardrobe),
+    );
   }
 
   static void navigateToCreateOutfit(BuildContext context, String outfitName) {

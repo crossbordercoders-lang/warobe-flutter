@@ -18,8 +18,10 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [AddItemViewModel]
@@ -28,7 +30,7 @@ class AddItemViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  AddItemViewModel() {
+  AddItemViewModel({this.wardrobe}) {
     user = authenticationService.user;
   }
 
@@ -42,6 +44,8 @@ class AddItemViewModel extends BlockableViewModel {
   ///
   User? user;
 
+  Wardrobe? wardrobe;
+
   ///
   /// Build this ViewModel
   ///
@@ -49,9 +53,11 @@ class AddItemViewModel extends BlockableViewModel {
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
+    Wardrobe? wardrobe,
   }) {
     return ChangeNotifierProxyProvider<AuthState, AddItemViewModel>(
-      create: (BuildContext context) => AddItemViewModel()..init(context),
+      create: (BuildContext context) =>
+          AddItemViewModel(wardrobe: wardrobe)..init(context),
       update: (_, AuthState state, AddItemViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -77,7 +83,7 @@ class AddItemViewModel extends BlockableViewModel {
   List<Closet> closets = <Closet>[];
 
   Item? category;
-  List<Closet> selectedClosets = <Closet>[];
+  Set<int> selectedClosets = {};
 
   void init(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
@@ -90,6 +96,10 @@ class AddItemViewModel extends BlockableViewModel {
 
       categories = results[0].manyData(Item.fromJson) ?? [];
       closets = results[1].manyData(Closet.fromJson) ?? [];
+
+      textEditingController.text = wardrobe?.name ?? '';
+      category = wardrobe?.category;
+      selectedClosets = wardrobe?.wardrobes?.map((e) => e.id!).toSet() ?? {};
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(
@@ -171,12 +181,43 @@ class AddItemViewModel extends BlockableViewModel {
         AddItemDTO(
           name: textEditingController.text,
           category: category!.id!,
-          wardrobes: selectedClosets.map((e) => e.id!).toList(),
+          wardrobes: selectedClosets.toList(),
         ),
       );
 
       // Extract the new item's ID from the response
       final int? itemId = response.data(Wardrobe.fromJson)?.id;
+
+      // STEP 2: Upload the image for that new item ID
+      // Only attempt to upload if there is a file path
+      if (itemId != null &&
+          imageFilePath != null &&
+          imageFilePath!.isNotEmpty) {
+        await _addItemEndpoint.image(itemId, File(imageFilePath.toString()));
+      }
+    } catch (e) {
+      // If anything fails for this item, print a message and rethrow the error.
+      // Future.wait will catch this and stop the entire process.
+      debugPrint("Failed to process item : $e");
+      rethrow;
+    }
+  }
+
+  Future<void> processUpdateItem() async {
+    try {
+      // STEP 1: Add the item's details (name, category, etc.)
+      DataResponse response = await _addItemEndpoint.update(
+        wardrobe!.id!,
+        AddItemDTO(
+          name: textEditingController.text,
+          category: category!.id!,
+          wardrobes: selectedClosets.toList(),
+        ),
+      );
+
+      // Extract the new item's ID from the response
+      wardrobe = response.data(Wardrobe.fromJson);
+      final int? itemId = wardrobe?.id;
 
       // STEP 2: Upload the image for that new item ID
       // Only attempt to upload if there is a file path
@@ -201,7 +242,7 @@ class AddItemViewModel extends BlockableViewModel {
 
     toggleBlocking(block: true, notify: true);
     try {
-      EasyLoading.show(status: 'Add item into Wardrobe!!');
+      EasyLoading.show(status: 'Adding item...');
 
       // 1. Create a list of futures by calling the helper for each item
       await processSingleItem();
@@ -223,13 +264,45 @@ class AddItemViewModel extends BlockableViewModel {
     }
   }
 
+  /// Validates and submits all items and their images concurrently.
+  Future<void> updateAllItems(BuildContext context) async {
+    if (formKey.currentState?.validate() == false) {
+      return;
+    }
+
+    toggleBlocking(block: true, notify: true);
+    try {
+      EasyLoading.show(status: 'Updating item...');
+
+      // 1. Create a list of futures by calling the helper for each item
+      await processUpdateItem();
+
+      wardrobeEventBus.fire(ItemUpdateEvent(refresh: true, wardrobe: wardrobe));
+
+      EasyLoading.showSuccess('Item updated successfully!');
+      if (context.mounted) {
+        AutoRouter.of(context).maybePop(true);
+      }
+    } on DioException catch (e) {
+      // This will catch the FIRST error that occurs in any of the parallel tasks
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
   void add(Closet closet) {
-    selectedClosets.add(closet);
+    selectedClosets.add(closet.id!);
     notifyListeners();
   }
 
   void remove(Closet closet) {
-    selectedClosets.remove(closet);
+    selectedClosets.remove(closet.id!);
     notifyListeners();
   }
 }

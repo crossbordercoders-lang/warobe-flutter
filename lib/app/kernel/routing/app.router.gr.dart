@@ -28,18 +28,51 @@ class AddExpenseRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [AddWardrobeItemScreen]
-class AddWardrobeItemRoute extends PageRouteInfo<void> {
-  const AddWardrobeItemRoute({List<PageRouteInfo>? children})
-    : super(AddWardrobeItemRoute.name, initialChildren: children);
+class AddWardrobeItemRoute extends PageRouteInfo<AddWardrobeItemRouteArgs> {
+  AddWardrobeItemRoute({
+    Key? key,
+    Wardrobe? wardrobe,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AddWardrobeItemRoute.name,
+         args: AddWardrobeItemRouteArgs(key: key, wardrobe: wardrobe),
+         initialChildren: children,
+       );
 
   static const String name = 'AddWardrobeItemRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AddWardrobeItemScreen();
+      final args = data.argsAs<AddWardrobeItemRouteArgs>(
+        orElse: () => const AddWardrobeItemRouteArgs(),
+      );
+      return AddWardrobeItemScreen(key: args.key, wardrobe: args.wardrobe);
     },
   );
+}
+
+class AddWardrobeItemRouteArgs {
+  const AddWardrobeItemRouteArgs({this.key, this.wardrobe});
+
+  final Key? key;
+
+  final Wardrobe? wardrobe;
+
+  @override
+  String toString() {
+    return 'AddWardrobeItemRouteArgs{key: $key, wardrobe: $wardrobe}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AddWardrobeItemRouteArgs) return false;
+    return key == other.key && wardrobe == other.wardrobe;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ wardrobe.hashCode;
 }
 
 /// generated route for

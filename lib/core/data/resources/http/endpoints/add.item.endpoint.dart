@@ -30,6 +30,12 @@ abstract class AddItemEndpoint {
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> item(@Body() AddItemDTO dto);
 
+  /// add items
+  @PUT('items/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> update(@Path('id') int id, @Body() AddItemDTO dto);
+
   /// add item image
   @POST('items/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
@@ -44,7 +50,10 @@ abstract class AddItemEndpoint {
   @POST('items/{id}/wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<DataResponse> itemToWardrobe(@Path('id') int id, @Body() AddToWardrobeDTO dto);
+  Future<DataResponse> itemToWardrobe(
+    @Path('id') int id,
+    @Body() AddToWardrobeDTO dto,
+  );
 
   /// delete item
   @DELETE('items/{item}')

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -9,9 +10,11 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.end
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 class WardrobeViewModel extends BlockableViewModel {
   WardrobeViewModel() {
@@ -34,6 +37,7 @@ class WardrobeViewModel extends BlockableViewModel {
     return ChangeNotifierProxyProvider<AuthState, WardrobeViewModel>(
       create: (BuildContext context) => WardrobeViewModel()
         ..init(context)
+        ..initEventBus(context)
         ..getCategories(context),
       update: (_, AuthState state, WardrobeViewModel? previous) =>
           previous!..update(state),
@@ -172,16 +176,44 @@ class WardrobeViewModel extends BlockableViewModel {
   }
 
   void navigateToDetail(BuildContext context, Wardrobe wardrobe) {
-    //
+    NavigationHelper.navigateToAddItemScreen(context, wardrobe);
   }
 
   void navigateToAddItems(BuildContext context) async {
-    dynamic result = await NavigationHelper.navigateToAddItemScreen(context);
+    dynamic result = await NavigationHelper.navigateToAddItemScreen(
+      context,
+      null,
+    );
     if (result != null && result is bool) {
       if (result && context.mounted) {
         getCategories(context, force: true);
       }
     }
+  }
+
+  void initEventBus(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is ItemUpdateEvent) {
+        if (event.refresh) {
+          if (event.wardrobe == null) return;
+
+          final key = event.wardrobe!.category!.id!;
+          final state = _stateFor(event.wardrobe!.category!.id!);
+          final value = state.itemsByPage[key];
+
+          if (value != null) {
+            final index = value.indexWhere((e) => e.id == event.wardrobe!.id);
+            if (index != -1) {
+              value[index] = event.wardrobe!;
+              state.itemsByPage[key] = value;
+            }
+          }
+
+          notifyListeners();
+          wardrobeEventBus.complete(ItemUpdateEvent());
+        }
+      }
+    });
   }
 }
 

@@ -300,7 +300,7 @@ class _Signup extends StatelessWidget {
                           ElevatedButton(
                             onPressed: () => model.handleSignUp(context),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFF7C27D),
+                              backgroundColor: const Color(0xFFF5C587),
                               minimumSize: const Size.fromHeight(50),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30),
@@ -333,7 +333,7 @@ class _Signup extends StatelessWidget {
                           TextSpan(
                             text: "Login",
                             style: const TextStyle(
-                              color: Color(0xFFF7C27D),
+                              color: Color(0xFFF5C587),
                               decoration: TextDecoration.underline,
                               fontFamily: "PlaywriteUSModern",
                             ),

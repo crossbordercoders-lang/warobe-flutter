@@ -30,4 +30,11 @@ class Item {
   final bool? isRequired;
 
   Item(this.id, this.name, this.isRequired);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Item && other.id == id);
+
+  @override
+  int get hashCode => id.hashCode;
 }
