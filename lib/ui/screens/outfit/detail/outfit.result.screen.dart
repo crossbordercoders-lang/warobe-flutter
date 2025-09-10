@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/dislike.sheet.viewmodel.dart';
@@ -96,41 +95,34 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.all(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              FadeTransition(
-                opacity: _fade,
-                child: ScaleTransition(
-                  scale: _scale,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Card(
-                      color: Colors.white,
-                      elevation: 4,
-                      child: AspectRatio(
-                        aspectRatio: 3 / 4,
-                        child: model.outfit?.ai?.original != null
-                            ? PhotoView(
-                                imageProvider: NetworkImage(
-                                  model.outfit!.ai!.original!,
-                                ),
-                                backgroundDecoration: const BoxDecoration(
-                                  color: Color(0xFFF0F0F8),
-                                ),
-                                initialScale: PhotoViewComputedScale.contained,
-                              )
-                            : Center(
-                                child: Text(
-                                  "No image available",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.grey,
-                                  ),
-                                ),
-                              ),
+              Expanded(
+                flex: 6,
+                child: FadeTransition(
+                  opacity: _fade,
+                  child: ScaleTransition(
+                    scale: _scale,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.network(
+                        model.outfit?.ai?.original ?? '',
+                        width: double.infinity,
+                        fit: BoxFit.cover,
                       ),
+                      // child: Expanded(
+                      //   child: PhotoView(
+                      //     imageProvider: NetworkImage(
+                      //       model.outfit!.ai!.original!,
+                      //     ),
+                      //     backgroundDecoration: const BoxDecoration(
+                      //       color: Color(0xFFF0F0F8),
+                      //     ),
+                      //     initialScale: PhotoViewComputedScale.contained,
+                      //   ),
+                      // ),
                     ),
                   ),
                 ),
@@ -192,7 +184,7 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                     Expanded(
                       child: ElevatedButton.icon(
                         onPressed: () {
-                          // handle save
+                          model.navigateToDetail(context);
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFF9D885),
@@ -250,8 +242,6 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                   ],
                 ),
               ),
-
-              const SizedBox(height: 16),
             ],
           ),
         ),

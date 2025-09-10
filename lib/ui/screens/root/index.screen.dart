@@ -58,7 +58,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 0
-                        ? const Color(0xFFF3B772)
+                        ? const Color(0xFFF5C587)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -87,7 +87,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 1
-                        ? const Color(0xFFF3B772)
+                        ? const Color(0xFFF5C587)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -116,7 +116,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 20
-                        ? const Color(0xFFF3B772)
+                        ? const Color(0xFFF5C587)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -138,7 +138,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 3
-                        ? const Color(0xFFF3B772)
+                        ? const Color(0xFFF5C587)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens

@@ -20,13 +20,13 @@ import 'package:wardrobe_flutter/core/services/injected/authentication.service.d
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 
 ///
-/// [OutfitViewModel]
+/// [OutfitGenerateViewModel]
 ///
-class OutfitViewModel extends BlockableViewModel {
+class OutfitGenerateViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  OutfitViewModel({this.outfitName}) {
+  OutfitGenerateViewModel({this.outfitName}) {
     user = authenticationService.user;
   }
 
@@ -67,16 +67,16 @@ class OutfitViewModel extends BlockableViewModel {
   ///
   /// Build this ViewModel
   ///
-  static ChangeNotifierProxyProvider<AuthState, OutfitViewModel>
+  static ChangeNotifierProxyProvider<AuthState, OutfitGenerateViewModel>
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
     String? name,
   }) {
-    return ChangeNotifierProxyProvider<AuthState, OutfitViewModel>(
+    return ChangeNotifierProxyProvider<AuthState, OutfitGenerateViewModel>(
       create: (BuildContext context) =>
-          OutfitViewModel(outfitName: name)..getCategories(context),
-      update: (_, AuthState state, OutfitViewModel? previous) =>
+          OutfitGenerateViewModel(outfitName: name)..getCategories(context),
+      update: (_, AuthState state, OutfitGenerateViewModel? previous) =>
           previous!..update(state),
       builder: builder,
       lazy: false,
@@ -87,8 +87,8 @@ class OutfitViewModel extends BlockableViewModel {
   ///
   /// Provide a built ViewModel
   ///
-  static OutfitViewModel provide(BuildContext context, {bool listen = true}) {
-    return Provider.of<OutfitViewModel>(context, listen: listen);
+  static OutfitGenerateViewModel provide(BuildContext context, {bool listen = true}) {
+    return Provider.of<OutfitGenerateViewModel>(context, listen: listen);
   }
 
   ///

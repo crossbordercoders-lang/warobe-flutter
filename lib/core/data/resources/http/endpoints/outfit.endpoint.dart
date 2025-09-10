@@ -49,7 +49,7 @@ abstract class OutfitEndpoint {
   Future<DataResponse> update(
     @Path('id') int id,
     @Body() AddToWardrobeDTO dto, {
-    @Query('include') String include = 'seasons,occasions',
+    @Query('include') String include = 'seasons,occasions,wardrobes',
   });
 
   /// delete outfits
@@ -65,5 +65,14 @@ abstract class OutfitEndpoint {
   Future<DataResponse> getOutfits({
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 15,
+  });
+
+  /// get outfits
+  @GET('outfits/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<DataResponse> outfit(
+    @Path('id') int id, {
+    @Query('include') String include = 'seasons,occasions,wardrobes',
   });
 }

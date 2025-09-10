@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/outfit.detail.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/select.chip.multiple.closet.dart';
 
 @RoutePage()
 class OutfitDetailScreen extends StatelessWidget {
@@ -10,37 +13,45 @@ class OutfitDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return OutfitDetailViewModel.buildWithProvider(
+      builder: (_, _) {
+        return _OutfitDetail();
+      },
+      outfit: outfit,
+    );
+  }
+}
+
+class _OutfitDetail extends StatelessWidget {
+  const _OutfitDetail();
+
+  @override
+  Widget build(BuildContext context) {
+    OutfitDetailViewModel model = OutfitDetailViewModel.provide(context);
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFFDF9F7),
+
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-        elevation: 0,
         backgroundColor: Colors.white,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            IconButton(
-              onPressed: () => context.router.pop(),
-              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.black87),
-            ),
-            const Text(
-              "Item Details",
-              style: TextStyle(
-                fontFamily: "Cursive",
-                fontSize: 22,
-                fontWeight: FontWeight.w500,
-                color: Colors.black,
-              ),
-            ),
-            IconButton(
-              onPressed: () {
-                // edit action
-              },
-              icon: const Icon(Icons.edit, color: Colors.black87),
-            ),
-          ],
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => AutoRouter.of(context).maybePop(),
+        ),
+        iconTheme: IconThemeData(color: Colors.black),
+        centerTitle: true,
+        title: const Text(
+          "Outfit Details",
+          style: TextStyle(
+            fontSize: 20.0,
+            color: Color(0xFF3B2E2E),
+            fontWeight: FontWeight.normal,
+            fontFamily: 'PlaywriteUSTrad',
+          ),
         ),
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Column(
@@ -49,63 +60,82 @@ class OutfitDetailScreen extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
-                "https://your-image-url.com/shirt.png",
-                height: 250,
+                model.outfit?.ai?.original ?? '',
                 width: double.infinity,
                 fit: BoxFit.cover,
               ),
             ),
             const SizedBox(height: 20),
 
-            /// Item Name
-            _InfoField(label: "Item Name", value: "White Shirt"),
-
-            /// Category
-            _InfoField(label: "Category", value: "Tops"),
-
-            /// Season
-            _InfoField(label: "Season", value: "All Seasons"),
-
-            /// Occasion
-            _InfoField(label: "Occasion", value: "Casual"),
-
-            /// Wardrobes
-            _InfoField(label: "Wardrobes", value: "My Wardrobe"),
+            /// Outfit Name
+            CustomTextField(
+              label: "Outfit Name",
+              hint: "e.a. Formal",
+              controller: model.outfitNameController,
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Outfit name should not be blank';
+                }
+                return null;
+              },
+              value: model.outfit?.name,
+              enabled: false,
+              readOnly: true,
+            ),
 
             const SizedBox(height: 16),
 
-            /// View Outfit Suggestions
-            TextButton(
-              onPressed: () {
-                // navigate
-              },
-              child: const Text(
-                "View Outfit Suggestions",
-                style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  fontSize: 15,
-                  color: Colors.black87,
-                ),
-              ),
+            SelectChipMultiple(
+              label: 'Seasons',
+              items: model.sessions
+                  .map((e) => ChipItem(e.id!, e.name ?? ''))
+                  .toList(),
+              selectedValues: model.selectedSessions,
+              addChipItem: (value) => model.toggleSessions(value),
+              removeChipItem: (value) => model.toggleSessions(value),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
+
+            SelectChipMultiple(
+              label: 'Occasions',
+              items: model.occasions
+                  .map((e) => ChipItem(e.id!, e.name ?? ''))
+                  .toList(),
+              selectedValues: model.selectedOccasions,
+              addChipItem: (value) => model.toggleOccasions(value),
+              removeChipItem: (value) => model.toggleOccasions(value),
+            ),
+
+            const SizedBox(height: 16),
+
+            SelectChipMultiple(
+              label: 'Wardrobes',
+              items: model.closets
+                  .map((e) => ChipItem(e.id!, e.name ?? ''))
+                  .toList(),
+              selectedValues: model.selectedClosets,
+              addChipItem: (value) => model.toggleClosers(value),
+              removeChipItem: (value) => model.toggleClosers(value),
+            ),
+
+            const SizedBox(height: 16),
 
             /// Save Button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFF3B772),
+                  backgroundColor: const Color(0xFFF5C587),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(24),
                   ),
                   elevation: 0,
                 ),
-                onPressed: () {},
+                onPressed: () => model.likeOutfit(context),
                 child: const Text(
-                  "Save",
+                  "Update",
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.white,
@@ -114,50 +144,10 @@ class OutfitDetailScreen extends StatelessWidget {
                 ),
               ),
             ),
+
+            const SizedBox(height: 24),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _InfoField extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _InfoField({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF9F9F9),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontStyle: FontStyle.italic,
-              fontSize: 13,
-              color: Colors.black54,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 15,
-              color: Colors.black,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
       ),
     );
   }

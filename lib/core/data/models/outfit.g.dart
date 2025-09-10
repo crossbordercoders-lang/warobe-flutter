@@ -16,6 +16,15 @@ Outfit _$OutfitFromJson(Map<String, dynamic> json) => Outfit(
   json['updated_at'] as String?,
   json['is_liked'] as bool?,
   json['review'] as String?,
+  (json['occasions'] as List<dynamic>?)
+      ?.map((e) => Item.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  (json['seasons'] as List<dynamic>?)
+      ?.map((e) => Item.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  (json['wardrobes'] as List<dynamic>?)
+      ?.map((e) => Closet.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$OutfitToJson(Outfit instance) => <String, dynamic>{
@@ -26,4 +35,7 @@ Map<String, dynamic> _$OutfitToJson(Outfit instance) => <String, dynamic>{
   'updated_at': instance.updatedAt,
   'is_liked': instance.isLiked,
   'review': instance.review,
+  'occasions': instance.occasions?.map((e) => e.toJson()).toList(),
+  'seasons': instance.seasons?.map((e) => e.toJson()).toList(),
+  'wardrobes': instance.wardrobes?.map((e) => e.toJson()).toList(),
 };

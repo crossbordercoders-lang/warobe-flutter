@@ -246,7 +246,7 @@ class _LoginBody extends StatelessWidget {
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(
-                              0xFFF3B772,
+                              0xFFF5C587,
                             ), // peach-orange button
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(24),

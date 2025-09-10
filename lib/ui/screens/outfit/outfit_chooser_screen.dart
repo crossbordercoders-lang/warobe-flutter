@@ -6,7 +6,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
-import 'package:wardrobe_flutter/core/data/viewmodels/outfit.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/outfit.generate.viewmodel.dart';
 
 @RoutePage()
 class OutfitChooserScreen extends StatelessWidget {
@@ -16,7 +16,7 @@ class OutfitChooserScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutfitViewModel.buildWithProvider(
+    return OutfitGenerateViewModel.buildWithProvider(
       builder: (_, _) {
         return _Outfit();
       },
@@ -28,7 +28,7 @@ class OutfitChooserScreen extends StatelessWidget {
 class _Outfit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF0F0F8),
@@ -152,7 +152,7 @@ class _InstantLottieState extends State<InstantLottie>
 class _Category extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     return SizedBox(
       height: 72,
@@ -212,7 +212,7 @@ class _Category extends StatelessWidget {
 class _CentralDisplayArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     final double centerSize = 160; // Central circle size
     final double orbitRadius = 180; // Orbit guide circle
@@ -264,9 +264,7 @@ class _CentralDisplayArea extends StatelessWidget {
                     ],
                   ),
 
-                  child: model.isCreatingOutfit
-                      ? InstantLottie()
-                      : PulseText(),
+                  child: model.isCreatingOutfit ? InstantLottie() : PulseText(),
                 ),
               ),
             ] else ...[
@@ -308,7 +306,7 @@ class _CentralDisplayArea extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildOrbitingItems(OutfitViewModel model) {
+  List<Widget> _buildOrbitingItems(OutfitGenerateViewModel model) {
     final List<Widget> orbitingItems = [];
     final double radius = 140.0;
     final int count = model.selectedItems.length;
@@ -361,7 +359,7 @@ class _CentralDisplayArea extends StatelessWidget {
 class _WardrobeItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     final items = model.clothingData[model.selectedCategory] ?? [];
 
@@ -472,7 +470,7 @@ class _WardrobeItem extends StatelessWidget {
 class _FlyingItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     return TweenAnimationBuilder<Rect?>(
       duration: const Duration(milliseconds: 500),
@@ -511,42 +509,29 @@ class _FlyingItem extends StatelessWidget {
 class _CreditSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    OutfitViewModel model = OutfitViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
     return Container(
-      margin: const EdgeInsets.only(
-        left: 16.0,
-        top: 16.0,
-        right: 16.0,
-        bottom: 20.0,
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF9CF4B5), Color(0xFFF5C587)], // green → orange
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: BorderRadius.circular(30), // pill shape
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: Colors.grey.shade300, width: 1),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
+          Icon(Icons.credit_card, color: Colors.pinkAccent, size: 18),
+          SizedBox(width: 6),
           Text(
-            'Credits Left',
-            style: const TextStyle(
-              fontSize: 16,
-              color: Color(0xFF3B2E2E),
-              fontFamily: 'PlaywriteUSModern',
-            ),
-          ),
-          Text(
-            '${model.user?.credits ?? 0}',
-            // you can replace with dynamic value from model
-            style: const TextStyle(
-              fontSize: 16,
-              color: Color(0xFF3B2E2E),
-              fontFamily: 'PlaywriteUSModern',
+            "Credit Balance: ${model.user?.credits}",
+            style: TextStyle(
+              fontFamily: "PlaywriteUSModern",
+              fontSize: 14,
+              color: Colors.black87,
             ),
           ),
         ],

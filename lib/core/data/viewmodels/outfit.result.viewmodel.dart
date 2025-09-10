@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/event_bus_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
@@ -10,9 +11,11 @@ import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_war
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/outfit.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [OutfitResultViewModel]
@@ -45,9 +48,8 @@ class OutfitResultViewModel extends BlockableViewModel {
     Outfit? outfit,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitResultViewModel>(
-      create: (BuildContext context) => OutfitResultViewModel(outfit: outfit)
-        ..init(context)
-        ..getOutfits(context),
+      create: (BuildContext context) =>
+          OutfitResultViewModel(outfit: outfit)..initEventBus(context),
       update: (_, AuthState state, OutfitResultViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -72,92 +74,8 @@ class OutfitResultViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  final Set<int> selectedOutfits = {}; // store outfit IDs
-
-  void toggleSelect(int outfitId) {
-    if (selectedOutfits.contains(outfitId)) {
-      selectedOutfits.remove(outfitId);
-    } else {
-      selectedOutfits.add(outfitId);
-    }
-    notifyListeners();
-  }
-
-  void toggleSelectAll() {
-    if (selectedOutfits.length == outfits.length) {
-      selectedOutfits.clear();
-    } else {
-      selectedOutfits.clear();
-      selectedOutfits.addAll(outfits.map((e) => e.id!));
-    }
-    notifyListeners();
-  }
-
-  List<Outfit> outfits = <Outfit>[];
-
-  var totalPage = 1;
-
-  var currentPage = 1;
-
-  var loading = false;
-
-  var isEmptyOutfits = false;
-
-  void getOutfits(BuildContext context) async {
-    totalPage = 1;
-    currentPage = 1;
-
-    toggleBlocking(block: true, notify: true);
-    try {
-      outfits.clear();
-      final response = await _outfitEndpoint.getOutfits(page: currentPage);
-      outfits = response.manyData(Outfit.fromJson) ?? [];
-      totalPage = response.meta?.pagination.totalPages ?? 1;
-    } on DioException catch (e) {
-      if (context.mounted && e is ErrorResponse) {
-        DialogService.of(
-          context,
-        ).showError(e.handleErrorResponse() ?? e.message.toString());
-      }
-    } finally {
-      loading = false;
-      isEmptyOutfits = outfits.isEmpty;
-      toggleBlocking(block: false, notify: true);
-    }
-  }
-
-  void init(BuildContext context) {}
-
-  void navigateToDetail(BuildContext context, Outfit outfit) {
-    NavigationHelper.navigateToOutfitDetail(context, outfit);
-  }
-
-  Future<void> addToCloset(BuildContext context) async {
-    // if (selectedOutfits.isEmpty) return;
-    // EasyLoading.show(status: 'Adding outfit(s) to your closet');
-    // try {
-    //   final response = await _closetEndpoint.editCloset(
-    //     closet!.id!,
-    //     EditWardrobeDTO(name: closet!.name, outfits: selectedOutfits.toList()),
-    //   );
-    //   final updatedCloset = response.data(Closet.fromJson);
-    //   EasyLoading.showSuccess('Outfit(s) added successfully to your closet');
-    //   wardrobeEventBus.fire(
-    //     ClosetUpdateEvent(refresh: true, closet: updatedCloset),
-    //   );
-    //   wardrobeEventBus.fire(
-    //     ClosetListEvent(refresh: true, closet: updatedCloset),
-    //   );
-    //   if (context.mounted) AutoRouter.of(context).pop();
-    // } on DioException catch (e) {
-    //   if (context.mounted && e is ErrorResponse) {
-    //     DialogService.of(
-    //       context,
-    //     ).showError(e.handleErrorResponse() ?? e.message.toString());
-    //   }
-    // } finally {
-    //   EasyLoading.dismiss();
-    // }
+  void navigateToDetail(BuildContext context) {
+    NavigationHelper.navigateToOutfitDetail(context, outfit!);
   }
 
   void showCreateOutfitDialog(BuildContext context) async {
@@ -271,6 +189,17 @@ class OutfitResultViewModel extends BlockableViewModel {
       EasyLoading.dismiss();
       toggleBlocking(block: false, notify: true);
     }
+  }
+
+  void initEventBus(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is OutfitUpdateEvent) {
+        if (event.refresh) {
+          wardrobeEventBus.complete(OutfitUpdateEvent());
+          if (context.mounted) AutoRouter.of(context).pop();
+        }
+      }
+    });
   }
 }
 

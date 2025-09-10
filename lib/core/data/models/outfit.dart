@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/image.item.dart';
+import 'package:wardrobe_flutter/core/data/models/item.dart';
 
 part 'outfit.g.dart';
 
@@ -33,6 +35,15 @@ class Outfit {
   @JsonKey(name: 'review')
   final String? review;
 
+  @JsonKey(name: 'occasions')
+  final List<Item>? occasions;
+
+  @JsonKey(name: 'seasons')
+  final List<Item>? seasons;
+
+  @JsonKey(name: 'wardrobes')
+  final List<Closet>? wardrobes;
+
   Outfit(
     this.id,
     this.name,
@@ -41,6 +52,9 @@ class Outfit {
     this.updatedAt,
     this.isLiked,
     this.review,
+    this.occasions,
+    this.seasons,
+    this.wardrobes,
   );
 
   String? getCreatedDate() {
