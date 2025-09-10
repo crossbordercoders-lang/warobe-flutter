@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "229614093083",
+    "project_id": "wardrobe-f0467",
+    "storage_bucket": "wardrobe-f0467.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:229614093083:android:52f596bc45b3f99e2949be",
+        "android_client_info": {
+          "package_name": "com.wardrobe.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZwvUOgzDD3zlgBGvwC1Zk0gmt_LXS3s0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
