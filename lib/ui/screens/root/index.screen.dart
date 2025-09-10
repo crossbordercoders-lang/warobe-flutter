@@ -40,7 +40,7 @@ class RootScreenBody extends StatelessWidget {
 
             return FloatyNavBar(
               selectedTab: tabsRouter.activeIndex,
-              gap: 4,
+              gap: 6,
               tabs: [
                 FloatyTab(
                   margin: EdgeInsets.zero,
@@ -78,10 +78,10 @@ class RootScreenBody extends StatelessWidget {
                   ),
                   onTap: () => tabsRouter.setActiveIndex(1),
                   floatyActionButton: FloatyActionButton(
-                    icon: Icon(Icons.add),
+                    icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFF5C587),
                     onTap: () {
-                      model.navigateToCreateCloset(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ).copyWith(
@@ -107,10 +107,10 @@ class RootScreenBody extends StatelessWidget {
                   ),
                   onTap: () => tabsRouter.setActiveIndex(2),
                   floatyActionButton: FloatyActionButton(
-                    icon: Icon(Icons.add),
+                    icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFF5C587),
                     onTap: () {
-                      model.navigateToCreateItem(context);
+                      model.showCreateOutfitDialog(context);
                     },
                   ),
                 ).copyWith(

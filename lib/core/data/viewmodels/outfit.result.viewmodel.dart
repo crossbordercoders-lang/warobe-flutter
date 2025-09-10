@@ -172,7 +172,7 @@ class OutfitResultViewModel extends BlockableViewModel {
           ),
           backgroundColor: Colors.white,
           title: const Text(
-            "Create your outfit name",
+            "Create your outfit",
             style: TextStyle(
               fontSize: 20,
               fontFamily: "PlaywriteUSModern",
@@ -254,12 +254,12 @@ class OutfitResultViewModel extends BlockableViewModel {
 
   void dislikeOutfit(BuildContext context, String reason) async {
     try {
-      EasyLoading.show(status: 'Updating outfit');
+      EasyLoading.show(status: 'Submitting feedback...');
       await _outfitEndpoint.update(
         outfit!.id!,
         AddToWardrobeDTO(isLiked: false, review: reason),
       );
-      EasyLoading.showSuccess('Updated successfully');
+      EasyLoading.showSuccess('Feedback submitted 🎉');
       if (context.mounted) AutoRouter.of(context).pop();
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {

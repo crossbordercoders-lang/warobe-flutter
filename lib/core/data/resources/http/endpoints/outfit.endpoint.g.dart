@@ -92,7 +92,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
   Future<DataResponse> save() async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{r'Content-Type': 'multipart/form-data'};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<DataResponse>(
@@ -100,7 +100,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
             method: 'PUT',
             headers: _headers,
             extra: _extra,
-            contentType: 'multipart/form-data',
+            contentType: 'application/json',
           )
           .compose(
             _dio.options,
@@ -129,7 +129,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
   }) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{r'include': include};
-    final _headers = <String, dynamic>{r'Content-Type': 'multipart/form-data'};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(dto.toJson());
@@ -138,7 +138,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
             method: 'PUT',
             headers: _headers,
             extra: _extra,
-            contentType: 'multipart/form-data',
+            contentType: 'application/json',
           )
           .compose(
             _dio.options,

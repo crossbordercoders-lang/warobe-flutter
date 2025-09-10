@@ -4,7 +4,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
+import 'package:wardrobe_flutter/core/data/viewmodels/dislike.sheet.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.result.viewmodel.dart';
 
 @RoutePage()
@@ -264,197 +266,216 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       backgroundColor: Colors.white,
       builder: (context) {
-        OutfitResultViewModel model = OutfitResultViewModel.provide(context);
+        return DislikeSheetViewModel.buildWithProvider(
+          builder: (_, _) {
+            return Consumer<DislikeSheetViewModel>(
+              builder: (context, model, _) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: 20,
+                    right: 20,
+                    top: 20,
+                    bottom: MediaQuery.of(context).viewInsets.bottom + 32,
+                  ),
+                  child: Form(
+                    key: model.formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Small drag handle
+                        Container(
+                          width: 40,
+                          height: 4,
+                          margin: const EdgeInsets.only(bottom: 16),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade400,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
 
-        return Padding(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 32,
-          ),
-          child: Form(
-            key: model.formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Small drag handle
-                Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade400,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
+                        // Title
+                        const Text(
+                          "Why didn’t you like this outfit?",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontFamily: "PlaywriteUSModern",
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 20),
 
-                // Title
-                const Text(
-                  "Why didn’t you like this outfit?",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontFamily: "PlaywriteUSModern",
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 20),
-
-                // Dropdown
-                DropdownButtonFormField<String>(
-                  decoration: InputDecoration(
-                    hintStyle: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: "PlaywriteUSModern",
-                      color: Colors.black54,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: BorderSide(color: Colors.grey.shade400),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      borderSide: const BorderSide(
-                        color: Colors.grey,
-                        width: 1.5,
-                      ),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 12,
-                    ),
-                  ),
-                  hint: Text(
-                    'Reason for dislike',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: "PlaywriteUSModern",
-                      color: Colors.black54,
-                    ),
-                  ),
-                  items: model.reasons
-                      .map(
-                        (e) => DropdownMenuItem(
-                          value: e.key,
-                          child: Text(
-                            e.value,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
+                        // Dropdown
+                        DropdownButtonFormField<String>(
+                          decoration: InputDecoration(
+                            hintStyle: const TextStyle(
+                              fontSize: 16,
                               fontFamily: "PlaywriteUSModern",
+                              color: Colors.black54,
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide(
+                                color: Colors.grey.shade400,
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(12),
+                              ),
+                              borderSide: BorderSide(
+                                color: Colors.grey,
+                                width: 1.5,
+                              ),
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 12,
+                            ),
+                          ),
+                          hint: const Text(
+                            'Reason for dislike',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontFamily: "PlaywriteUSModern",
+                              color: Colors.black54,
+                            ),
+                          ),
+                          items: model.reasons
+                              .map(
+                                (e) => DropdownMenuItem(
+                                  value: e.key,
+                                  child: Text(
+                                    e.value,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "PlaywriteUSModern",
+                                    ),
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (value) {
+                            model.updateReason(value);
+                          },
+                          validator: (value) {
+                            if (value == null) {
+                              return 'Choose reason for dislike';
+                            }
+                            return null;
+                          },
+                        ),
+
+                        if (model.selectedReason == 'other')
+                          const SizedBox(height: 12),
+
+                        if (model.selectedReason == 'other')
+                          TextFormField(
+                            controller: model.notesController,
+                            maxLines: 3,
+                            decoration: InputDecoration(
+                              hintText: "Optional notes",
+                              hintStyle: const TextStyle(
+                                fontSize: 16,
+                                fontFamily: "PlaywriteUSModern",
+                                color: Colors.black54,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(
+                                  color: Colors.grey.shade400,
+                                ),
+                              ),
+                              focusedBorder: const OutlineInputBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(12),
+                                ),
+                                borderSide: BorderSide(
+                                  color: Colors.grey,
+                                  width: 1.5,
+                                ),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 12,
+                              ),
+                            ),
+                          ),
+
+                        const SizedBox(height: 20),
+
+                        // Submit button
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: Colors.black,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              elevation: 1,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 14,
+                              ),
+                            ),
+                            onPressed: () {
+                              if (model.formKey.currentState!.validate()) {
+                                Navigator.pop(context);
+
+                                var value = '';
+                                if (model.selectedReason == 'other') {
+                                  value = model.notesController.text.isNotEmpty
+                                      ? model.notesController.text
+                                      : model.reasons
+                                            .firstWhere(
+                                              (element) =>
+                                                  element.key ==
+                                                  model.selectedReason,
+                                            )
+                                            .value;
+                                } else {
+                                  value = model.reasons
+                                      .firstWhere(
+                                        (element) =>
+                                            element.key == model.selectedReason,
+                                      )
+                                      .value;
+                                }
+
+                                callback.call(value);
+                              }
+                            },
+                            child: const Text(
+                              "Submit Feedback 🚀",
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontFamily: "PlaywriteUSModern",
+                              ),
                             ),
                           ),
                         ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    model.updateReason(value);
-                  },
-                  validator: (value) {
-                    if (value == null) return 'Choose reason for dislike';
-                    return null;
-                  },
-                ),
-
-                if (model.selectedReason == 'other') const SizedBox(height: 12),
-
-                if (model.selectedReason == 'other')
-                  // Notes field
-                  TextFormField(
-                    controller: model.notesController,
-                    maxLines: 3,
-                    decoration: InputDecoration(
-                      hintText: "Optional notes",
-                      hintStyle: const TextStyle(
-                        fontSize: 16,
-                        fontFamily: "PlaywriteUSModern",
-                        color: Colors.black54,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide(color: Colors.grey.shade400),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: Colors.grey,
-                          width: 1.5,
-                        ),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 12,
-                      ),
+                      ],
                     ),
                   ),
-                const SizedBox(height: 20),
-
-                // Submit button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      elevation: 1,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 14,
-                      ),
-                    ),
-                    onPressed: () {
-                      if (model.formKey.currentState!.validate()) {
-                        Navigator.pop(context);
-
-                        var value = '';
-                        if (model.selectedReason == 'other') {
-                          value = model.notesController.text.isNotEmpty
-                              ? model.notesController.text
-                              : model.reasons
-                                    .firstWhere(
-                                      (element) =>
-                                          element.key == model.selectedReason,
-                                    )
-                                    .value;
-                        } else {
-                          value = model.reasons
-                              .firstWhere(
-                                (element) =>
-                                    element.key == model.selectedReason,
-                              )
-                              .value;
-                        }
-
-                        callback.call(value);
-                      }
-                    },
-                    child: const Text(
-                      "Submit Feedback 🚀",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontFamily: "PlaywriteUSModern",
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+                );
+              },
+            );
+          },
         );
       },
     );

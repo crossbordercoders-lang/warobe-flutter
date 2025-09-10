@@ -51,7 +51,11 @@ class _CreateCloset extends StatelessWidget {
 
           children: [
             Positioned.fill(
-              child: Image.asset('assets/images/bg.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'assets/images/bg_white.png',
+                fit: BoxFit.cover,
+                opacity: AlwaysStoppedAnimation(0.4),
+              ),
             ),
 
             Padding(
@@ -76,11 +80,11 @@ class _CreateCloset extends StatelessWidget {
                         vertical: 20,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.transparent,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.transparent,
+                            color: Colors.black12,
                             blurRadius: 6,
                             offset: const Offset(0, 3),
                           ),
@@ -166,8 +170,6 @@ class _CreateCloset extends StatelessWidget {
           validator: validator,
           decoration: InputDecoration(
             hintText: hint,
-            fillColor: Colors.white,
-            filled: true,
             hintStyle: const TextStyle(
               fontSize: 16,
               fontFamily: "PlaywriteUSModern",

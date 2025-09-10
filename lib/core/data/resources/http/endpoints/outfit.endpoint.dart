@@ -38,13 +38,13 @@ abstract class OutfitEndpoint {
 
   /// add item image
   @PUT('outfits/{id}/save')
-  @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> save();
 
   /// add item image
   @PUT('outfits/{id}')
-  @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> update(
     @Path('id') int id,

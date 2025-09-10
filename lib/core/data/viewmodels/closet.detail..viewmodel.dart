@@ -108,7 +108,7 @@ class ClosetDetailViewModel extends BlockableViewModel {
           ),
           backgroundColor: Colors.white,
           title: const Text(
-            "Create your outfit name",
+            "Create your outfit",
             style: TextStyle(
               fontSize: 20,
               fontFamily: "PlaywriteUSModern",

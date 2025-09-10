@@ -1,6 +1,7 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/home.viewmodel.dart';
 
 @RoutePage()
@@ -77,9 +78,10 @@ class Home extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
+                          color: Colors.black.withValues(alpha: 0.08),
+                          spreadRadius: 1,
                           blurRadius: 6,
-                          offset: const Offset(0, 2),
+                          offset: const Offset(0, 3), // subtle shadow below
                         ),
                       ],
                     ),
@@ -188,7 +190,7 @@ class Home extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            "${_getCurrentDay()} | Perfect for today’s weather 👌",
+                            "${_getCurrentDay()} | Perfect for today’s weather",
                             style: TextStyle(
                               fontFamily: "PlaywriteUSModern",
                               fontSize: 13,
@@ -317,7 +319,7 @@ class Home extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
+                      child: ElevatedButton.icon(
                         onPressed: () {
                           model.showCreateOutfitDialog(context);
                         },
@@ -333,7 +335,11 @@ class Home extends StatelessWidget {
                           ),
                           backgroundColor: Color(0xFFF5C587),
                         ),
-                        child: const Text(
+                        icon: Icon(
+                          MdiIcons.creationOutline,
+                          color: Colors.white,
+                        ),
+                        label: const Text(
                           "Generate Outfit",
                           style: TextStyle(
                             fontFamily: "PlaywriteUSModern",
