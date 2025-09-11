@@ -84,6 +84,9 @@ class _Outfit extends StatelessWidget {
                   final item = model.items[index];
                   final isSelected = model.selectedItems.contains(item.id);
 
+                  debugPrint('item.id ${item.id}');
+                  debugPrint('item.id ${model.selectedItems}');
+
                   return GestureDetector(
                     onTap: () {
                       if (model.closet != null) {

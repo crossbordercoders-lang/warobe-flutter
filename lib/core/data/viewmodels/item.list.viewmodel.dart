@@ -68,7 +68,7 @@ class ItemListViewModel extends BlockableViewModel {
   var isEmptyOutfits = false;
   ScrollController scrollController = ScrollController();
   final Closet? closet;
-  final Set<int> selectedItems = {}; // store outfit IDs
+  Set<int> selectedItems = {}; // store outfit IDs
 
   void toggleSelect(int itemId) {
     if (selectedItems.contains(itemId)) {
@@ -100,14 +100,10 @@ class ItemListViewModel extends BlockableViewModel {
       items = response.manyData(Wardrobe.fromJson) ?? [];
       totalPage = response.meta?.pagination.totalPages ?? 1;
 
-      for (var element in items) {
-        element.wardrobes?.forEach((element) {
+      for (var item in items) {
+        item.wardrobes?.forEach((element) {
           if (element.id == closet?.id) {
-            if (selectedItems.contains(element.id!)) {
-              selectedItems.remove(element.id!);
-            } else {
-              selectedItems.add(element.id!);
-            }
+            selectedItems.add(item.id!);
           }
         });
       }
@@ -144,14 +140,10 @@ class ItemListViewModel extends BlockableViewModel {
       items.addAll(response.manyData(Wardrobe.fromJson) ?? []);
       totalPage = response.meta?.pagination.totalPages ?? 1;
 
-      for (var element in items) {
-        element.wardrobes?.forEach((element) {
+      for (var item in items) {
+        item.wardrobes?.forEach((element) {
           if (element.id == closet?.id) {
-            if (selectedItems.contains(element.id!)) {
-              selectedItems.remove(element.id!);
-            } else {
-              selectedItems.add(element.id!);
-            }
+            selectedItems.add(item.id!);
           }
         });
       }

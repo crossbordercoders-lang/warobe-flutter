@@ -197,17 +197,26 @@ class WardrobeViewModel extends BlockableViewModel {
         if (event.refresh) {
           if (event.wardrobe == null) return;
 
-          final key = event.wardrobe!.category!.id!;
-          final state = _stateFor(event.wardrobe!.category!.id!);
-          final value = state.itemsByPage[key];
+          final category = event.wardrobe!.category!;
+          final state = _stateFor(category.id!);
 
-          if (value != null) {
-            final index = value.indexWhere((e) => e.id == event.wardrobe!.id);
+          final items = getItems(category);
+          final page = currentPage(category);
+          final fetchedTotalPages = totalPages(category);
+
+          if (items.isNotEmpty) {
+            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
             if (index != -1) {
-              value[index] = event.wardrobe!;
-              state.itemsByPage[key] = value;
+              items[index] = event.wardrobe!;
             }
           }
+
+          // cache & state update
+          state.itemsByPage[page] = items;
+          state.timestamp = DateTime.now();
+          state.totalPages = fetchedTotalPages;
+          state.loading = false;
+          if (page > state.currentPage) state.currentPage = page;
 
           notifyListeners();
           wardrobeEventBus.complete(ItemUpdateEvent());

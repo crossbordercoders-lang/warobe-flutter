@@ -121,6 +121,13 @@ class OutfitListViewModel extends BlockableViewModel {
       final response = await _outfitEndpoint.getOutfits(page: currentPage);
       outfits = response.manyData(Outfit.fromJson) ?? [];
       totalPage = response.meta?.pagination.totalPages ?? 1;
+      for (var outfit in outfits) {
+        outfit.wardrobes?.forEach((element) {
+          if (element.id == closet?.id) {
+            selectedOutfits.add(outfit.id!);
+          }
+        });
+      }
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(
@@ -153,6 +160,13 @@ class OutfitListViewModel extends BlockableViewModel {
       final response = await _outfitEndpoint.getOutfits(page: currentPage);
       outfits.addAll(response.manyData(Outfit.fromJson) ?? []);
       totalPage = response.meta?.pagination.totalPages ?? 1;
+      for (var outfit in outfits) {
+        outfit.wardrobes?.forEach((element) {
+          if (element.id == closet?.id) {
+            selectedOutfits.add(outfit.id!);
+          }
+        });
+      }
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(
