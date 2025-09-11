@@ -18,6 +18,7 @@ import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 class ItemListViewModel extends BlockableViewModel {
   ItemListViewModel({this.closet}) {
@@ -165,7 +166,10 @@ class ItemListViewModel extends BlockableViewModel {
 
   Future<void> addToCloset(BuildContext context) async {
     if (selectedItems.isEmpty) return;
-    EasyLoading.show(status: 'Adding outfit(s) to your closet');
+    EasyLoading.show(
+      status: 'Adding outfit(s) to your closet',
+      indicator: Loader(),
+    );
     try {
       final response = await _closetEndpoint.editCloset(
         closet!.id!,

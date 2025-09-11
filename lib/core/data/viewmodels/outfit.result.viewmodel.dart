@@ -16,6 +16,7 @@ import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [OutfitResultViewModel]
@@ -172,7 +173,7 @@ class OutfitResultViewModel extends BlockableViewModel {
 
   void dislikeOutfit(BuildContext context, String reason) async {
     try {
-      EasyLoading.show(status: 'Submitting feedback...');
+      EasyLoading.show(status: 'Submitting feedback...', indicator: Loader());
       await _outfitEndpoint.update(
         outfit!.id!,
         AddToWardrobeDTO(isLiked: false, review: reason),

@@ -59,11 +59,11 @@ abstract class ClosetEndpoint {
   // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   // Future<DataResponse> save();
   //
-  // /// delete outfits
-  // @DELETE('outfits/{id}')
-  // @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  // Future<DataResponse> deleteOutfit(@Path('id') int id);
+  /// delete
+  @DELETE('wardrobes/{id}')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  Future<void> delete(@Path('id') int id);
 
   /// get outfits
   @GET('wardrobes')

@@ -19,6 +19,7 @@ import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [OutfitDetailViewModel]
@@ -168,7 +169,7 @@ class OutfitDetailViewModel extends BlockableViewModel {
 
   void likeOutfit(BuildContext context) async {
     try {
-      EasyLoading.show(status: 'Updating outfit...');
+      EasyLoading.show(status: 'Updating outfit...', indicator: Loader());
       await _outfitEndpoint.update(
         outfit!.id!,
         AddToWardrobeDTO(

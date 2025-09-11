@@ -6,7 +6,6 @@ import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/add.item.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
-import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class AddWardrobeItemScreen extends StatelessWidget {

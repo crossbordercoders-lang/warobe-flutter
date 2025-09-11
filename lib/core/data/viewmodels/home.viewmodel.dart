@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -10,9 +11,12 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
+import 'package:wardrobe_flutter/core/events/closet.delete.event.dart';
+import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/main.dart';
 
 ///
 /// [HomeViewModel]
@@ -44,7 +48,9 @@ class HomeViewModel extends BlockableViewModel {
     Widget? child,
   }) {
     return ChangeNotifierProxyProvider<MainViewModel, HomeViewModel>(
-      create: (BuildContext context) => HomeViewModel()..getHome(context),
+      create: (BuildContext context) => HomeViewModel()
+        ..getHome(context)
+        ..initEventBus(context),
       update: (_, MainViewModel state, HomeViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -186,5 +192,36 @@ class HomeViewModel extends BlockableViewModel {
 
   void navigateToOutfitCombination(BuildContext context, String outfitName) {
     NavigationHelper.navigateToCreateOutfit(context, outfitName);
+  }
+
+  void initEventBus(BuildContext context) async {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is ClosetListEvent) {
+        if (event.refresh) {}
+      } else if (event is ClosetDeleteEvent) {
+        if (event.refresh) {
+          wardrobeEventBus.complete(ClosetDeleteEvent());
+          if (context.mounted) await getClosets(context);
+        }
+      }
+    });
+  }
+
+  Future<void> getClosets(BuildContext context) async {
+    try {
+      final results = await Future.wait([
+        _closetEndpoint.getClosets(page: 1, perPage: 3),
+      ]);
+      closets = results[0].manyData(Closet.fromJson) ?? [];
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      loading = false;
+      toggleBlocking(block: false, notify: true);
+    }
   }
 }

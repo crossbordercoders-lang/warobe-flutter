@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:injectable/injectable.dart';
@@ -23,6 +20,7 @@ import 'package:wardrobe_flutter/core/data/resources/storage/dao/auth.dao.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [AuthenticationService]
@@ -88,7 +86,7 @@ class AuthenticationService {
     String password,
   ) async {
     try {
-      EasyLoading.show(status: 'Login...');
+      EasyLoading.show(status: 'Login...', indicator: Loader());
 
       final DataResponse response = await authEndpoint.login(
         LoginRequestDTO(userId, password),
@@ -119,24 +117,13 @@ class AuthenticationService {
           EasyLoading.showSuccess('Login successful...');
           if (context.mounted) NavigationHelper.navigateToHome(context);
         }
-      } else {
-        EasyLoading.showError('Invalid user id or password');
       }
     } on DioException catch (e) {
-      if (e.response?.data is Map<String, dynamic> &&
-          (e.response?.data as Map<String, dynamic>).containsValue(
-            'invalid_grant',
-          )) {
-        EasyLoading.showError('Invalid user id or password');
-      } else if (e.error is SocketException) {
-        if (context.mounted) {
-          EasyLoading.showError('Please check your Internet');
-        }
-      } else {
-        EasyLoading.showError('${e.message}');
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
-      EasyLoading.showError('Error $e');
     } finally {
       EasyLoading.dismiss();
     }
@@ -175,7 +162,7 @@ class AuthenticationService {
   ///
   Future<void> signup(BuildContext context, RegisterRequestDTO data) async {
     try {
-      EasyLoading.show(status: 'Registering...');
+      EasyLoading.show(status: 'Registering...', indicator: Loader());
       final DataResponse response = await authEndpoint.signup(data);
       LoginResponseDTO? login = response.data(LoginResponseDTO.fromJson);
       bool isSuccess =
@@ -192,19 +179,13 @@ class AuthenticationService {
           'Registration successful, OTP sent to your mobile number',
         );
         if (context.mounted) NavigationHelper.navigateToOTO(context, true);
-      } else {
-        EasyLoading.showError('Invalid user id or password');
       }
     } on DioException catch (e) {
-      if (e is ErrorResponse) {
-        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
-      } else if (e.error is SocketException) {
-        EasyLoading.showError('Please check your Internet');
-      } else {
-        EasyLoading.showError('${e.message}');
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
-      EasyLoading.showError('Error $e');
     } finally {
       EasyLoading.dismiss();
     }
@@ -215,7 +196,7 @@ class AuthenticationService {
   ///
   Future<void> verify(BuildContext context, OtpRequestDTO dto) async {
     try {
-      EasyLoading.show(status: 'Verify User...');
+      EasyLoading.show(status: 'Verify User...', indicator: Loader());
       final DataResponse response = await authEndpoint.verify(dto);
       User? data = response.data(User.fromJson);
 
@@ -228,15 +209,11 @@ class AuthenticationService {
         if (context.mounted) NavigationHelper.navigateToHome(context);
       }
     } on DioException catch (e) {
-      if (e is ErrorResponse) {
-        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
-      } else if (e.error is SocketException) {
-        EasyLoading.showError('Please check your Internet');
-      } else {
-        EasyLoading.showError('${e.message}');
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
-      EasyLoading.showError('Error $e');
     } finally {
       EasyLoading.dismiss();
     }
@@ -247,7 +224,9 @@ class AuthenticationService {
   ///
   Future<void> resend(BuildContext context, {bool show = true}) async {
     try {
-      if (show) EasyLoading.show(status: 'Resending OTP...');
+      if (show) {
+        EasyLoading.show(status: 'Resending OTP...', indicator: Loader());
+      }
       final DataResponse response = await authEndpoint.resend();
       User? data = response.data(User.fromJson);
 
@@ -255,15 +234,11 @@ class AuthenticationService {
         EasyLoading.showSuccess('OTP sent successfully');
       }
     } on DioException catch (e) {
-      if (e is ErrorResponse) {
-        EasyLoading.showError(e.handleErrorResponse() ?? e.message.toString());
-      } else if (e.error is SocketException) {
-        EasyLoading.showError('Please check your Internet');
-      } else {
-        EasyLoading.showError('${e.message}');
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
       }
-    } catch (e) {
-      EasyLoading.showError('Error $e');
     } finally {
       EasyLoading.dismiss();
     }
@@ -281,30 +256,44 @@ class AuthenticationService {
   /// Logout
   ///
   Future<void> logout(BuildContext context, Function(bool) callback) async {
-    await DialogService.of(context).showAlert(
-      Application().parameters.appName,
-      'Are you sure want to logout ?',
-      actions: <DialogAction<dynamic>>[
-        DialogAction<dynamic>(
-          label: 'Cancel',
-          callback: () {
-            callback(false);
-          },
-        ),
-        DialogAction<dynamic>(
-          label: 'Logout',
-          callback: () async {
-            EasyLoading.show(status: 'Logging out...');
-            // if (context.mounted) DialogService.of(context).showLoadingDialog();
-            await authDAO.drop();
-            authState.clearAll();
-            EasyLoading.showSuccess('Logged out successful...');
-            // if (context.mounted) DialogService.of(context).closeLoadingDialog();
-            callback(true);
-          },
-        ),
-      ],
+    final result = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false, // user must tap a button
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: const Text("MyApp"),
+          content: const Text("Are you sure you want to logout?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop(false); // return false
+              },
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.of(dialogContext).pop(true); // close dialog first
+
+                // show loader
+                EasyLoading.show(
+                  status: 'Logging out...',
+                  indicator: const Loader(),
+                  maskType: EasyLoadingMaskType.black,
+                );
+
+                // do your logout
+                await authDAO.drop();
+                authState.clearAll();
+
+                EasyLoading.showSuccess('Logged out successfully...');
+              },
+              child: const Text("Logout"),
+            ),
+          ],
+        );
+      },
     );
+    callback(result ?? false);
   }
 
   ///

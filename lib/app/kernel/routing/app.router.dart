@@ -8,7 +8,6 @@ import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/add.item.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/detail/item.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/auth/setup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/create/create.closet.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/detail/closet.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/my.closets.screen.dart';
@@ -21,8 +20,6 @@ import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/mycredits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/root/add.expense.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
@@ -54,12 +51,8 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
-    AdaptiveRoute(page: SetupRoute.page, path: '/setup-screen'),
-    AdaptiveRoute(page: AddExpenseRoute.page, path: '/add-expense-screen'),
     AdaptiveRoute(page: ProfileRoute.page, path: '/profile-screen'),
-    AdaptiveRoute(page: ExpListRoute.page, path: '/exp-list-screen'),
     AdaptiveRoute(page: MyCreditsRoute.page, path: '/mycredits-screen'),
-    AdaptiveRoute(page: ImageCombinationRoute.page, path: '/image-combination'),
     AdaptiveRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AdaptiveRoute(page: OutfitResultRoute.page, path: '/outfit-result'),
     AdaptiveRoute(page: OutfitDetailRoute.page, path: '/outfit-detail'),

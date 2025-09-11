@@ -1,6 +1,8 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
@@ -8,11 +10,13 @@ import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/closet.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [ClosetDetailViewModel]
@@ -193,5 +197,51 @@ class ClosetDetailViewModel extends BlockableViewModel {
         }
       }
     });
+  }
+
+  Future<void> confirmDeleteCloset(BuildContext context) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text("Delete Closet"),
+          content: const Text("Are you sure you want to delete this closet?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete == true && context.mounted) {
+      await deleteCloset(context);
+    }
+  }
+
+  Future<void> deleteCloset(BuildContext context) async {
+    try {
+      EasyLoading.show(status: 'Deleting closet...', indicator: const Loader());
+      await _closetEndpoint.delete(closet.id!);
+
+      wardrobeEventBus.fire(ClosetDeleteEvent(refresh: true, closet: closet));
+      EasyLoading.showSuccess('Deleted successfully...');
+      if (context.mounted) AutoRouter.of(context).pop();
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

@@ -63,7 +63,13 @@ class _Closet extends StatelessWidget {
           ),
         ),
         actions: [
-          IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: IconButton(
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => model.confirmDeleteCloset(context),
+            ),
+          ),
         ],
       ),
       body: CustomPaint(

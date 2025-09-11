@@ -22,6 +22,7 @@ import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [AddItemViewModel]
@@ -242,7 +243,7 @@ class AddItemViewModel extends BlockableViewModel {
 
     toggleBlocking(block: true, notify: true);
     try {
-      EasyLoading.show(status: 'Adding item...');
+      EasyLoading.show(status: 'Adding item...', indicator: Loader());
 
       // 1. Create a list of futures by calling the helper for each item
       await processSingleItem();
@@ -272,7 +273,7 @@ class AddItemViewModel extends BlockableViewModel {
 
     toggleBlocking(block: true, notify: true);
     try {
-      EasyLoading.show(status: 'Updating item...');
+      EasyLoading.show(status: 'Updating item...', indicator: Loader());
 
       // 1. Create a list of futures by calling the helper for each item
       await processUpdateItem();

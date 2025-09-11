@@ -95,10 +95,6 @@ class MainViewModel extends BlockableViewModel {
     AutoRouter.of(context).push(ProfileRoute());
   }
 
-  void navigateToAddExpense(BuildContext context) {
-    AutoRouter.of(context).push(AddExpenseRoute());
-  }
-
   void showCreateOutfitDialog(BuildContext context) async {
     final TextEditingController controller = TextEditingController();
 

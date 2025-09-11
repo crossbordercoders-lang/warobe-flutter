@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.create..viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
-import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class CreateClosetScreen extends StatelessWidget {

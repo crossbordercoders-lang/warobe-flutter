@@ -18,6 +18,7 @@ import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 ///
 /// [ClosetCreateViewModel]
@@ -140,7 +141,7 @@ class ClosetCreateViewModel extends BlockableViewModel {
     }
 
     try {
-      EasyLoading.show(status: 'Creating your closet!');
+      EasyLoading.show(status: 'Creating your closet!', indicator: Loader());
 
       // 1. Create a list of futures by calling the helper for each item
       await processCloset();

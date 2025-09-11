@@ -11,22 +11,6 @@
 part of 'app.router.dart';
 
 /// generated route for
-/// [AddExpenseScreen]
-class AddExpenseRoute extends PageRouteInfo<void> {
-  const AddExpenseRoute({List<PageRouteInfo>? children})
-    : super(AddExpenseRoute.name, initialChildren: children);
-
-  static const String name = 'AddExpenseRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const AddExpenseScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [AddWardrobeItemScreen]
 class AddWardrobeItemRoute extends PageRouteInfo<AddWardrobeItemRouteArgs> {
   AddWardrobeItemRoute({
@@ -152,56 +136,6 @@ class CreateClosetRoute extends PageRouteInfo<void> {
       return const CreateClosetScreen();
     },
   );
-}
-
-/// generated route for
-/// [ExpListScreen]
-class ExpListRoute extends PageRouteInfo<ExpListRouteArgs> {
-  ExpListRoute({
-    Key? key,
-    required String title,
-    required String type,
-    List<PageRouteInfo>? children,
-  }) : super(
-         ExpListRoute.name,
-         args: ExpListRouteArgs(key: key, title: title, type: type),
-         initialChildren: children,
-       );
-
-  static const String name = 'ExpListRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      final args = data.argsAs<ExpListRouteArgs>();
-      return ExpListScreen(key: args.key, title: args.title, type: args.type);
-    },
-  );
-}
-
-class ExpListRouteArgs {
-  const ExpListRouteArgs({this.key, required this.title, required this.type});
-
-  final Key? key;
-
-  final String title;
-
-  final String type;
-
-  @override
-  String toString() {
-    return 'ExpListRouteArgs{key: $key, title: $title, type: $type}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! ExpListRouteArgs) return false;
-    return key == other.key && title == other.title && type == other.type;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ title.hashCode ^ type.hashCode;
 }
 
 /// generated route for
@@ -604,22 +538,6 @@ class RootRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const RootScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [SetupScreen]
-class SetupRoute extends PageRouteInfo<void> {
-  const SetupRoute({List<PageRouteInfo>? children})
-    : super(SetupRoute.name, initialChildren: children);
-
-  static const String name = 'SetupRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const SetupScreen();
     },
   );
 }
