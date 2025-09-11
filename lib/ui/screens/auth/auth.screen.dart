@@ -5,6 +5,7 @@ import 'package:phone_form_field/phone_form_field.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/auth.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/login.wardrobe.widget.dart';
 
 @RoutePage()
 class AuthScreen extends StatelessWidget {
@@ -13,10 +14,13 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AuthViewModel.buildWithProvider(
-        builder: (_, _) {
-          return const _LoginBody();
-        },
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: AuthViewModel.buildWithProvider(
+          builder: (_, _) {
+            return const _LoginBody();
+          },
+        ),
       ),
       backgroundColor: const Color(0xFFFDF8F6), // light cream background
     );
@@ -30,8 +34,7 @@ class _LoginBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final AuthViewModel model = AuthViewModel.provide(context);
 
-    return CustomPaint(
-      painter: DotBackgroundPainter(),
+    return SafeArea(
       child: SingleChildScrollView(
         child: Stack(
           children: [
@@ -41,21 +44,14 @@ class _LoginBody extends StatelessWidget {
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max,
               children: [
-                const SizedBox(height: 80),
+                const SizedBox(height: 16),
 
-                // Top Fashion Illustration
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 48.0),
-                    child: Image.asset(
-                      "assets/login/login_banner.png",
-                      fit: BoxFit.contain, // keeps aspect ratio
-                    ),
-                  ),
-                ),
+                SizedBox(child: LoginWardrobe(), height: 250),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
 
                 // Welcome Back Title
                 RichText(
@@ -81,7 +77,7 @@ class _LoginBody extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
 
                 // Login Card
                 Container(
@@ -248,9 +244,8 @@ class _LoginBody extends StatelessWidget {
                               model.handleLogin(context);
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(
-                                0xFFFDBA74,
-                              ), // peach-orange button
+                              backgroundColor: const Color(0xFFFDBA74),
+                              // peach-orange button
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -272,7 +267,7 @@ class _LoginBody extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
 
                 // Signup Text
                 Row(
@@ -304,7 +299,7 @@ class _LoginBody extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 24),
               ],
             ),
           ],
