@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/home.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -87,10 +88,7 @@ class Home extends StatelessWidget {
                       ],
                     ),
                     child: model.loading
-                        ? SizedBox(
-                            height: 300,
-                            child: Center(child: Loader()),
-                          )
+                        ? SizedBox(height: 300, child: Center(child: Loader()))
                         : GridView.builder(
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
@@ -282,10 +280,7 @@ class Home extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16.0),
                     child: model.loading
-                        ? SizedBox(
-                            height: 224,
-                            child: Center(child: Loader()),
-                          )
+                        ? SizedBox(height: 224, child: Center(child: Loader()))
                         : SizedBox(
                             height: 224,
                             child: ListView.separated(
@@ -431,24 +426,4 @@ String _getCurrentDay() {
     "Saturday",
   ];
   return days[now.weekday % 7]; // weekday goes 1 (Mon) → 7 (Sun)
-}
-
-/// Background Painter for dotted pattern
-class DotBackgroundPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double spacing = 20;
-    final paint = Paint()
-      ..color = Colors.grey.withValues(alpha: 0.15)
-      ..style = PaintingStyle.fill;
-
-    for (double y = 0; y < size.height; y += spacing) {
-      for (double x = 0; x < size.width; x += spacing) {
-        canvas.drawCircle(Offset(x, y), 2, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

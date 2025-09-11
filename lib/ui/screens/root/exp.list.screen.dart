@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/expenses.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/text_variant.dart';
 
@@ -54,52 +55,58 @@ class _ExpListScreen extends StatelessWidget {
           fontWeight: FontWeight.bold,
         ),
       ),
-      body: model.isBlocked
-          ? Center(child: Loader())
-          : model.expenses.isEmpty
-          ? Center(child: TextVariant('No Expense Found'))
-          : ListView.builder(
-              itemCount: model.expenses.length,
-              padding: const EdgeInsets.all(16.0),
-              itemBuilder: (context, index) {
-                final item = model.expenses[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 8,
-                        offset: Offset(0, 4),
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: model.isBlocked
+            ? Center(child: Loader())
+            : model.expenses.isEmpty
+            ? Center(child: TextVariant('No Expense Found'))
+            : ListView.builder(
+                itemCount: model.expenses.length,
+                padding: const EdgeInsets.all(16.0),
+                itemBuilder: (context, index) {
+                  final item = model.expenses[index];
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 20,
                       ),
-                    ],
-                  ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      vertical: 12,
-                      horizontal: 20,
-                    ),
-                    leading: const Icon(
-                      Icons.event_note,
-                      color: Colors.deepPurple,
-                    ),
-                    title: Text(
-                      item.expId ?? '',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+                      leading: const Icon(
+                        Icons.event_note,
+                        color: Colors.deepPurple,
+                      ),
+                      title: Text(
+                        item.expId ?? '',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+                      subtitle: Text(
+                        "Created on: ${DateFormat("dd MMMM yyyy").format(DateFormat("yyyy-MM-dd").parse(item.expDate.toString()))}",
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Colors.grey,
+                        ),
                       ),
                     ),
-                    subtitle: Text(
-                      "Created on: ${DateFormat("dd MMMM yyyy").format(DateFormat("yyyy-MM-dd").parse(item.expDate.toString()))}",
-                      style: const TextStyle(fontSize: 15, color: Colors.grey),
-                    ),
-                  ),
-                );
-              },
-            ),
+                  );
+                },
+              ),
+      ),
     );
   }
 }

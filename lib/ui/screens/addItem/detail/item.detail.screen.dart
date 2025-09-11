@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class ItemDetailScreen extends StatelessWidget {
@@ -38,80 +39,83 @@ class ItemDetailScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                "https://your-image-url.com/shirt.png",
-                height: 250,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            /// Item Name
-            _InfoField(label: "Item Name", value: "White Shirt"),
-
-            /// Category
-            _InfoField(label: "Category", value: "Tops"),
-
-            /// Season
-            _InfoField(label: "Season", value: "All Seasons"),
-
-            /// Occasion
-            _InfoField(label: "Occasion", value: "Casual"),
-
-            /// Wardrobes
-            _InfoField(label: "Wardrobes", value: "My Wardrobe"),
-
-            const SizedBox(height: 16),
-
-            /// View Outfit Suggestions
-            TextButton(
-              onPressed: () {
-                // navigate
-              },
-              child: const Text(
-                "View Outfit Suggestions",
-                style: TextStyle(
-                  decoration: TextDecoration.underline,
-                  fontSize: 15,
-                  color: Colors.black87,
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  "https://your-image-url.com/shirt.png",
+                  height: 250,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
               ),
-            ),
+              const SizedBox(height: 20),
 
-            const SizedBox(height: 12),
+              /// Item Name
+              _InfoField(label: "Item Name", value: "White Shirt"),
 
-            /// Save Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFDBA74),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  elevation: 0,
-                ),
-                onPressed: () {},
+              /// Category
+              _InfoField(label: "Category", value: "Tops"),
+
+              /// Season
+              _InfoField(label: "Season", value: "All Seasons"),
+
+              /// Occasion
+              _InfoField(label: "Occasion", value: "Casual"),
+
+              /// Wardrobes
+              _InfoField(label: "Wardrobes", value: "My Wardrobe"),
+
+              const SizedBox(height: 16),
+
+              /// View Outfit Suggestions
+              TextButton(
+                onPressed: () {
+                  // navigate
+                },
                 child: const Text(
-                  "Save",
+                  "View Outfit Suggestions",
                   style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                    fontSize: 15,
+                    color: Colors.black87,
                   ),
                 ),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 12),
+
+              /// Save Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFDBA74),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    elevation: 0,
+                  ),
+                  onPressed: () {},
+                  child: const Text(
+                    "Save",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

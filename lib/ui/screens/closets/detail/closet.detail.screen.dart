@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.detail..viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -65,357 +66,362 @@ class _Closet extends StatelessWidget {
           IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
         ],
       ),
-      body: model.loading
-          ? Center(child: Loader())
-          : SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 16),
-                  // 🔹 Closet Name & Saved Outfits count
-                  Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Closet details
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "${model.closet.name}",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: "PlaywriteUSModern",
-                                  color: Colors.black,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                "${model.closet.itemCount} item(s) | ${model.closet.outfitCount} Saved Outfits\nLast updated Aug 25",
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 13,
-                                  fontFamily: "PlaywriteUSModern",
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // 🔹 Saved outfits preview
-                        if (model.closet.items?.isNotEmpty == true) ...{
-                          SizedBox(
-                            width: width,
-                            height: imageRadius * 2,
-                            child: Stack(
-                              children: [
-                                ...List.generate(
-                                  itemsListCount > maxVisibleImages
-                                      ? maxVisibleImages
-                                      : itemsListCount,
-                                  (index) {
-                                    final item = model.closet.items![index];
-                                    return Positioned(
-                                      left: index * overlapAmount,
-                                      child: CircleAvatar(
-                                        radius: imageRadius,
-                                        backgroundImage: NetworkImage(
-                                          item.images?.thumb ?? '',
-                                        ),
-                                        backgroundColor: Colors.white,
-                                      ),
-                                    );
-                                  },
-                                ),
-
-                                // This part also remains the same, it conditionally adds the counter
-                                if (itemsListCount > maxVisibleImages)
-                                  Positioned(
-                                    right: 0,
-                                    // Using right: 0 works well with a fixed width
-                                    child: CircleAvatar(
-                                      backgroundColor: const Color(0xFFF2EDEB),
-                                      radius: imageRadius,
-                                      child: Text(
-                                        "+${itemsListCount - maxVisibleImages}",
-                                        style: const TextStyle(
-                                          color: Colors.black54,
-                                          fontWeight: FontWeight.bold,
-                                          fontFamily: "PlaywriteUSModern",
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        },
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(height: 24),
-
-                  // 🔹 Saved Outfits horizontal scroll
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: const Text(
-                      "Saved Outfits",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: "PlaywriteUSModern",
-                        color: Color(0xFF171511),
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: model.loading
+            ? Center(child: Loader())
+            : SingleChildScrollView(
+                physics: BouncingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: 16),
+                    // 🔹 Closet Name & Saved Outfits count
+                    Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  if (model.closet.outfits?.isEmpty == true) ...{
-                    EmptyClosetWidget(
-                      onAddOutfit: () => model.navigateToMyOutfits(context),
-                    ),
-                  } else ...{
-                    SizedBox(
-                      height: 300,
-                      child: ListView.separated(
-                        padding: EdgeInsets.symmetric(horizontal: 16),
-                        scrollDirection: Axis.horizontal,
-                        itemCount: model.closet.outfits?.length ?? 0,
-                        separatorBuilder: (_, _) => const SizedBox(width: 12),
-                        itemBuilder: (context, index) {
-                          final item = model.closet.outfits![index];
-                          final createdOn = item.getCreatedDate();
-                          debugPrint('item.getCreatedDate() $createdOn');
-
-                          return SizedBox(
-                            width: 200,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Closet details
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(12),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.08,
-                                          ),
-                                          spreadRadius: 1,
-                                          blurRadius: 6,
-                                          offset: const Offset(
-                                            0,
-                                            3,
-                                          ), // subtle shadow below
-                                        ),
-                                      ],
-                                    ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(12),
-                                      child: Image.network(
-                                        item.ai?.original ?? '',
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        errorBuilder:
-                                            (
-                                              context,
-                                              error,
-                                              stackTrace,
-                                            ) => Image.asset(
-                                              'assets/images/placeholder.png',
-                                              fit: BoxFit.cover,
-                                            ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(height: 4),
                                 Text(
-                                  item.name ?? '',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  "${model.closet.name}",
                                   style: TextStyle(
-                                    color: Color(0xFF171511),
                                     fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'PlaywriteUSModern',
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily: "PlaywriteUSModern",
+                                    color: Colors.black,
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                const SizedBox(height: 4),
                                 Text(
-                                  createdOn ?? '',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  "${model.closet.itemCount} item(s) | ${model.closet.outfitCount} Saved Outfits\nLast updated Aug 25",
                                   style: TextStyle(
-                                    color: Color(0xFF877664),
-                                    fontSize: 14,
-                                    fontFamily: 'PlaywriteUSModern',
+                                    color: Colors.grey.shade600,
+                                    fontSize: 13,
+                                    fontFamily: "PlaywriteUSModern",
                                   ),
                                 ),
                               ],
+                            ),
+                          ),
+
+                          // 🔹 Saved outfits preview
+                          if (model.closet.items?.isNotEmpty == true) ...{
+                            SizedBox(
+                              width: width,
+                              height: imageRadius * 2,
+                              child: Stack(
+                                children: [
+                                  ...List.generate(
+                                    itemsListCount > maxVisibleImages
+                                        ? maxVisibleImages
+                                        : itemsListCount,
+                                    (index) {
+                                      final item = model.closet.items![index];
+                                      return Positioned(
+                                        left: index * overlapAmount,
+                                        child: CircleAvatar(
+                                          radius: imageRadius,
+                                          backgroundImage: NetworkImage(
+                                            item.images?.thumb ?? '',
+                                          ),
+                                          backgroundColor: Colors.white,
+                                        ),
+                                      );
+                                    },
+                                  ),
+
+                                  // This part also remains the same, it conditionally adds the counter
+                                  if (itemsListCount > maxVisibleImages)
+                                    Positioned(
+                                      right: 0,
+                                      // Using right: 0 works well with a fixed width
+                                      child: CircleAvatar(
+                                        backgroundColor: const Color(
+                                          0xFFF2EDEB,
+                                        ),
+                                        radius: imageRadius,
+                                        child: Text(
+                                          "+${itemsListCount - maxVisibleImages}",
+                                          style: const TextStyle(
+                                            color: Colors.black54,
+                                            fontWeight: FontWeight.bold,
+                                            fontFamily: "PlaywriteUSModern",
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          },
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // 🔹 Saved Outfits horizontal scroll
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: const Text(
+                        "Saved Outfits",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: "PlaywriteUSModern",
+                          color: Color(0xFF171511),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    if (model.closet.outfits?.isEmpty == true) ...{
+                      EmptyClosetWidget(
+                        onAddOutfit: () => model.navigateToMyOutfits(context),
+                      ),
+                    } else ...{
+                      SizedBox(
+                        height: 300,
+                        child: ListView.separated(
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          scrollDirection: Axis.horizontal,
+                          itemCount: model.closet.outfits?.length ?? 0,
+                          separatorBuilder: (_, _) => const SizedBox(width: 12),
+                          itemBuilder: (context, index) {
+                            final item = model.closet.outfits![index];
+                            final createdOn = item.getCreatedDate();
+                            debugPrint('item.getCreatedDate() $createdOn');
+
+                            return SizedBox(
+                              width: 200,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.08,
+                                            ),
+                                            spreadRadius: 1,
+                                            blurRadius: 6,
+                                            offset: const Offset(
+                                              0,
+                                              3,
+                                            ), // subtle shadow below
+                                          ),
+                                        ],
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(12),
+                                        child: Image.network(
+                                          item.ai?.original ?? '',
+                                          fit: BoxFit.cover,
+                                          width: double.infinity,
+                                          errorBuilder:
+                                              (
+                                                context,
+                                                error,
+                                                stackTrace,
+                                              ) => Image.asset(
+                                                'assets/images/placeholder.png',
+                                                fit: BoxFit.cover,
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    item.name ?? '',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: Color(0xFF171511),
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      fontFamily: 'PlaywriteUSModern',
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    createdOn ?? '',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: Color(0xFF877664),
+                                      fontSize: 14,
+                                      fontFamily: 'PlaywriteUSModern',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    },
+
+                    if (model.closet.outfits?.isNotEmpty == true)
+                      const SizedBox(height: 20),
+
+                    // 🔹 Generate Outfit Button
+                    if (model.closet.outfits?.isNotEmpty == true)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () => model.navigateToMyOutfits(context),
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              padding: EdgeInsets.zero,
+                              fixedSize: Size(
+                                MediaQuery.of(context).size.width,
+                                48, // 🔹 fixed height
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              backgroundColor: Color(0xFFFDBA74),
+                            ),
+                            child: const Text(
+                              "Add Outfits",
+                              style: TextStyle(
+                                fontFamily: "PlaywriteUSModern",
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 24),
+
+                    // 🔹 Items Grid
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: const Text(
+                        "Items in this Closet",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: "PlaywriteUSModern",
+                          color: Color(0xFF171511),
+                        ),
+                      ),
+                    ),
+
+                    if (model.closet.items?.isNotEmpty == true) ...{
+                      GridView.builder(
+                        itemCount: itemsListCount,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 20,
+                        ),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              crossAxisSpacing: 8,
+                              mainAxisSpacing: 8,
+                              childAspectRatio: 1,
+                            ),
+                        itemBuilder: (context, index) {
+                          final item = model.closet.items![index];
+
+                          return Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  spreadRadius: 1,
+                                  blurRadius: 6,
+                                  offset: const Offset(
+                                    0,
+                                    3,
+                                  ), // subtle shadow below
+                                ),
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.network(
+                                item.images?.original ?? '',
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Image.asset(
+                                      'assets/images/placeholder.png',
+                                      fit: BoxFit.cover,
+                                    ),
+                              ),
                             ),
                           );
                         },
                       ),
-                    ),
-                  },
+                    } else ...{
+                      SizedBox(height: 16),
+                      EmptyItemsWidget(onAddOutfit: () {}),
+                    },
 
-                  if (model.closet.outfits?.isNotEmpty == true)
-                    const SizedBox(height: 20),
+                    if (model.closet.items?.isNotEmpty == true)
+                      const SizedBox(height: 8),
 
-                  // 🔹 Generate Outfit Button
-                  if (model.closet.outfits?.isNotEmpty == true)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => model.navigateToMyOutfits(context),
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-                            padding: EdgeInsets.zero,
-                            fixedSize: Size(
-                              MediaQuery.of(context).size.width,
-                              48, // 🔹 fixed height
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            backgroundColor: Color(0xFFFDBA74),
-                          ),
-                          child: const Text(
-                            "Add Outfits",
-                            style: TextStyle(
-                              fontFamily: "PlaywriteUSModern",
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  const SizedBox(height: 24),
-
-                  // 🔹 Items Grid
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: const Text(
-                      "Items in this Closet",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: "PlaywriteUSModern",
-                        color: Color(0xFF171511),
-                      ),
-                    ),
-                  ),
-
-                  if (model.closet.items?.isNotEmpty == true) ...{
-                    GridView.builder(
-                      itemCount: itemsListCount,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 20,
-                      ),
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
-                            childAspectRatio: 1,
-                          ),
-                      itemBuilder: (context, index) {
-                        final item = model.closet.items![index];
-
-                        return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.08),
-                                spreadRadius: 1,
-                                blurRadius: 6,
-                                offset: const Offset(
-                                  0,
-                                  3,
-                                ), // subtle shadow below
+                    // 🔹 Generate Outfit Button
+                    if (model.closet.items?.isNotEmpty == true)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () => model.navigateToMyItems(context),
+                            style: ElevatedButton.styleFrom(
+                              elevation: 0,
+                              padding: EdgeInsets.zero,
+                              fixedSize: Size(
+                                MediaQuery.of(context).size.width,
+                                48, // 🔹 fixed height
                               ),
-                            ],
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              item.images?.original ?? '',
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Image.asset(
-                                    'assets/images/placeholder.png',
-                                    fit: BoxFit.cover,
-                                  ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              backgroundColor: Color(0xFFFDBA74),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                  } else ...{
-                    SizedBox(height: 16),
-                    EmptyItemsWidget(onAddOutfit: () {}),
-                  },
-
-                  if (model.closet.items?.isNotEmpty == true)
-                    const SizedBox(height: 8),
-
-                  // 🔹 Generate Outfit Button
-                  if (model.closet.items?.isNotEmpty == true)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => model.navigateToMyItems(context),
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-                            padding: EdgeInsets.zero,
-                            fixedSize: Size(
-                              MediaQuery.of(context).size.width,
-                              48, // 🔹 fixed height
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            backgroundColor: Color(0xFFFDBA74),
-                          ),
-                          child: const Text(
-                            "Add Items",
-                            style: TextStyle(
-                              fontFamily: "PlaywriteUSModern",
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
+                            child: const Text(
+                              "Add Items",
+                              style: TextStyle(
+                                fontFamily: "PlaywriteUSModern",
+                                fontSize: 16,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
 
-                  SizedBox(height: 24),
-                ],
+                    SizedBox(height: 24),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

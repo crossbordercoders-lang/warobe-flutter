@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.detail.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/select.chip.multiple.closet.dart';
 
 @RoutePage()
@@ -52,101 +53,104 @@ class _OutfitDetail extends StatelessWidget {
         ),
       ),
 
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                model.outfit?.ai?.original ?? '',
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  model.outfit?.ai?.original ?? '',
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              /// Outfit Name
+              CustomTextField(
+                label: "Outfit Name",
+                hint: "e.a. Formal",
+                controller: model.outfitNameController,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Outfit name should not be blank';
+                  }
+                  return null;
+                },
+                value: model.outfit?.name,
+                enabled: false,
+                readOnly: true,
+              ),
+
+              const SizedBox(height: 16),
+
+              SelectChipMultiple(
+                label: 'Seasons',
+                items: model.sessions
+                    .map((e) => ChipItem(e.id!, e.name ?? ''))
+                    .toList(),
+                selectedValues: model.selectedSessions,
+                addChipItem: (value) => model.toggleSessions(value),
+                removeChipItem: (value) => model.toggleSessions(value),
+              ),
+
+              const SizedBox(height: 16),
+
+              SelectChipMultiple(
+                label: 'Occasions',
+                items: model.occasions
+                    .map((e) => ChipItem(e.id!, e.name ?? ''))
+                    .toList(),
+                selectedValues: model.selectedOccasions,
+                addChipItem: (value) => model.toggleOccasions(value),
+                removeChipItem: (value) => model.toggleOccasions(value),
+              ),
+
+              const SizedBox(height: 16),
+
+              SelectChipMultiple(
+                label: 'Wardrobes',
+                items: model.closets
+                    .map((e) => ChipItem(e.id!, e.name ?? ''))
+                    .toList(),
+                selectedValues: model.selectedClosets,
+                addChipItem: (value) => model.toggleClosers(value),
+                removeChipItem: (value) => model.toggleClosers(value),
+              ),
+
+              const SizedBox(height: 16),
+
+              /// Save Button
+              SizedBox(
                 width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            /// Outfit Name
-            CustomTextField(
-              label: "Outfit Name",
-              hint: "e.a. Formal",
-              controller: model.outfitNameController,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Outfit name should not be blank';
-                }
-                return null;
-              },
-              value: model.outfit?.name,
-              enabled: false,
-              readOnly: true,
-            ),
-
-            const SizedBox(height: 16),
-
-            SelectChipMultiple(
-              label: 'Seasons',
-              items: model.sessions
-                  .map((e) => ChipItem(e.id!, e.name ?? ''))
-                  .toList(),
-              selectedValues: model.selectedSessions,
-              addChipItem: (value) => model.toggleSessions(value),
-              removeChipItem: (value) => model.toggleSessions(value),
-            ),
-
-            const SizedBox(height: 16),
-
-            SelectChipMultiple(
-              label: 'Occasions',
-              items: model.occasions
-                  .map((e) => ChipItem(e.id!, e.name ?? ''))
-                  .toList(),
-              selectedValues: model.selectedOccasions,
-              addChipItem: (value) => model.toggleOccasions(value),
-              removeChipItem: (value) => model.toggleOccasions(value),
-            ),
-
-            const SizedBox(height: 16),
-
-            SelectChipMultiple(
-              label: 'Wardrobes',
-              items: model.closets
-                  .map((e) => ChipItem(e.id!, e.name ?? ''))
-                  .toList(),
-              selectedValues: model.selectedClosets,
-              addChipItem: (value) => model.toggleClosers(value),
-              removeChipItem: (value) => model.toggleClosers(value),
-            ),
-
-            const SizedBox(height: 16),
-
-            /// Save Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFDBA74),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFDBA74),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    elevation: 0,
                   ),
-                  elevation: 0,
-                ),
-                onPressed: () => model.likeOutfit(context),
-                child: const Text(
-                  "Update",
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+                  onPressed: () => model.likeOutfit(context),
+                  child: const Text(
+                    "Update",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            const SizedBox(height: 24),
-          ],
+              const SizedBox(height: 24),
+            ],
+          ),
         ),
       ),
     );

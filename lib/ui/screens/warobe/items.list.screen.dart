@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/item.list.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -60,128 +61,135 @@ class _Outfit extends StatelessWidget {
             ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async => model.getItems(context),
-        child: (model.loading && model.items.isEmpty)
-            ? Center(child: Loader())
-            : model.isEmptyOutfits
-            ? EmptyOutfitWidget(
-                onAddOutfit: () {
-                  model.navigateToCreateItem(context);
-                },
-              )
-            : GridView.builder(
-                controller: model.scrollController,
-                padding: EdgeInsets.all(16.0),
-                physics: const BouncingScrollPhysics(),
-                itemCount: model.items.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 0.9,
-                ),
-                itemBuilder: (context, index) {
-                  final item = model.items[index];
-                  final isSelected = model.selectedItems.contains(item.id);
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: RefreshIndicator(
+          onRefresh: () async => model.getItems(context),
+          child: (model.loading && model.items.isEmpty)
+              ? Center(child: Loader())
+              : model.isEmptyOutfits
+              ? EmptyOutfitWidget(
+                  onAddOutfit: () {
+                    model.navigateToCreateItem(context);
+                  },
+                )
+              : GridView.builder(
+                  controller: model.scrollController,
+                  padding: EdgeInsets.all(16.0),
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: model.items.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 16,
+                    childAspectRatio: 0.9,
+                  ),
+                  itemBuilder: (context, index) {
+                    final item = model.items[index];
+                    final isSelected = model.selectedItems.contains(item.id);
 
-                  debugPrint('item.id ${item.id}');
-                  debugPrint('item.id ${model.selectedItems}');
+                    debugPrint('item.id ${item.id}');
+                    debugPrint('item.id ${model.selectedItems}');
 
-                  return GestureDetector(
-                    onTap: () {
-                      if (model.closet != null) {
-                        model.toggleSelect(item.id!);
-                      } else {
-                        model.navigateToDetail(context, item);
-                      }
-                    },
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        /// Outfit Image with radius + shadow
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(
-                                    12,
-                                  ), // Rounded corners
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(
-                                        alpha: 0.08,
+                    return GestureDetector(
+                      onTap: () {
+                        if (model.closet != null) {
+                          model.toggleSelect(item.id!);
+                        } else {
+                          model.navigateToDetail(context, item);
+                        }
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          /// Outfit Image with radius + shadow
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(
+                                      12,
+                                    ), // Rounded corners
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(
+                                          alpha: 0.08,
+                                        ),
+                                        spreadRadius: 1,
+                                        blurRadius: 6,
+                                        offset: const Offset(
+                                          0,
+                                          3,
+                                        ), // subtle shadow below
                                       ),
-                                      spreadRadius: 1,
-                                      blurRadius: 6,
-                                      offset: const Offset(
-                                        0,
-                                        3,
-                                      ), // subtle shadow below
+                                    ],
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Image.network(
+                                      item.images?.original ?? '',
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              Image.asset(
+                                                "assets/images/placeholder.png",
+                                                fit: BoxFit.cover,
+                                              ),
                                     ),
-                                  ],
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: Image.network(
-                                    item.images?.original ?? '',
-                                    fit: BoxFit.cover,
-                                    width: double.infinity,
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Image.asset(
-                                              "assets/images/placeholder.png",
-                                              fit: BoxFit.cover,
-                                            ),
                                   ),
                                 ),
-                              ),
 
-                              // ✅ Selection overlay
-                              if (model.closet != null)
-                                Positioned.fill(
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 200),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? Colors.black.withValues(alpha: 0.4)
-                                          : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(12),
+                                // ✅ Selection overlay
+                                if (model.closet != null)
+                                  Positioned.fill(
+                                    child: AnimatedContainer(
+                                      duration: const Duration(
+                                        milliseconds: 200,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? Colors.black.withValues(
+                                                alpha: 0.4,
+                                              )
+                                            : Colors.transparent,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: isSelected
+                                          ? const Center(
+                                              child: Icon(
+                                                Icons.check_circle,
+                                                color: Colors.white,
+                                                size: 40,
+                                              ),
+                                            )
+                                          : null,
                                     ),
-                                    child: isSelected
-                                        ? const Center(
-                                            child: Icon(
-                                              Icons.check_circle,
-                                              color: Colors.white,
-                                              size: 40,
-                                            ),
-                                          )
-                                        : null,
                                   ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 6),
+                          const SizedBox(height: 6),
 
-                        /// Outfit Title
-                        Text(
-                          item.name ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: "PlaywriteUSModern",
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF121417),
+                          /// Outfit Title
+                          Text(
+                            item.name ?? '',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF121417),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+        ),
       ),
 
       // ✅ Floating button (only when items selected)

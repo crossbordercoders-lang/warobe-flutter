@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/dislike.sheet.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.result.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class OutfitResultScreen extends StatelessWidget {
@@ -94,155 +95,165 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
           ),
         ),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Expanded(
-                flex: 6,
-                child: FadeTransition(
-                  opacity: _fade,
-                  child: ScaleTransition(
-                    scale: _scale,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: Image.network(
-                        model.outfit?.ai?.original ?? '',
-                        width: double.infinity,
-                        fit: BoxFit.cover,
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                Expanded(
+                  flex: 6,
+                  child: FadeTransition(
+                    opacity: _fade,
+                    child: ScaleTransition(
+                      scale: _scale,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.network(
+                          model.outfit?.ai?.original ?? '',
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                        // child: Expanded(
+                        //   child: PhotoView(
+                        //     imageProvider: NetworkImage(
+                        //       model.outfit!.ai!.original!,
+                        //     ),
+                        //     backgroundDecoration: const BoxDecoration(
+                        //       color: Color(0xFFF0F0F8),
+                        //     ),
+                        //     initialScale: PhotoViewComputedScale.contained,
+                        //   ),
+                        // ),
                       ),
-                      // child: Expanded(
-                      //   child: PhotoView(
-                      //     imageProvider: NetworkImage(
-                      //       model.outfit!.ai!.original!,
-                      //     ),
-                      //     backgroundDecoration: const BoxDecoration(
-                      //       color: Color(0xFFF0F0F8),
-                      //     ),
-                      //     initialScale: PhotoViewComputedScale.contained,
-                      //   ),
-                      // ),
                     ),
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-              // "What you think?" text
-              const Text(
-                "What you think?",
-                style: TextStyle(
-                  fontSize: 24,
-                  fontFamily: "PlaywriteUSModern",
-                  fontWeight: FontWeight.normal,
-                  color: Color(0xFF38312B),
+                // "What you think?" text
+                const Text(
+                  "What you think?",
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontFamily: "PlaywriteUSModern",
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF38312B),
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-              // Buttons row
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Dislike button
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          showFeedbackSheet(
-                            context,
-                            (reason) => model.dislikeOutfit(context, reason),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFE8EBF0),
-                          foregroundColor: Colors.black87,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
+                // Buttons row
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Dislike button
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            showFeedbackSheet(
+                              context,
+                              (reason) => model.dislikeOutfit(context, reason),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFE8EBF0),
+                            foregroundColor: Colors.black87,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 16,
+                            ),
                           ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 16,
+                          icon: Icon(
+                            MdiIcons.heartBroken,
+                            color: Colors.black54,
                           ),
-                        ),
-                        icon: Icon(MdiIcons.heartBroken, color: Colors.black54),
-                        label: const Text(
-                          "tell us why",
-                          style: TextStyle(
-                            fontFamily: "PlaywriteUSModern",
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    // Save button
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () {
-                          model.navigateToDetail(context);
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF9D885),
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 16,
-                          ),
-                        ),
-                        icon: Icon(MdiIcons.heart, color: Colors.black87),
-                        label: const Text(
-                          "Save",
-                          style: TextStyle(
-                            fontFamily: "PlaywriteUSModern",
-                            fontSize: 14,
+                          label: const Text(
+                            "tell us why",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 14,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 16),
-
-              // Credit balance
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Colors.grey.shade300, width: 1),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.credit_card, color: Colors.pinkAccent, size: 18),
-                    SizedBox(width: 6),
-                    Text(
-                      "Credit Balance: ${model.user?.credits}",
-                      style: TextStyle(
-                        fontFamily: "PlaywriteUSModern",
-                        fontSize: 14,
-                        color: Colors.black87,
+                      const SizedBox(width: 16),
+                      // Save button
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            model.navigateToDetail(context);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFF9D885),
+                            foregroundColor: Colors.black,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 16,
+                            ),
+                          ),
+                          icon: Icon(MdiIcons.heart, color: Colors.black87),
+                          label: const Text(
+                            "Save",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 16),
+
+                // Credit balance
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(color: Colors.grey.shade300, width: 1),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.credit_card,
+                        color: Colors.pinkAccent,
+                        size: 18,
+                      ),
+                      SizedBox(width: 6),
+                      Text(
+                        "Credit Balance: ${model.user?.credits}",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 14,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

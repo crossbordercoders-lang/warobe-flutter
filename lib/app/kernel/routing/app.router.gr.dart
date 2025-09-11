@@ -221,22 +221,6 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [ImageCombinationScreen]
-class ImageCombinationRoute extends PageRouteInfo<void> {
-  const ImageCombinationRoute({List<PageRouteInfo>? children})
-    : super(ImageCombinationRoute.name, initialChildren: children);
-
-  static const String name = 'ImageCombinationRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const ImageCombinationScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [ItemDetailScreen]
 class ItemDetailRoute extends PageRouteInfo<void> {
   const ItemDetailRoute({List<PageRouteInfo>? children})

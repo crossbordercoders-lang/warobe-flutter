@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.generate.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class OutfitChooserScreen extends StatelessWidget {
@@ -52,37 +53,40 @@ class _Outfit extends StatelessWidget {
         ),
       ),
 
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                if (model.categories.isNotEmpty) _Category(),
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  if (model.categories.isNotEmpty) _Category(),
 
-                if (model.clothingData.isNotEmpty)
-                  Expanded(child: _CentralDisplayArea()),
+                  if (model.clothingData.isNotEmpty)
+                    Expanded(child: _CentralDisplayArea()),
 
-                if (model.clothingData.isNotEmpty) _WardrobeItem(),
+                  if (model.clothingData.isNotEmpty) _WardrobeItem(),
 
-                const SizedBox(height: 64),
-              ],
-            ),
+                  const SizedBox(height: 64),
+                ],
+              ),
 
-            // Stick CreditSection to bottom
-            Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
+              // Stick CreditSection to bottom
+              Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
 
-            // This widget handles the flying animation on top of the UI
-            if (model.currentAnimation != null) _FlyingItem(),
+              // This widget handles the flying animation on top of the UI
+              if (model.currentAnimation != null) _FlyingItem(),
 
-            /// --- Dimmed overlay with loader ---
-            // if (model.isCreatingOutfit)
-            //   Positioned.fill(
-            //     child: Container(
-            //       color: Colors.black.withValues(alpha: 0.5), // dim background
-            //       child: Center(child: InstantLottie()),
-            //     ),
-            //   ),
-          ],
+              /// --- Dimmed overlay with loader ---
+              // if (model.isCreatingOutfit)
+              //   Positioned.fill(
+              //     child: Container(
+              //       color: Colors.black.withValues(alpha: 0.5), // dim background
+              //       child: Center(child: InstantLottie()),
+              //     ),
+              //   ),
+            ],
+          ),
         ),
       ),
     );

@@ -6,6 +6,7 @@ import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/add.item.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class AddWardrobeItemScreen extends StatelessWidget {
@@ -63,7 +64,10 @@ class _AddItem extends StatelessWidget {
             ),
 
             SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 16,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -113,7 +117,9 @@ class _AddItem extends StatelessWidget {
                           _buildDropdown(
                             'Category',
                             'Choose category',
-                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(0),
+                            ),
                             placeholder: "Choose category *",
                             items: model.categories,
                             value: model.category,
@@ -128,7 +134,9 @@ class _AddItem extends StatelessWidget {
                             'Wardrobes',
                             'Choose wardrobes',
                             context,
-                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(0),
+                            ),
                             items: model.closets,
                             values: model.selectedClosets,
                           ),

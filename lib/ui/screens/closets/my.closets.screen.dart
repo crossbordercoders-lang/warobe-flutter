@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closets.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -55,29 +56,32 @@ class _Closets extends StatelessWidget {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          model.getMyClosets(context);
-        },
-        child: model.loading
-            ? Center(child: Loader())
-            : ListView.separated(
-                padding: EdgeInsets.only(
-                  left: 16.0,
-                  top: 16.0,
-                  right: 16.0,
-                  bottom: 88.0,
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: RefreshIndicator(
+          onRefresh: () async {
+            model.getMyClosets(context);
+          },
+          child: model.loading
+              ? Center(child: Loader())
+              : ListView.separated(
+                  padding: EdgeInsets.only(
+                    left: 16.0,
+                    top: 16.0,
+                    right: 16.0,
+                    bottom: 88.0,
+                  ),
+                  physics: BouncingScrollPhysics(),
+                  primary: true,
+                  itemBuilder: (context, index) {
+                    return ClosetItem(closet: model.closets[index]);
+                  },
+                  separatorBuilder: (context, index) {
+                    return SizedBox(height: 20);
+                  },
+                  itemCount: model.closets.length,
                 ),
-                physics: BouncingScrollPhysics(),
-                primary: true,
-                itemBuilder: (context, index) {
-                  return ClosetItem(closet: model.closets[index]);
-                },
-                separatorBuilder: (context, index) {
-                  return SizedBox(height: 20);
-                },
-                itemCount: model.closets.length,
-              ),
+        ),
       ),
     );
   }

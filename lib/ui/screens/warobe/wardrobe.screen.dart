@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/wardrobe.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -120,11 +121,14 @@ class _WardrobeState extends State<_Wardrobe>
           tabAlignment: TabAlignment.start,
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: model.categories
-            .map((c) => CategoryPage(category: c))
-            .toList(),
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: TabBarView(
+          controller: _tabController,
+          children: model.categories
+              .map((c) => CategoryPage(category: c))
+              .toList(),
+        ),
       ),
     );
   }

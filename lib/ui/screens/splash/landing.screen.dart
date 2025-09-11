@@ -5,6 +5,7 @@ import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
 class LandingScreen extends StatefulWidget {
@@ -29,11 +30,14 @@ class _LandingScreenState extends State<LandingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Lottie.asset(
-          'assets/lottie/fitting.json',
-          fit: BoxFit.contain,
-          repeat: true,
+      body: CustomPaint(
+        painter: DotBackgroundPainter(),
+        child: Center(
+          child: Lottie.asset(
+            'assets/lottie/fitting.json',
+            fit: BoxFit.contain,
+            repeat: true,
+          ),
         ),
       ),
     );
