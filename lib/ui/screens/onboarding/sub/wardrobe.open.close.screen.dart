@@ -22,12 +22,13 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen>
   }
 
   void _startLoop() {
-    loopTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
+    loopTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (mounted) {
         setState(() {
           doorsOpen = !doorsOpen; // toggle every 2s
         });
       }
+      loopTimer.cancel();
     });
   }
 

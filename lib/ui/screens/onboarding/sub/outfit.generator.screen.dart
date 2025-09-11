@@ -14,15 +14,24 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
   late AnimationController _controller;
 
   final List<String> outfitIcons = [
-    "👕", // shirt
-    "👖", // pants
-    "👗", // dress
-    "👜", // bag
     "🕶️", // sunglasses
     "👟", // shoes
     "👒", // hat
     "🩳", // shorts
+    "👕", // shirt
+    "👖", // pants
+    "👗", // dress
+    "👜", // bag
   ];
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _controller = AnimationController(
+  //     vsync: this,
+  //     duration: const Duration(seconds: 10),
+  //   )..repeat();
+  // }
 
   @override
   void initState() {
@@ -30,8 +39,12 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
-    )..repeat();
+    );
+
+    // 🔄 Play animation once (one full rotation)
+    _controller.forward();
   }
+
 
   @override
   void dispose() {
