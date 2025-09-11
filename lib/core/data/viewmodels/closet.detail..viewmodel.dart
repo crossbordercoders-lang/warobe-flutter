@@ -6,7 +6,10 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
+import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/edit_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
@@ -242,6 +245,52 @@ class ClosetDetailViewModel extends BlockableViewModel {
       }
     } finally {
       EasyLoading.dismiss();
+    }
+  }
+
+  void deleteItem(BuildContext context, Wardrobe item) async {
+    closet.items?.remove(item);
+    notifyListeners();
+    try {
+      final response = await _closetEndpoint.editCloset(
+        closet.id!,
+        EditWardrobeDTO(
+          name: closet.name,
+          items: closet.items?.map((e) => e.id!).toList() ?? [],
+        ),
+      );
+      closet = response.data(Closet.fromJson)!;
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  void deleteOutfit(BuildContext context, Outfit item) async {
+    closet.outfits?.remove(item);
+    notifyListeners();
+    try {
+      final response = await _closetEndpoint.editCloset(
+        closet.id!,
+        EditWardrobeDTO(
+          name: closet.name,
+          outfits: closet.outfits?.map((e) => e.id!).toList() ?? [],
+        ),
+      );
+      closet = response.data(Closet.fromJson)!;
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      toggleBlocking(block: false, notify: true);
     }
   }
 }

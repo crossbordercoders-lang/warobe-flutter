@@ -131,6 +131,7 @@ class ErrorResponse extends DioException {
                   : jsonValue)
               as Map<String, dynamic>?;
       if (errorJson != null && errorJson.isNotEmpty) {
+        // ✅ Case 1: { "data": { "message": "..." } }
         if (errorJson.containsKey('data') && errorJson['data'] != null) {
           final Map<String, dynamic> messageJson =
               errorJson['data'] as Map<String, dynamic>;
@@ -139,10 +140,30 @@ class ErrorResponse extends DioException {
               messageJson['message'] is String) {
             return messageJson['message'] as String?;
           }
-        } else if (errorJson.containsKey('error') &&
+        }
+        // ✅ Case 2: { "error": "..." }
+        else if (errorJson.containsKey('error') &&
             errorJson['error'] != null &&
             errorJson['error'] is String) {
           return errorJson['error'] as String?;
+        }
+        // ✅ Case 3: { "message": "..." }
+        else if (errorJson.containsKey('message') &&
+            errorJson['message'] != null &&
+            errorJson['message'] is String) {
+          return errorJson['message'] as String?;
+        }
+        // ✅ Case 4: { "errors": { "field": ["..."] } }
+        else if (errorJson.containsKey('errors') &&
+            errorJson['errors'] is Map<String, dynamic>) {
+          final Map<String, dynamic> errors =
+              errorJson['errors'] as Map<String, dynamic>;
+          if (errors.isNotEmpty) {
+            final firstError = errors.values.first;
+            if (firstError is List && firstError.isNotEmpty) {
+              return firstError.first.toString();
+            }
+          }
         }
       }
     }
