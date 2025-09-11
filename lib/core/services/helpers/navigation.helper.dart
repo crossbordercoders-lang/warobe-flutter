@@ -97,6 +97,10 @@ class NavigationHelper {
     context.router.root.push(MyOutfitRoute(closet: closet));
   }
 
+  static void navigateToMyItems(BuildContext context, Closet closet) {
+    context.router.root.push(MyItemsRoute(closet: closet));
+  }
+
   static void navigateToCreateCloset(BuildContext context) {
     context.router.root.push(CreateClosetRoute());
   }

@@ -27,6 +27,7 @@ import 'package:wardrobe_flutter/ui/screens/root/exp.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/warobe/items.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/warobe/wardrobe.screen.dart';
 
 part 'app.router.gr.dart';
@@ -69,5 +70,6 @@ class AppRouter extends RootStackRouter {
     AdaptiveRoute(page: MyOutfitRoute.page, path: '/my-outfits'),
     AdaptiveRoute(page: ItemDetailRoute.page, path: '/item-detail'),
     AdaptiveRoute(page: CreateClosetRoute.page, path: '/create-closet'),
+    AdaptiveRoute(page: MyItemsRoute.page, path: '/my-items'),
   ];
 }

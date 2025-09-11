@@ -270,39 +270,41 @@ class _Closet extends StatelessWidget {
                     ),
                   },
 
-                  const SizedBox(height: 20),
+                  if (model.closet.outfits?.isNotEmpty == true)
+                    const SizedBox(height: 20),
 
                   // 🔹 Generate Outfit Button
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () => model.showCreateOutfitDialog(context),
-                        style: ElevatedButton.styleFrom(
-                          elevation: 0,
-                          padding: EdgeInsets.zero,
-                          fixedSize: Size(
-                            MediaQuery.of(context).size.width,
-                            48, // 🔹 fixed height
+                  if (model.closet.outfits?.isNotEmpty == true)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () => model.navigateToMyOutfits(context),
+                          style: ElevatedButton.styleFrom(
+                            elevation: 0,
+                            padding: EdgeInsets.zero,
+                            fixedSize: Size(
+                              MediaQuery.of(context).size.width,
+                              48, // 🔹 fixed height
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            backgroundColor: Color(0xFFF5C587),
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          backgroundColor: Color(0xFFF5C587),
-                        ),
-                        child: const Text(
-                          "Generate Outfit",
-                          style: TextStyle(
-                            fontFamily: "PlaywriteUSModern",
-                            fontSize: 16,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                          child: const Text(
+                            "Add Outfits",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                   const SizedBox(height: 24),
 
                   // 🔹 Items Grid
@@ -372,6 +374,42 @@ class _Closet extends StatelessWidget {
                     SizedBox(height: 16),
                     EmptyItemsWidget(onAddOutfit: () {}),
                   },
+
+                  if (model.closet.items?.isNotEmpty == true)
+                    const SizedBox(height: 8),
+
+                  // 🔹 Generate Outfit Button
+                  if (model.closet.items?.isNotEmpty == true)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () => model.navigateToMyItems(context),
+                          style: ElevatedButton.styleFrom(
+                            elevation: 0,
+                            padding: EdgeInsets.zero,
+                            fixedSize: Size(
+                              MediaQuery.of(context).size.width,
+                              48, // 🔹 fixed height
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            backgroundColor: Color(0xFFF5C587),
+                          ),
+                          child: const Text(
+                            "Add Items",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
 
                   SizedBox(height: 24),
                 ],

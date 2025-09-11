@@ -50,120 +50,136 @@ class _AddItem extends StatelessWidget {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              DashedCircleImagePicker(
-                onTap: () => model.showImagePickerOptions(context),
-                image: model.imageFilePath,
-                url: model.wardrobe?.images?.original,
+        child: Stack(
+          fit: StackFit.expand,
+
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/bg_white.png',
+                fit: BoxFit.cover,
+                opacity: AlwaysStoppedAnimation(0.4),
               ),
+            ),
 
-              const SizedBox(height: 24),
+            SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  DashedCircleImagePicker(
+                    onTap: () => model.showImagePickerOptions(context),
+                    image: model.imageFilePath,
+                    url: model.wardrobe?.images?.original,
+                  ),
 
-              /// Form
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 20,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 6,
-                      offset: const Offset(0, 3),
+                  const SizedBox(height: 24),
+
+                  /// Form
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 20,
                     ),
-                  ],
-                ),
-                child: Form(
-                  key: model.formKey,
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        label: "Item Name",
-                        hint: "e.a. Blue Denim Jacket",
-                        controller: model.textEditingController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Item name should not be blank';
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.transparent,
+                          blurRadius: 6,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Form(
+                      key: model.formKey,
+                      child: Column(
+                        children: [
+                          CustomTextField(
+                            label: "Item Name",
+                            hint: "e.a. Blue Denim Jacket",
+                            controller: model.textEditingController,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Item name should not be blank';
+                              }
+                              return null;
+                            },
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          _buildDropdown(
+                            'Category',
+                            'Choose category',
+                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                            placeholder: "Choose category *",
+                            items: model.categories,
+                            value: model.category,
+                            onChanged: (value) {
+                              model.updateCategory(value);
+                            },
+                          ),
+
+                          const SizedBox(height: 16),
+
+                          _buildSelectChipMultiple(
+                            'Wardrobes',
+                            'Choose wardrobes',
+                            context,
+                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                            items: model.closets,
+                            values: model.selectedClosets,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  /// Buttons
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color(0xFFF5C587),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(25),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 14,
+                          ),
+                        ),
+                        onPressed: () {
+                          if (model.wardrobe == null) {
+                            model.submitAllItems(context);
+                          } else {
+                            model.updateAllItems(context);
                           }
-                          return null;
                         },
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      _buildDropdown(
-                        'Category',
-                        'Choose category',
-                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                        placeholder: "Choose category *",
-                        items: model.categories,
-                        value: model.category,
-                        onChanged: (value) {
-                          model.updateCategory(value);
-                        },
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      _buildSelectChipMultiple(
-                        'Wardrobes',
-                        'Choose wardrobes',
-                        context,
-                        borderRadius: BorderRadius.all(Radius.circular(0)),
-                        items: model.closets,
-                        values: model.selectedClosets,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              /// Buttons
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFFF5C587),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 14,
-                      ),
-                    ),
-                    onPressed: () {
-                      if (model.wardrobe == null) {
-                        model.submitAllItems(context);
-                      } else {
-                        model.updateAllItems(context);
-                      }
-                    },
-                    child: Text(
-                      model.wardrobe != null ? "Update" : "Save to Wardrobe",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: "PlaywriteUSModern",
+                        child: Text(
+                          model.wardrobe != null
+                              ? "Update"
+                              : "Save to Wardrobe",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: "PlaywriteUSModern",
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

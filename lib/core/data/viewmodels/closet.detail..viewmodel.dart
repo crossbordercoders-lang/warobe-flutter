@@ -177,6 +177,10 @@ class ClosetDetailViewModel extends BlockableViewModel {
     NavigationHelper.navigateToMyOutfits(context, closet);
   }
 
+  void navigateToMyItems(BuildContext context) {
+    NavigationHelper.navigateToMyItems(context, closet);
+  }
+
   void initEventBus(BuildContext context) {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
       if (event is ClosetUpdateEvent) {

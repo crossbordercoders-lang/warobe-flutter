@@ -301,6 +301,52 @@ class MyCreditsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MyItemsScreen]
+class MyItemsRoute extends PageRouteInfo<MyItemsRouteArgs> {
+  MyItemsRoute({Key? key, Closet? closet, List<PageRouteInfo>? children})
+    : super(
+        MyItemsRoute.name,
+        args: MyItemsRouteArgs(key: key, closet: closet),
+        initialChildren: children,
+      );
+
+  static const String name = 'MyItemsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<MyItemsRouteArgs>(
+        orElse: () => const MyItemsRouteArgs(),
+      );
+      return MyItemsScreen(key: args.key, closet: args.closet);
+    },
+  );
+}
+
+class MyItemsRouteArgs {
+  const MyItemsRouteArgs({this.key, this.closet});
+
+  final Key? key;
+
+  final Closet? closet;
+
+  @override
+  String toString() {
+    return 'MyItemsRouteArgs{key: $key, closet: $closet}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! MyItemsRouteArgs) return false;
+    return key == other.key && closet == other.closet;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ closet.hashCode;
+}
+
+/// generated route for
 /// [MyOutfitScreen]
 class MyOutfitRoute extends PageRouteInfo<MyOutfitRouteArgs> {
   MyOutfitRoute({Key? key, Closet? closet, List<PageRouteInfo>? children})

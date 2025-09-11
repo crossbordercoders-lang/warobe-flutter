@@ -221,7 +221,7 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> getItems(
-    int categoryId, {
+    int? categoryId, {
     int page = 1,
     int perPage = 15,
   }) async {
@@ -231,6 +231,7 @@ class _AddItemEndpoint implements AddItemEndpoint {
       r'page': page,
       r'per_page': perPage,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;

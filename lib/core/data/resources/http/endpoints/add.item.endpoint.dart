@@ -75,7 +75,7 @@ abstract class AddItemEndpoint {
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> getItems(
-    @Query('category_id') int categoryId, {
+    @Query('category_id') int? categoryId, {
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 15,
   });

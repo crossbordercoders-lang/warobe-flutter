@@ -60,7 +60,7 @@ class _Outfit extends StatelessWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async => model.getOutfits(context),
-        child: model.loading
+        child: (model.loading && model.outfits.isEmpty)
             ? Center(child: CircularProgressIndicator())
             : model.isEmptyOutfits
             ? EmptyOutfitWidget(
