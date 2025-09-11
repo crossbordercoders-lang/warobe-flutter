@@ -117,7 +117,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   child: ElevatedButton(
                     onPressed: () => onDonePress(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFFF5C587),
+                      backgroundColor: Color(0xFFFDBA74),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),

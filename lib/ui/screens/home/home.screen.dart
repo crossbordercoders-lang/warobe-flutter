@@ -333,7 +333,7 @@ class Home extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
-                          backgroundColor: Color(0xFFF5C587),
+                          backgroundColor: Color(0xFFFDBA74),
                         ),
                         icon: Icon(
                           MdiIcons.creationOutline,

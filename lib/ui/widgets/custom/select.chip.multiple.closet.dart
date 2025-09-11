@@ -57,7 +57,7 @@ class SelectChipMultiple extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                selectedColor: const Color(0xFFF5C587),
+                selectedColor: const Color(0xFFFDBA74),
                 onSelected: (bool value) {
                   if (value) {
                     addChipItem.call(item.id);

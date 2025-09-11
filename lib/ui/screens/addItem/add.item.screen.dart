@@ -82,11 +82,11 @@ class _AddItem extends StatelessWidget {
                       vertical: 20,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.transparent,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.transparent,
+                          color: Colors.black12,
                           blurRadius: 6,
                           offset: const Offset(0, 3),
                         ),
@@ -146,7 +146,7 @@ class _AddItem extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xFFF5C587),
+                          backgroundColor: Color(0xFFFDBA74),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(25),
                           ),
@@ -307,7 +307,7 @@ class _AddItem extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                selectedColor: Color(0xFFF5C587),
+                selectedColor: Color(0xFFFDBA74),
                 onSelected: (bool value) {
                   if (value == true) {
                     model.add(wardrobe);

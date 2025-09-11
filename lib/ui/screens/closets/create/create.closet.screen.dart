@@ -120,7 +120,7 @@ class _CreateCloset extends StatelessWidget {
                           model.createCloset(context);
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFF5C587),
+                          backgroundColor: const Color(0xFFFDBA74),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24),

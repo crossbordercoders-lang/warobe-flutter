@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/item.list.viewmodel.dart';
 
@@ -51,8 +52,8 @@ class _Outfit extends StatelessWidget {
               onPressed: () => model.toggleSelectAll(),
               icon: Icon(
                 model.selectedItems.length == model.items.length
-                    ? Icons.deselect
-                    : Icons.select_all,
+                    ? MdiIcons.selectOff
+                    : MdiIcons.selectAll,
               ),
               padding: EdgeInsets.symmetric(horizontal: 16),
             ),
@@ -186,7 +187,7 @@ class _Outfit extends StatelessWidget {
               onPressed: () => model.addToCloset(context),
               icon: const Icon(Icons.check),
               label: const Text("Add to Closet"),
-              backgroundColor: Color(0xFFF5C587),
+              backgroundColor: Color(0xFFFDBA74),
             )
           : null,
     );
@@ -253,7 +254,7 @@ class EmptyOutfitWidget extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  backgroundColor: Color(0xFFF5C587),
+                  backgroundColor: Color(0xFFFDBA74),
                 ),
               ),
             ],

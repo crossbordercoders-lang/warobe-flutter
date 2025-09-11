@@ -176,7 +176,7 @@ class _Category extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? const Color(0xFFF5C587) // filled background
+                    ? const Color(0xFFFDBA74) // filled background
                     : Colors.transparent, // no fill
                 borderRadius: BorderRadius.circular(30), // pill shape
                 border: isSelected
@@ -253,11 +253,11 @@ class _CentralDisplayArea extends StatelessWidget {
                   width: centerSize,
                   height: centerSize,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFF5C587),
+                    color: Color(0xFFFDBA74),
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Color(0xFFF5C587),
+                        color: Color(0xFFFDBA74),
                         blurRadius: 20,
                         spreadRadius: 5,
                       ),

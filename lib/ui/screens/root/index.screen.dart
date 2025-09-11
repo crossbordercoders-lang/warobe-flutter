@@ -44,7 +44,7 @@ class RootScreenBody extends StatelessWidget {
               tabs: [
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF5C587),
+                  selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 0,
                   title: 'Home',
                   icon: Icon(
@@ -58,7 +58,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 0
-                        ? const Color(0xFFF5C587)
+                        ? const Color(0xFFFDBA74)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -66,7 +66,7 @@ class RootScreenBody extends StatelessWidget {
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF5C587),
+                  selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 1,
                   title: 'Closet',
                   icon: Icon(
@@ -79,7 +79,7 @@ class RootScreenBody extends StatelessWidget {
                   onTap: () => tabsRouter.setActiveIndex(1),
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
-                    backgroundColor: const Color(0xFFF5C587),
+                    backgroundColor: const Color(0xFFFDBA74),
                     onTap: () {
                       model.showCreateOutfitDialog(context);
                     },
@@ -87,7 +87,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 1
-                        ? const Color(0xFFF5C587)
+                        ? const Color(0xFFFDBA74)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -95,7 +95,7 @@ class RootScreenBody extends StatelessWidget {
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF5C587),
+                  selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 2,
                   title: 'Items',
                   icon: Icon(
@@ -108,7 +108,7 @@ class RootScreenBody extends StatelessWidget {
                   onTap: () => tabsRouter.setActiveIndex(2),
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
-                    backgroundColor: const Color(0xFFF5C587),
+                    backgroundColor: const Color(0xFFFDBA74),
                     onTap: () {
                       model.showCreateOutfitDialog(context);
                     },
@@ -116,7 +116,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 20
-                        ? const Color(0xFFF5C587)
+                        ? const Color(0xFFFDBA74)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens
@@ -124,7 +124,7 @@ class RootScreenBody extends StatelessWidget {
                 ),
                 FloatyTab(
                   margin: EdgeInsets.zero,
-                  selectedColor: const Color(0xFFF5C587),
+                  selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 3,
                   title: 'Account',
                   icon: Icon(
@@ -138,7 +138,7 @@ class RootScreenBody extends StatelessWidget {
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 3
-                        ? const Color(0xFFF5C587)
+                        ? const Color(0xFFFDBA74)
                         : Colors.black,
                     fontFamily: "PlaywriteUSModern",
                     fontSize: isSmall ? 7.5 : 9, // smaller on narrow screens

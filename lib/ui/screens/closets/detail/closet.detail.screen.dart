@@ -291,7 +291,7 @@ class _Closet extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
-                            backgroundColor: Color(0xFFF5C587),
+                            backgroundColor: Color(0xFFFDBA74),
                           ),
                           child: const Text(
                             "Add Outfits",
@@ -396,7 +396,7 @@ class _Closet extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30),
                             ),
-                            backgroundColor: Color(0xFFF5C587),
+                            backgroundColor: Color(0xFFFDBA74),
                           ),
                           child: const Text(
                             "Add Items",
@@ -492,7 +492,7 @@ class EmptyClosetWidget extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  backgroundColor: Color(0xFFF5C587),
+                  backgroundColor: Color(0xFFFDBA74),
                 ),
               ),
             ],
@@ -576,7 +576,7 @@ class EmptyItemsWidget extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  backgroundColor: Color(0xFFF5C587),
+                  backgroundColor: Color(0xFFFDBA74),
                 ),
               ),
             ],
