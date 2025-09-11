@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.list.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
 class MyOutfitScreen extends StatelessWidget {
@@ -62,7 +63,7 @@ class _Outfit extends StatelessWidget {
       body: RefreshIndicator(
         onRefresh: () async => model.getOutfits(context),
         child: (model.loading && model.outfits.isEmpty)
-            ? Center(child: CircularProgressIndicator())
+            ? Center(child: Loader())
             : model.isEmptyOutfits
             ? EmptyOutfitWidget(
                 onAddOutfit: () => model.showCreateOutfitDialog(context),

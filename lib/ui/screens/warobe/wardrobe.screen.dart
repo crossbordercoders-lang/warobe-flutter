@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/wardrobe.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
 class WardrobeScreen extends StatelessWidget {
@@ -53,9 +54,9 @@ class _WardrobeState extends State<_Wardrobe>
     final hasCategories = model.categories.isNotEmpty;
 
     if (!hasCategories) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: Colors.white,
-        body: Center(child: CircularProgressIndicator()),
+        body: Center(child: Loader()),
       );
     }
 
@@ -179,7 +180,7 @@ class _CategoryPageState extends State<CategoryPage> {
     final hasMore = model.hasMore(widget.category);
 
     if (items.isEmpty && loading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: Loader());
     }
 
     if (items.isEmpty && !loading) {
@@ -204,7 +205,7 @@ class _CategoryPageState extends State<CategoryPage> {
             // Footer loader (shows while loading or when more pages exist)
             return const Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(child: Loader()),
             );
           }
 

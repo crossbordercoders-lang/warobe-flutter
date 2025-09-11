@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closets.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
 class MyClosetsScreen extends StatelessWidget {
@@ -59,7 +60,7 @@ class _Closets extends StatelessWidget {
           model.getMyClosets(context);
         },
         child: model.loading
-            ? Center(child: CircularProgressIndicator())
+            ? Center(child: Loader())
             : ListView.separated(
                 padding: EdgeInsets.only(
                   left: 16.0,

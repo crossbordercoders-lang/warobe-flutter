@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.detail..viewmodel.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
 class ClosetDetailScreen extends StatelessWidget {
@@ -65,7 +66,7 @@ class _Closet extends StatelessWidget {
         ],
       ),
       body: model.loading
-          ? Center(child: CircularProgressIndicator())
+          ? Center(child: Loader())
           : SingleChildScrollView(
               physics: BouncingScrollPhysics(),
               child: Column(
