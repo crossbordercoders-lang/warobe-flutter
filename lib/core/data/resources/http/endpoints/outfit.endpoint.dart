@@ -65,6 +65,7 @@ abstract class OutfitEndpoint {
   Future<DataResponse> getOutfits({
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 15,
+    @Query('include') String include = 'seasons,occasions,wardrobes',
   });
 
   /// get outfits

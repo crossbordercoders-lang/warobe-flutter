@@ -115,6 +115,7 @@ class OutfitListViewModel extends BlockableViewModel {
   void getOutfits(BuildContext context) async {
     totalPage = 1;
     currentPage = 1;
+    loading = true;
 
     toggleBlocking(block: true, notify: true);
     try {

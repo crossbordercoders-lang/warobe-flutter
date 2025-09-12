@@ -94,6 +94,7 @@ class ItemListViewModel extends BlockableViewModel {
   Future<void> getItems(BuildContext context) async {
     totalPage = 1;
     currentPage = 1;
+    loading = true;
     toggleBlocking(block: true, notify: true);
     try {
       items.clear();

@@ -253,6 +253,7 @@ class _Closet extends StatelessWidget {
                                                   ) => Image.asset(
                                                     'assets/images/placeholder.png',
                                                     fit: BoxFit.cover,
+                                                    height: double.infinity,
                                                   ),
                                             ),
                                           ),

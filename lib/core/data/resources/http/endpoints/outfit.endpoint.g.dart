@@ -193,11 +193,16 @@ class _OutfitEndpoint implements OutfitEndpoint {
   }
 
   @override
-  Future<DataResponse> getOutfits({int page = 1, int perPage = 15}) async {
+  Future<DataResponse> getOutfits({
+    int page = 1,
+    int perPage = 15,
+    String include = 'seasons,occasions,wardrobes',
+  }) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{
       r'page': page,
       r'per_page': perPage,
+      r'include': include,
     };
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);

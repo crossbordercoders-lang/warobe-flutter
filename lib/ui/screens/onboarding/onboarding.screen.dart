@@ -236,9 +236,8 @@ final List<OnboardingData> onboardingItems = [
   ),
   OnboardingData(
     imagePath: "assets/onboarding/onboard-1.png",
-    title: "Organize Your Style",
-    description:
-        "Keep track of your clothing and discover new outfit combinations.",
+    title: "Organize Your Closets",
+    description: "Create and manage your virtual closets with ease.",
     buttonTitle: "Get Started",
     titleColor: Color(0xFF333333),
     descriptionColor: Color(0xFF6B7280),

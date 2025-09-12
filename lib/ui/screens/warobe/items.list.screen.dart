@@ -75,7 +75,12 @@ class _Outfit extends StatelessWidget {
                 )
               : GridView.builder(
                   controller: model.scrollController,
-                  padding: EdgeInsets.all(16.0),
+                  padding: EdgeInsets.only(
+                    left: 16.0,
+                    top: 16.0,
+                    right: 16.0,
+                    bottom: 80.0,
+                  ),
                   physics: const BouncingScrollPhysics(),
                   itemCount: model.items.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -196,8 +201,14 @@ class _Outfit extends StatelessWidget {
           model.closet != null && model.selectedItems.isNotEmpty
           ? FloatingActionButton.extended(
               onPressed: () => model.addToCloset(context),
-              icon: const Icon(Icons.check),
-              label: const Text("Add to Closet"),
+              icon: const Icon(Icons.check, color: Colors.white),
+              label: const Text(
+                "Add to Closet",
+                style: TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  color: Colors.white,
+                ),
+              ),
               backgroundColor: Color(0xFFFDBA74),
             )
           : null,
