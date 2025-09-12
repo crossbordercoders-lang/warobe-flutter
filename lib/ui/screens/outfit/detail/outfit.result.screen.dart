@@ -171,6 +171,7 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                               horizontal: 16,
                               vertical: 16,
                             ),
+                            elevation: 3,
                           ),
                           icon: Icon(
                             MdiIcons.heartBroken,
@@ -202,6 +203,7 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                               horizontal: 24,
                               vertical: 16,
                             ),
+                            elevation: 3,
                           ),
                           icon: Icon(MdiIcons.heart, color: Colors.black87),
                           label: const Text(
@@ -428,7 +430,7 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              elevation: 1,
+                              elevation: 3,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 24,
                                 vertical: 14,

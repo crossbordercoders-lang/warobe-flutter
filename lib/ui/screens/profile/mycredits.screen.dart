@@ -81,7 +81,7 @@ class MyCreditsScreen extends StatelessWidget {
                         vertical: 14,
                         horizontal: 32,
                       ),
-                      elevation: 0,
+                      elevation: 3,
                     ),
                     child: const Text(
                       "Top Up Credits",

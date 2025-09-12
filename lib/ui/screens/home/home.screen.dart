@@ -320,7 +320,7 @@ class Home extends StatelessWidget {
                           model.showCreateOutfitDialog(context);
                         },
                         style: ElevatedButton.styleFrom(
-                          elevation: 0,
+                          elevation: 3,
                           padding: EdgeInsets.zero,
                           fixedSize: Size(
                             MediaQuery.of(context).size.width,

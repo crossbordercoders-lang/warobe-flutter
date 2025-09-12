@@ -134,7 +134,7 @@ class _OutfitDetail extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    elevation: 0,
+                    elevation: 3,
                   ),
                   onPressed: () => model.likeOutfit(context),
                   child: const Text(

@@ -129,7 +129,7 @@ class _Profile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    elevation: 0,
+                    elevation: 3,
                   ),
                   child: const Text(
                     "Logout",

@@ -101,7 +101,7 @@ class ItemDetailScreen extends StatelessWidget {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    elevation: 0,
+                    elevation: 3,
                   ),
                   onPressed: () {},
                   child: const Text(

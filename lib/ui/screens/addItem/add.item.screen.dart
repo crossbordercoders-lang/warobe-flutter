@@ -63,10 +63,7 @@ class _AddItem extends StatelessWidget {
             ),
 
             SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 16,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -116,9 +113,7 @@ class _AddItem extends StatelessWidget {
                           _buildDropdown(
                             'Category',
                             'Choose category',
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(0),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(0)),
                             placeholder: "Choose category *",
                             items: model.categories,
                             value: model.category,
@@ -133,9 +128,7 @@ class _AddItem extends StatelessWidget {
                             'Wardrobes',
                             'Choose wardrobes',
                             context,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(0),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(0)),
                             items: model.closets,
                             values: model.selectedClosets,
                           ),
@@ -161,6 +154,7 @@ class _AddItem extends StatelessWidget {
                             horizontal: 24,
                             vertical: 14,
                           ),
+                          elevation: 3,
                         ),
                         onPressed: () {
                           if (model.wardrobe == null) {

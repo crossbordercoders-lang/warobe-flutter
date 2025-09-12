@@ -108,9 +108,8 @@ class _Outfit extends StatelessWidget {
                               children: [
                                 Container(
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                      12,
-                                    ), // Rounded corners
+                                    borderRadius: BorderRadius.circular(12),
+                                    // Rounded corners
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black.withValues(
@@ -267,6 +266,7 @@ class EmptyOutfitWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   backgroundColor: Color(0xFFFDBA74),
+                  elevation: 3,
                 ),
               ),
             ],

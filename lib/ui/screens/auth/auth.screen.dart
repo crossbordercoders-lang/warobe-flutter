@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/auth.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/ui/screens/auth/sub/login.widget.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
@@ -45,39 +46,7 @@ class _LoginBody extends StatelessWidget {
                   // ✅ Centers content vertically
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const SizedBox(height: 16),
-
-                    // Welcome Back Title
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: RichText(
-                        text: const TextSpan(
-                          style: TextStyle(
-                            fontFamily: "PlaywriteUSTrad",
-                            fontSize: 36,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
-                          ),
-                          children: [TextSpan(text: "Welcome Back 👋")],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: const Text(
-                        "Login to continue your style journey.",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontSize: 18,
-                          color: Colors.black54,
-                        ),
-                      ),
-                    ),
+                    LoginWidget(),
 
                     const SizedBox(height: 24),
 

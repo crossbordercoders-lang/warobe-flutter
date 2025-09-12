@@ -328,7 +328,7 @@ class _Closet extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => model.navigateToMyOutfits(context),
                             style: ElevatedButton.styleFrom(
-                              elevation: 0,
+                              elevation: 3,
                               padding: EdgeInsets.zero,
                               fixedSize: Size(
                                 MediaQuery.of(context).size.width,
@@ -469,7 +469,7 @@ class _Closet extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => model.navigateToMyItems(context),
                             style: ElevatedButton.styleFrom(
-                              elevation: 0,
+                              elevation: 3,
                               padding: EdgeInsets.zero,
                               fixedSize: Size(
                                 MediaQuery.of(context).size.width,
@@ -576,6 +576,7 @@ class EmptyClosetWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   backgroundColor: Color(0xFFFDBA74),
+                  elevation: 3,
                 ),
               ),
             ],
@@ -660,6 +661,7 @@ class EmptyItemsWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   backgroundColor: Color(0xFFFDBA74),
+                  elevation: 3,
                 ),
               ),
             ],

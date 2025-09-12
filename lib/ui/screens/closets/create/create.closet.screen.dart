@@ -125,6 +125,7 @@ class _CreateCloset extends StatelessWidget {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24),
                           ),
+                          elevation: 3,
                         ),
                         child: const Text(
                           "Create",

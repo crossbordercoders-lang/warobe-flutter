@@ -25,26 +25,26 @@ class _WardrobeSplashState extends State<WardrobeSplash>
 
     leftDoorController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(seconds: 1),
     );
 
     rightDoorController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(seconds: 1),
     );
 
     textController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 250),
     );
 
     // Start animation sequence after 2s
-    Timer(const Duration(seconds: 2), () {
+    Timer(const Duration(seconds: 1), () {
       leftDoorController.forward();
       rightDoorController.forward();
 
       // Show text after doors open
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(const Duration(seconds: 1), () {
         textController.forward();
       });
     });

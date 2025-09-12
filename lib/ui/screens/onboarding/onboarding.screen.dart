@@ -125,6 +125,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         horizontal: 20,
                         vertical: 12,
                       ),
+                      elevation: 3,
                     ),
                     child: Text(
                       item.buttonTitle,

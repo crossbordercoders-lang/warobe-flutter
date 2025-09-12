@@ -310,6 +310,7 @@ class _Signup extends StatelessWidget {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
+                                elevation: 3,
                               ),
                               child: const Text(
                                 "Sign Up",

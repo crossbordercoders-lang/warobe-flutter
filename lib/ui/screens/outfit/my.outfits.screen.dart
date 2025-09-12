@@ -261,6 +261,7 @@ class EmptyOutfitWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   backgroundColor: Color(0xFFFDBA74),
+                  elevation: 3,
                 ),
               ),
             ],
