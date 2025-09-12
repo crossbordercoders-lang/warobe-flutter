@@ -306,19 +306,19 @@ class _Signup extends StatelessWidget {
                               onPressed: () => model.handleSignUp(context),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFFDBA74),
-                                minimumSize: const Size.fromHeight(50),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(30),
+                                  borderRadius: BorderRadius.circular(24),
                                 ),
+                                minimumSize: const Size.fromHeight(48),
                                 elevation: 3,
                               ),
                               child: const Text(
                                 "Sign Up",
                                 style: TextStyle(
-                                  color: Colors.white,
                                   fontSize: 16,
                                   fontFamily: "PlaywriteUSModern",
                                   fontWeight: FontWeight.bold,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),

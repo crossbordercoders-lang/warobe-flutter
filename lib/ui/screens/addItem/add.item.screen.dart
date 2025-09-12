@@ -148,12 +148,9 @@ class _AddItem extends StatelessWidget {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Color(0xFFFDBA74),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.circular(24),
                           ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 14,
-                          ),
+                          minimumSize: Size.fromRadius(24),
                           elevation: 3,
                         ),
                         onPressed: () {
@@ -169,7 +166,7 @@ class _AddItem extends StatelessWidget {
                               : "Save to Wardrobe",
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                             fontFamily: "PlaywriteUSModern",
                           ),

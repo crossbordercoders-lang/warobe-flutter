@@ -205,6 +205,14 @@ class _Outfit extends StatelessWidget {
                 ),
               ),
               backgroundColor: Color(0xFFFDBA74),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
+              extendedPadding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 12,
+              ),
+              elevation: 3,
             )
           : null,
     );
@@ -261,16 +269,19 @@ class EmptyOutfitWidget extends StatelessWidget {
               // Button
               ElevatedButton.icon(
                 onPressed: onAddOutfit,
-                icon: const Icon(Icons.add),
-                label: const Text("Generate Outfit"),
+                icon: const Icon(Icons.add, color: Colors.white),
+                label: const Text(
+                  "Generate Outfit",
+                  style: TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    color: Colors.white,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(24),
                   ),
+                  minimumSize: const Size.fromRadius(24),
                   backgroundColor: Color(0xFFFDBA74),
                   elevation: 3,
                 ),

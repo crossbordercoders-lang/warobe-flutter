@@ -165,12 +165,9 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                             backgroundColor: const Color(0xFFE8EBF0),
                             foregroundColor: Colors.black87,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
+                              borderRadius: BorderRadius.circular(24),
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 16,
-                            ),
+                            minimumSize: Size.fromRadius(24),
                             elevation: 3,
                           ),
                           icon: Icon(
@@ -197,12 +194,9 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                             backgroundColor: const Color(0xFFF9D885),
                             foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(30),
+                              borderRadius: BorderRadius.circular(24),
                             ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 16,
-                            ),
+                            minimumSize: Size.fromRadius(24),
                             elevation: 3,
                           ),
                           icon: Icon(MdiIcons.heart, color: Colors.black87),

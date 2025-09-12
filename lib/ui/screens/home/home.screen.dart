@@ -321,13 +321,9 @@ class Home extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           elevation: 3,
-                          padding: EdgeInsets.zero,
-                          fixedSize: Size(
-                            MediaQuery.of(context).size.width,
-                            48, // 🔹 fixed height
-                          ),
+                          minimumSize: Size.fromRadius(24),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30),
+                            borderRadius: BorderRadius.circular(24),
                           ),
                           backgroundColor: Color(0xFFFDBA74),
                         ),
@@ -341,7 +337,7 @@ class Home extends StatelessWidget {
                             fontFamily: "PlaywriteUSModern",
                             fontSize: 16,
                             color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),

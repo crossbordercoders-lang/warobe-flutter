@@ -130,10 +130,10 @@ class _OutfitDetail extends StatelessWidget {
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFDBA74),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
+                    minimumSize: Size.fromRadius(24),
                     elevation: 3,
                   ),
                   onPressed: () => model.likeOutfit(context),
@@ -142,7 +142,8 @@ class _OutfitDetail extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.white,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: "PlaywriteUSModern",
                     ),
                   ),
                 ),

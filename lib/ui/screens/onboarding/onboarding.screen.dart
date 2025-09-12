@@ -113,24 +113,20 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 /// Button
                 SizedBox(
                   width: double.infinity,
-                  height: 56,
                   child: ElevatedButton(
                     onPressed: () => onDonePress(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Color(0xFFFDBA74),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                        borderRadius: BorderRadius.circular(24),
                       ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
-                      ),
+                      minimumSize: Size.fromRadius(24),
                       elevation: 3,
                     ),
                     child: Text(
                       item.buttonTitle,
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 16,
                         fontFamily: 'PlaywriteUSModern',
                         fontWeight: FontWeight.bold,
                         color: Colors.white, // 👈 dynamic

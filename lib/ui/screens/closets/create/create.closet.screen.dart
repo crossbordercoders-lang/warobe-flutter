@@ -121,11 +121,11 @@ class _CreateCloset extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFDBA74),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24),
                           ),
                           elevation: 3,
+                          minimumSize: Size.fromRadius(24),
                         ),
                         child: const Text(
                           "Create",

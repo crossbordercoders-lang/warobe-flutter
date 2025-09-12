@@ -103,16 +103,14 @@ class _OTP extends StatelessWidget {
 
                 SizedBox(
                   width: double.infinity,
-                  height: 48,
                   child: ElevatedButton(
                     onPressed: () => model.onVerify(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(
-                        0xFFFDBA74,
-                      ), // peach-orange button
+                      backgroundColor: const Color(0xFFFDBA74),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
+                      minimumSize: Size.fromRadius(24),
                       elevation: 3,
                     ),
                     child: const Text(

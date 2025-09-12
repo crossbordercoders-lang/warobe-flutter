@@ -147,7 +147,13 @@ class MainViewModel extends BlockableViewModel {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context), // dismiss
-              child: const Text("Cancel"),
+              child: const Text(
+                "Cancel",
+                style: TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  color: Colors.black,
+                ),
+              ),
             ),
             ElevatedButton(
               onPressed: () {
@@ -156,7 +162,13 @@ class MainViewModel extends BlockableViewModel {
                   Navigator.pop(context, outfitName); // dismiss dialog
                 }
               },
-              child: const Text("Create"),
+              child: const Text(
+                "Create",
+                style: TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  color: Colors.black,
+                ),
+              ),
             ),
           ],
         );

@@ -126,9 +126,9 @@ class _Profile extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFF2B77A),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(24),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    minimumSize: Size.fromRadius(24),
                     elevation: 3,
                   ),
                   child: const Text(

@@ -187,28 +187,25 @@ class _LoginBody extends StatelessWidget {
                             const SizedBox(height: 8),
 
                             // Login Button
-                            SizedBox(
-                              width: double.infinity,
-                              height: 48,
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  model.handleLogin(context);
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFFDBA74),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(24),
-                                  ),
-                                  elevation: 3,
+                            ElevatedButton(
+                              onPressed: () {
+                                model.handleLogin(context);
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFFDBA74),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(24),
                                 ),
-                                child: const Text(
-                                  "Login",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontFamily: "PlaywriteUSModern",
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                                minimumSize: const Size.fromHeight(48),
+                                elevation: 3,
+                              ),
+                              child: const Text(
+                                "Login",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontFamily: "PlaywriteUSModern",
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),

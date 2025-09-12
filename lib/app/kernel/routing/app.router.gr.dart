@@ -155,22 +155,6 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [ItemDetailScreen]
-class ItemDetailRoute extends PageRouteInfo<void> {
-  const ItemDetailRoute({List<PageRouteInfo>? children})
-    : super(ItemDetailRoute.name, initialChildren: children);
-
-  static const String name = 'ItemDetailRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const ItemDetailScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [LandingScreen]
 class LandingRoute extends PageRouteInfo<void> {
   const LandingRoute({List<PageRouteInfo>? children})

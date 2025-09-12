@@ -329,16 +329,12 @@ class _Closet extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => model.navigateToMyOutfits(context),
                             style: ElevatedButton.styleFrom(
-                              elevation: 3,
-                              padding: EdgeInsets.zero,
-                              fixedSize: Size(
-                                MediaQuery.of(context).size.width,
-                                48, // 🔹 fixed height
-                              ),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                                borderRadius: BorderRadius.circular(24),
                               ),
+                              minimumSize: const Size.fromRadius(24),
                               backgroundColor: Color(0xFFFDBA74),
+                              elevation: 3,
                             ),
                             child: const Text(
                               "Add Outfits",
@@ -455,7 +451,9 @@ class _Closet extends StatelessWidget {
                       ),
                     } else ...{
                       SizedBox(height: 16),
-                      EmptyItemsWidget(onAddOutfit: () {}),
+                      EmptyItemsWidget(
+                        onAddOutfit: () => model.navigateToMyItems(context),
+                      ),
                     },
 
                     if (model.closet.items?.isNotEmpty == true)
@@ -470,16 +468,12 @@ class _Closet extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => model.navigateToMyItems(context),
                             style: ElevatedButton.styleFrom(
-                              elevation: 3,
-                              padding: EdgeInsets.zero,
-                              fixedSize: Size(
-                                MediaQuery.of(context).size.width,
-                                48, // 🔹 fixed height
-                              ),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(30),
+                                borderRadius: BorderRadius.circular(24),
                               ),
+                              minimumSize: const Size.fromRadius(24),
                               backgroundColor: Color(0xFFFDBA74),
+                              elevation: 3,
                             ),
                             child: const Text(
                               "Add Items",
@@ -567,15 +561,18 @@ class EmptyClosetWidget extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onAddOutfit,
                 icon: const Icon(Icons.add),
-                label: const Text("Add Outfit"),
+                label: const Text(
+                  "Add Outfit",
+                  style: TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    color: Colors.white,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(24),
                   ),
+                  minimumSize: const Size.fromRadius(24),
                   backgroundColor: Color(0xFFFDBA74),
                   elevation: 3,
                 ),
@@ -651,16 +648,19 @@ class EmptyItemsWidget extends StatelessWidget {
               // Button
               ElevatedButton.icon(
                 onPressed: onAddOutfit,
-                icon: const Icon(Icons.add),
-                label: const Text("Add Items"),
+                icon: const Icon(Icons.add, color: Colors.white),
+                label: const Text(
+                  "Add Items",
+                  style: TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    color: Colors.white,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(24),
                   ),
+                  minimumSize: const Size.fromRadius(24),
                   backgroundColor: Color(0xFFFDBA74),
                   elevation: 3,
                 ),

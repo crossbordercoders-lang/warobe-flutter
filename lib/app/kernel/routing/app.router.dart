@@ -6,7 +6,6 @@ import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/add.item.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/addItem/detail/item.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/create/create.closet.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/detail/closet.detail.screen.dart';
@@ -137,13 +136,6 @@ class AppRouter extends RootStackRouter {
       reverseDuration: Duration(microseconds: 300),
       page: MyOutfitRoute.page,
       path: '/my-outfits',
-    ),
-    CustomRoute(
-      transitionsBuilder: TransitionsBuilders.fadeIn,
-      duration: Duration(microseconds: 300),
-      reverseDuration: Duration(microseconds: 300),
-      page: ItemDetailRoute.page,
-      path: '/item-detail',
     ),
     CustomRoute(
       transitionsBuilder: TransitionsBuilders.fadeIn,

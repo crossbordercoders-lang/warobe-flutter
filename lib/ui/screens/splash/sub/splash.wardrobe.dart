@@ -60,8 +60,8 @@ class _WardrobeSplashState extends State<WardrobeSplash>
 
   @override
   Widget build(BuildContext context) {
-    const wardrobeWidth = 300.0;
-    const wardrobeHeight = 360.0;
+    final wardrobeWidth = MediaQuery.of(context).size.width;
+    final wardrobeHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
       backgroundColor: const Color(0xFFFFF7ED),
