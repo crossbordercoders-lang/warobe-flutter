@@ -565,7 +565,9 @@ class EmptyClosetWidget extends StatelessWidget {
                   "Add Outfit",
                   style: TextStyle(
                     fontFamily: "PlaywriteUSModern",
+                    fontSize: 16,
                     color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -653,7 +655,9 @@ class EmptyItemsWidget extends StatelessWidget {
                   "Add Items",
                   style: TextStyle(
                     fontFamily: "PlaywriteUSModern",
+                    fontSize: 16,
                     color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(

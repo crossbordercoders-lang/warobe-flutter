@@ -178,7 +178,8 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                             "tell us why",
                             style: TextStyle(
                               fontFamily: "PlaywriteUSModern",
-                              fontSize: 14,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
@@ -204,7 +205,8 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                             "Save",
                             style: TextStyle(
                               fontFamily: "PlaywriteUSModern",
-                              fontSize: 14,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),

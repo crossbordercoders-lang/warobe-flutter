@@ -279,7 +279,9 @@ class EmptyOutfitWidget extends StatelessWidget {
                   "Add new item",
                   style: TextStyle(
                     fontFamily: "PlaywriteUSModern",
+                    fontSize: 16,
                     color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
