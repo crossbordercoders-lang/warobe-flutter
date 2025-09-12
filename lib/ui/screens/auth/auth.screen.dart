@@ -58,11 +58,11 @@ class _LoginBody extends StatelessWidget {
                         vertical: 24,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Colors.transparent,
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
+                            color: Colors.transparent,
                             spreadRadius: 1.5,
                             blurRadius: 8,
                             offset: const Offset(0, 4),
