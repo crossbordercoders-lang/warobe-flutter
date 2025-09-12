@@ -1,10 +1,10 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
+import 'package:wardrobe_flutter/ui/screens/splash/sub/splash.wardrobe.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
@@ -33,11 +33,12 @@ class _LandingScreenState extends State<LandingScreen> {
       body: CustomPaint(
         painter: DotBackgroundPainter(),
         child: Center(
-          child: Lottie.asset(
-            'assets/lottie/fitting.json',
-            fit: BoxFit.contain,
-            repeat: true,
-          ),
+          // child: Lottie.asset(
+          //   'assets/lottie/fitting.json',
+          //   fit: BoxFit.contain,
+          //   repeat: true,
+          // ),
+          child: WardrobeSplash(),
         ),
       ),
     );

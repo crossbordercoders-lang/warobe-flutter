@@ -43,13 +43,13 @@ class _AppState extends State<App> {
             title: Application().parameters.appName!,
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
-              primaryColor: Color(0xFF0E6C93),
+              primaryColor: const Color(0xFF0E6C93),
               colorScheme: ColorScheme.fromSeed(
-                seedColor: Color(0xFF0E6C93),
-                primary: Color(0xFF0E6C93),
+                seedColor: const Color(0xFF0E6C93),
+                primary: const Color(0xFF0E6C93),
                 secondary: Colors.tealAccent,
               ),
-              appBarTheme: AppBarTheme(
+              appBarTheme: const AppBarTheme(
                 backgroundColor: Color(0xFF0E6C93),
                 titleTextStyle: TextStyle(
                   color: Colors.white,
@@ -58,13 +58,14 @@ class _AppState extends State<App> {
                 ),
                 iconTheme: IconThemeData(color: Colors.white),
               ),
-              buttonTheme: ButtonThemeData(
+              buttonTheme: const ButtonThemeData(
                 buttonColor: Color(0xFF0E6C93),
                 textTheme: ButtonTextTheme.primary,
               ),
             ),
             builder: EasyLoading.init(
               builder: (context, child) {
+                // 🔑 Force consistent text scaling across all devices
                 return MediaQuery(
                   data: MediaQuery.of(
                     context,
