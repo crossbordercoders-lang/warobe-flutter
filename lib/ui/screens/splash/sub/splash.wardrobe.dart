@@ -12,176 +12,174 @@ class WardrobeSplash extends StatefulWidget {
 
 class _WardrobeSplashState extends State<WardrobeSplash>
     with TickerProviderStateMixin {
-  bool doorsOpen = false;
-  bool showText = false;
+  late AnimationController _leftDoorController;
+  late AnimationController _rightDoorController;
+  late Animation<double> _leftDoorAnimation;
+  late Animation<double> _rightDoorAnimation;
 
-  late final AnimationController leftDoorController;
-  late final AnimationController rightDoorController;
-  late final AnimationController textController;
+  bool _showContent = false;
+  bool _showCTA = false;
 
   @override
   void initState() {
     super.initState();
 
-    leftDoorController = AnimationController(
+    _leftDoorController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
       vsync: this,
-      duration: const Duration(seconds: 1),
     );
 
-    rightDoorController = AnimationController(
+    _rightDoorController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
       vsync: this,
-      duration: const Duration(seconds: 1),
     );
 
-    textController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 250),
+    _leftDoorAnimation = Tween<double>(begin: 0, end: -120 * pi / 180).animate(
+      CurvedAnimation(parent: _leftDoorController, curve: Curves.easeInOut),
     );
 
-    // Start animation sequence after 2s
-    Timer(const Duration(seconds: 1), () {
-      leftDoorController.forward();
-      rightDoorController.forward();
+    _rightDoorAnimation = Tween<double>(begin: 0, end: 120 * pi / 180).animate(
+      CurvedAnimation(parent: _rightDoorController, curve: Curves.easeInOut),
+    );
 
-      // Show text after doors open
-      Future.delayed(const Duration(seconds: 1), () {
-        textController.forward();
-      });
+    // Sequence of animations like in the HTML
+    Timer(const Duration(milliseconds: 500), () {
+      _leftDoorController.forward();
+      _rightDoorController.forward();
+    });
+
+    Timer(const Duration(milliseconds: 1200), () {
+      setState(() => _showContent = true);
+    });
+
+    Timer(const Duration(milliseconds: 1700), () {
+      setState(() => _showCTA = true);
     });
   }
 
   @override
   void dispose() {
-    leftDoorController.dispose();
-    rightDoorController.dispose();
-    textController.dispose();
+    _leftDoorController.dispose();
+    _rightDoorController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final wardrobeWidth = MediaQuery.of(context).size.width;
-    final wardrobeHeight = MediaQuery.of(context).size.height;
-
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF7ED),
-      body: Center(
-        child: Container(
-          width: wardrobeWidth,
-          height: wardrobeHeight,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFEDD5),
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 12,
-                offset: Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Stack(
-            children: [
-              // Center Text + Tagline
-              Center(
-                child: FadeTransition(
-                  opacity: textController,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Text.rich(
-                        TextSpan(
-                          text: "wa",
+    return Center(
+      child: Container(
+        width: 320,
+        height: 550,
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFBF5),
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            // Content
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnimatedOpacity(
+                    opacity: _showContent ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 500),
+                    child: Column(
+                      children: const [
+                        Text(
+                          "waRobe",
                           style: TextStyle(
-                            fontFamily: "Playfair Display",
-                            fontSize: 40,
-                            fontWeight: FontWeight.w700,
-                            color: Color(0xFFF97316),
+                            fontSize: 48,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFEA580C),
+                            // orange-600
+                            fontFamily: 'Poppins',
                           ),
-                          children: [
-                            TextSpan(
-                              text: "R",
-                              style: TextStyle(
-                                fontFamily: "Poppins",
-                                fontStyle: FontStyle.italic,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            TextSpan(text: "obe"),
-                          ],
                         ),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        "Your closet, reimagined.",
-                        style: TextStyle(
-                          fontFamily: "Poppins",
-                          fontSize: 16,
-                          color: Color(0xFFFB923C),
+                        SizedBox(height: 8),
+                        Text(
+                          "Your AI Stylist & Closet.",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey,
+                            fontFamily: 'Poppins',
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
+            ), // CTA button
 
-              // Left Door
-              AnimatedBuilder(
-                animation: leftDoorController,
-                builder: (context, child) {
-                  final angle =
-                      -pi / 2.2 * leftDoorController.value; // rotate open
-                  return Transform(
-                    alignment: Alignment.centerLeft,
-                    transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.001)
-                      ..rotateY(angle),
-                    child: child,
-                  );
-                },
-                child: Container(
-                  width: wardrobeWidth / 2,
-                  height: wardrobeHeight,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFDBA74),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(24),
-                      bottomLeft: Radius.circular(24),
-                    ),
-                  ),
-                ),
-              ),
+            // Left door
+            AnimatedBuilder(
+              animation: _leftDoorAnimation,
+              builder: (context, child) {
+                return Transform(
+                  alignment: Alignment.centerLeft,
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.001)
+                    ..rotateY(_leftDoorAnimation.value),
+                  child: child,
+                );
+              },
+              child: _buildDoor(isLeft: true),
+            ),
 
-              // Right Door
-              AnimatedBuilder(
-                animation: rightDoorController,
-                builder: (context, child) {
-                  final angle =
-                      pi / 2.2 * rightDoorController.value; // rotate open
-                  return Align(
-                    alignment: Alignment.centerRight,
-                    child: Transform(
-                      alignment: Alignment.centerRight,
-                      transform: Matrix4.identity()
-                        ..setEntry(3, 2, 0.001)
-                        ..rotateY(angle),
-                      child: child,
-                    ),
-                  );
-                },
-                child: Container(
-                  width: wardrobeWidth / 2,
-                  height: wardrobeHeight,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFDBA74),
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(24),
-                      bottomRight: Radius.circular(24),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            // Right door
+            AnimatedBuilder(
+              animation: _rightDoorAnimation,
+              builder: (context, child) {
+                return Transform(
+                  alignment: Alignment.centerRight,
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.001)
+                    ..rotateY(_rightDoorAnimation.value),
+                  child: child,
+                );
+              },
+              child: _buildDoor(isLeft: false),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDoor({required bool isLeft}) {
+    return Align(
+      alignment: isLeft ? Alignment.centerLeft : Alignment.centerRight,
+      child: Container(
+        width: 160,
+        height: 550,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF97316),
+          border: Border.all(color: const Color(0xFFFDBA74), width: 8),
+          borderRadius: BorderRadius.only(
+            topLeft: isLeft ? const Radius.circular(9999) : Radius.zero,
+            bottomLeft: isLeft ? const Radius.circular(24) : Radius.zero,
+            topRight: !isLeft ? const Radius.circular(9999) : Radius.zero,
+            bottomRight: !isLeft ? const Radius.circular(24) : Radius.zero,
+          ),
+        ),
+        child: Align(
+          alignment: isLeft ? Alignment.centerRight : Alignment.centerLeft,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            width: 8,
+            height: 40,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFB923C),
+              borderRadius: BorderRadius.circular(9999),
+            ),
           ),
         ),
       ),
