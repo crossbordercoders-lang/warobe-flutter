@@ -4,6 +4,7 @@ import 'package:intro_slider/intro_slider.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
+import 'package:wardrobe_flutter/ui/screens/onboarding/sub/full.image.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/sub/outfit.generator.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/sub/wardrobe.open.close.screen.dart';
 
@@ -18,9 +19,7 @@ class OnBoardingScreen extends StatefulWidget {
 class _OnBoardingScreenState extends State<OnBoardingScreen> {
   late Function goToTab;
   final StorageInterface _localStorage = injector<StorageInterface>();
-
-  Color primaryColor = const Color(0xffffcc5c);
-  Color secondColor = const Color(0xff3da4ab);
+  int index = 0;
 
   void onDonePress(BuildContext context) async {
     await _localStorage.save('isTutorialVisited', true);
@@ -30,19 +29,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   void onTabChangeCompleted(int index) {
-    debugPrint("onTabChangeCompleted, index: $index");
-  }
-
-  Widget renderNextBtn() {
-    return Icon(Icons.navigate_next, color: primaryColor, size: 35.0);
-  }
-
-  Widget renderDoneBtn() {
-    return Icon(Icons.done, color: primaryColor);
-  }
-
-  Widget renderSkipBtn() {
-    return Icon(Icons.skip_next, color: primaryColor);
+    setState(() {
+      this.index = index;
+    });
   }
 
   List<Widget> generateListCustomTabs() {
@@ -57,6 +46,19 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               height: double.infinity,
               fit: BoxFit.cover,
             ),
+
+            FullImageScreen(
+              title: item.title,
+              description: item.description,
+              buttonTitle: item.buttonTitle,
+              descriptionColor: item.descriptionColor,
+              titleColor: item.titleColor,
+              onDonePress: () {
+                setState(() {
+                  this.index = 1;
+                });
+              },
+            ),
           } else if (index == 1) ...{
             Image.asset(
               'assets/images/bg.png',
@@ -64,7 +66,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               height: double.infinity,
               fit: BoxFit.cover,
             ),
-            OutfitGeneratorScreen(),
+            OutfitGeneratorScreen(
+              title: item.title,
+              description: item.description,
+              buttonTitle: item.buttonTitle,
+              descriptionColor: item.descriptionColor,
+              titleColor: item.titleColor,
+              onDonePress: () {
+                setState(() {
+                  this.index = 2;
+                });
+              },
+            ),
           } else ...{
             Image.asset(
               'assets/images/bg.png',
@@ -72,72 +85,17 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               height: double.infinity,
               fit: BoxFit.cover,
             ),
-            WardrobeOpenCloseScreen(),
-          },
-
-          /// Bottom content
-          Positioned(
-            bottom: 40,
-            left: 20,
-            right: 20,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                /// Title
-                Text(
-                  item.title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: item.titleColor,
-                    fontSize: 26.0,
-                    fontWeight: FontWeight.normal,
-                    fontFamily: 'PlaywriteUSTrad',
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                /// Description
-                Text(
-                  item.description,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: item.descriptionColor,
-                    fontFamily: 'PlaywriteUSModern',
-                    fontWeight: FontWeight.normal,
-                    fontSize: 18.0,
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                /// Button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => onDonePress(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xFFFDBA74),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      minimumSize: Size.fromRadius(24),
-                      elevation: 3,
-                    ),
-                    child: Text(
-                      item.buttonTitle,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontFamily: 'PlaywriteUSModern',
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white, // 👈 dynamic
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 35),
-              ],
+            WardrobeOpenCloseScreen(
+              title: item.title,
+              description: item.description,
+              buttonTitle: item.buttonTitle,
+              descriptionColor: item.descriptionColor,
+              titleColor: item.titleColor,
+              onDonePress: () {
+                onDonePress(context);
+              },
             ),
-          ),
+          },
         ],
       );
     });
@@ -173,14 +131,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
       // Indicator
       indicatorConfig: const IndicatorConfig(
-        colorIndicator: Color(0xffffcc5c),
-        sizeIndicator: 13.0,
+        colorIndicator: Color(0xFFFDBA74),
+        sizeIndicator: 8.0,
         typeIndicatorAnimation: TypeIndicatorAnimation.sizeTransition,
       ),
 
       // Custom tabs
       listCustomTabs: generateListCustomTabs(),
-      backgroundColorAllTabs: Colors.white,
+      backgroundColorAllTabs: Colors.transparent,
       refFuncGoToTab: (refFunc) {
         goToTab = refFunc;
       },
