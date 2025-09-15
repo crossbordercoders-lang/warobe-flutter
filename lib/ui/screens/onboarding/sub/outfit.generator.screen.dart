@@ -54,7 +54,12 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
     super.dispose();
   }
 
-  Widget _buildRotatingItem(double angle, String icon, double radius) {
+  Widget _buildRotatingItem(
+    double angle,
+    String icon,
+    double radius,
+    double screenWidth,
+  ) {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -64,8 +69,8 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
         return Transform.translate(offset: Offset(x, y), child: child);
       },
       child: Container(
-        width: 50,
-        height: 50,
+        width: screenWidth <= 360 ? 50 : 60,
+        height: screenWidth <= 360 ? 50 : 60,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.white,
@@ -98,8 +103,10 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
         final spacing = screenHeight * 0.05; // gap
         final textHeight = screenHeight * 0.43; // bottom
 
-        final circleSize = generatorHeight * 0.35;
-        final radius = generatorHeight * 0.35;
+        final isSmall = screenWidth <= 360;
+
+        final circleSize = generatorHeight * (isSmall ? 0.35 : 0.3);
+        final radius = generatorHeight * (isSmall ? 0.35 : 0.3);
 
         return Column(
           children: [
@@ -124,6 +131,7 @@ class _OutfitGeneratorScreenState extends State<OutfitGeneratorScreen>
                             angle,
                             outfitIcons[index],
                             radius,
+                            screenWidth,
                           );
                         }),
 

@@ -59,112 +59,91 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
         final screenHeight = constraints.maxHeight;
         final screenWidth = constraints.maxWidth;
 
-        // Split: 52% wardrobe, 43% text/button, 5% spacing
-        final wardrobeHeight = screenHeight * 0.63;
-        final textHeight = screenHeight * 0.37;
+        // Split: 60% wardrobe, 40% text/button,
+        final wardrobeHeight = screenHeight * 0.60;
+        final textHeight = screenHeight * 0.40;
         final wardrobeWidth = wardrobeHeight * 0.75;
+
+        print('$wardrobeHeight');
+        print('$textHeight');
+        print('$wardrobeWidth');
 
         return Column(
           children: [
             // 🔹 Wardrobe Animation (55%)
-            SizedBox(
+            Container(
+              margin: EdgeInsets.symmetric(horizontal: 16.0),
+              width: wardrobeWidth,
               height: wardrobeHeight,
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16.0),
-                  child: SizedBox(
-                    width: wardrobeWidth,
-                    height: wardrobeHeight,
-                    child: Stack(
-                      children: [
-                        // Inside background
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.asset(
-                            "assets/onboarding/on_boarding_3.png",
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            height: double.infinity,
-                          ),
-                        ),
-
-                        // Left Door
-                        AnimatedPositioned(
-                          duration: const Duration(milliseconds: 800),
-                          curve: Curves.easeInOut,
-                          left: doorsOpen ? -wardrobeWidth / 1.8 : 0,
-                          top: 0,
-                          child: Container(
-                            width: wardrobeWidth / 2,
-                            height: wardrobeHeight,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFEAE3DD),
-                              border: Border(
-                                right: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                top: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                left: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                bottom: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                              ),
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(12),
-                                bottomLeft: Radius.circular(12),
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        // Right Door
-                        AnimatedPositioned(
-                          duration: const Duration(milliseconds: 800),
-                          curve: Curves.easeInOut,
-                          right: doorsOpen ? -wardrobeWidth / 1.8 : 0,
-                          top: 0,
-                          child: Container(
-                            width: wardrobeWidth / 2,
-                            height: wardrobeHeight,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFEAE3DD),
-                              border: Border(
-                                left: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                top: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                right: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                                bottom: BorderSide(
-                                  color: Color(0xFFD1C4B7),
-                                  width: 2,
-                                ),
-                              ),
-                              borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(12),
-                                bottomRight: Radius.circular(12),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+              child: Stack(
+                children: [
+                  // Inside background
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      "assets/onboarding/on_boarding_3.png",
+                      fit: BoxFit.contain,
+                      width: double.infinity,
+                      height: double.infinity,
                     ),
                   ),
-                ),
+
+                  // Left Door
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeInOut,
+                    left: doorsOpen ? -wardrobeWidth / 1.8 : 0,
+                    top: 0,
+                    child: Container(
+                      width: wardrobeWidth / 2,
+                      height: wardrobeHeight,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFEAE3DD),
+                        border: Border(
+                          right: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          top: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          left: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          bottom: BorderSide(
+                            color: Color(0xFFD1C4B7),
+                            width: 2,
+                          ),
+                        ),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(12),
+                          bottomLeft: Radius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Right Door
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeInOut,
+                    right: doorsOpen ? -wardrobeWidth / 1.8 : 0,
+                    top: 0,
+                    child: Container(
+                      width: wardrobeWidth / 2,
+                      height: wardrobeHeight,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFEAE3DD),
+                        border: Border(
+                          left: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          top: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          right: BorderSide(color: Color(0xFFD1C4B7), width: 2),
+                          bottom: BorderSide(
+                            color: Color(0xFFD1C4B7),
+                            width: 2,
+                          ),
+                        ),
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(12),
+                          bottomRight: Radius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
