@@ -18,7 +18,6 @@ class _WardrobeSplashState extends State<WardrobeSplash>
   late Animation<double> _rightDoorAnimation;
 
   bool _showContent = false;
-  bool _showCTA = false;
 
   @override
   void initState() {
@@ -52,9 +51,7 @@ class _WardrobeSplashState extends State<WardrobeSplash>
       setState(() => _showContent = true);
     });
 
-    Timer(const Duration(milliseconds: 1700), () {
-      setState(() => _showCTA = true);
-    });
+    Timer(const Duration(milliseconds: 1700), () {});
   }
 
   @override
@@ -71,11 +68,11 @@ class _WardrobeSplashState extends State<WardrobeSplash>
         width: 320,
         height: 550,
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFBF5),
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
+              color: Colors.transparent,
               blurRadius: 12,
               offset: const Offset(0, 6),
             ),
@@ -92,24 +89,48 @@ class _WardrobeSplashState extends State<WardrobeSplash>
                     opacity: _showContent ? 1.0 : 0.0,
                     duration: const Duration(milliseconds: 500),
                     child: Column(
-                      children: const [
-                        Text(
-                          "waRobe",
-                          style: TextStyle(
-                            fontSize: 48,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFFEA580C),
-                            // orange-600
-                            fontFamily: 'Poppins',
+                      children: [
+                        RichText(
+                          text: const TextSpan(
+                            children: [
+                              TextSpan(
+                                text: 'wa',
+                                style: TextStyle(
+                                  fontFamily: 'PlayfairDisplay',
+                                  fontSize: 60,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFF97316),
+                                ),
+                              ),
+                              TextSpan(
+                                text: 'R',
+                                style: TextStyle(
+                                  fontFamily: 'Poppins',
+                                  fontWeight: FontWeight.w700,
+                                  fontStyle: FontStyle.italic,
+                                  fontSize: 60,
+                                  color: Color(0xFFF97316),
+                                ),
+                              ),
+                              TextSpan(
+                                text: 'obe',
+                                style: TextStyle(
+                                  fontFamily: 'PlayfairDisplay',
+                                  fontSize: 60,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFF97316),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         SizedBox(height: 8),
-                        Text(
-                          "Your AI Stylist & Closet.",
+                        const Text(
+                          'Your closet, reimagined.',
                           style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey,
                             fontFamily: 'Poppins',
+                            fontSize: 18,
+                            color: Color(0xFFFDBA74),
                           ),
                         ),
                       ],
@@ -118,7 +139,6 @@ class _WardrobeSplashState extends State<WardrobeSplash>
                 ],
               ),
             ), // CTA button
-
             // Left door
             AnimatedBuilder(
               animation: _leftDoorAnimation,

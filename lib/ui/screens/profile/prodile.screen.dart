@@ -12,17 +12,17 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProfileViewModel.buildWithProvider(
-      builder: (_, _) {
-        return _Profile();
-      },
+      builder: (_, _) => const _Profile(),
     );
   }
 }
 
 class _Profile extends StatelessWidget {
+  const _Profile();
+
   @override
   Widget build(BuildContext context) {
-    ProfileViewModel model = ProfileViewModel.provide(context);
+    final model = ProfileViewModel.provide(context);
 
     return Scaffold(
       backgroundColor: const Color(0xfff8f3ef),
@@ -33,10 +33,11 @@ class _Profile extends StatelessWidget {
         ),
         backgroundColor: Colors.transparent,
         centerTitle: true,
+        elevation: 0,
         title: const Text(
           "Account",
           style: TextStyle(
-            fontFamily: "PlaywriteUSTrad",
+            fontFamily: "PlaywriteUSModern",
             fontWeight: FontWeight.bold,
             fontSize: 20,
             color: Colors.black87,
@@ -45,93 +46,94 @@ class _Profile extends StatelessWidget {
       ),
       body: CustomPaint(
         painter: DotBackgroundPainter(),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              /// Profile Row
-              Row(
+              /// Profile Header with avatar + edit button
+              Stack(
+                alignment: Alignment.center,
                 children: [
                   CircleAvatar(
-                    radius: 24,
-                    backgroundImage: NetworkImage(
-                      model.user?.avatar ?? '',
-                    ), // your image
+                    radius: 48,
+                    backgroundImage: NetworkImage(model.user?.avatar ?? ''),
+                    backgroundColor: Colors.grey[200],
                   ),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "${model.user?.firstName} ${model.user?.lastName}",
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: Color(0xFF121417),
+                  Positioned(
+                    bottom: 0,
+                    right: 0,
+                    child: GestureDetector(
+                      onTap: () {
+                        // handle edit avatar tap
+                      },
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          color: Color(0xFFF2B77A),
+                          shape: BoxShape.circle,
+                        ),
+                        padding: const EdgeInsets.all(6),
+                        child: const Icon(
+                          Icons.edit,
+                          size: 16,
+                          color: Colors.white,
                         ),
                       ),
-                      Text(
-                        "${model.user?.email}",
-                        style: TextStyle(
-                          fontFamily: "PlaywriteUSModern",
-                          fontSize: 13,
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              Text(
+                "${model.user?.firstName} ${model.user?.lastName}",
+                style: const TextStyle(
+                  fontFamily: "PlaywriteUSModern",
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 30),
 
               /// Menu Items
-              _buildMenuItem(Icons.lock_outline, "Update Password"),
-              _buildMenuItem(
-                Icons.wallet_outlined,
-                "My Credits",
-                onTap: () {
-                  context.router.push(MyCreditsRoute());
-                },
-              ),
-              _buildMenuItem(Icons.notifications_none, "Notifications"),
-              _buildMenuItem(Icons.settings_outlined, "Preferences"),
-              _buildMenuItem(Icons.shield_outlined, "Privacy"),
-              _buildMenuItem(Icons.help_outline, "Help"),
-              _buildMenuItem(Icons.info_outline, "About"),
-
-              const Spacer(),
-
-              // App Version
-              if (model.appVersion.isNotEmpty)
-                Text(
-                  "App Version: ${model.appVersion}",
-                  style: const TextStyle(
-                    color: Colors.grey,
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: "PlaywriteUSModern",
+              _buildMenuCard(
+                items: [
+                  _MenuItemData(Icons.checkroom_outlined, "My Outfits"),
+                  _MenuItemData(
+                    Icons.wallet_outlined,
+                    "My Credits",
+                    onTap: () => context.router.push(MyCreditsRoute()),
                   ),
-                ),
+                  _MenuItemData(Icons.inventory_2_outlined, "My Wardrobe"),
+                ],
+              ),
+              const SizedBox(height: 16),
+              _buildMenuCard(
+                items: [
+                  _MenuItemData(Icons.help_outline, "Help"),
+                  _MenuItemData(Icons.privacy_tip_outlined, "Privacy Policy"),
+                  _MenuItemData(Icons.mail_outline, "Contact Us"),
+                ],
+              ),
 
-              const Spacer(),
+              const SizedBox(height: 30),
 
               /// Logout Button
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
+                child: ElevatedButton.icon(
                   onPressed: () => model.handleLogout(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF2B77A),
+                    backgroundColor: const Color(0xFFFDBA74),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    minimumSize: Size.fromRadius(24),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     elevation: 3,
                   ),
-                  child: const Text(
+                  icon: const Icon(Icons.logout, color: Colors.white),
+                  label: const Text(
                     "Logout",
                     style: TextStyle(
                       fontFamily: "PlaywriteUSModern",
@@ -142,6 +144,20 @@ class _Profile extends StatelessWidget {
                   ),
                 ),
               ),
+
+              const SizedBox(height: 12),
+
+              /// App Version
+              if (model.appVersion.isNotEmpty)
+                Text(
+                  "App Version: ${model.appVersion}",
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    color: Colors.grey,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
             ],
           ),
         ),
@@ -149,32 +165,60 @@ class _Profile extends StatelessWidget {
     );
   }
 
-  Widget _buildMenuItem(IconData icon, String title, {VoidCallback? onTap}) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: Color(0xFF121417), size: 20),
-            const SizedBox(width: 12),
-            Text(
-              title,
-              style: const TextStyle(
-                fontFamily: "PlaywriteUSModern",
-                fontSize: 15,
-                color: Color(0xFF121417),
+  /// Builds a card grouping multiple menu items
+  Widget _buildMenuCard({required List<_MenuItemData> items}) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        children: items
+            .map(
+              (item) => InkWell(
+                onTap: item.onTap,
+                borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(item.icon, color: const Color(0xFFF2B77A)),
+                      const SizedBox(width: 12),
+                      Text(
+                        item.title,
+                        style: const TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 15,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      const Spacer(),
+                      const Icon(Icons.chevron_right, color: Colors.grey),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
+            )
+            .toList(),
       ),
     );
   }
+}
+
+class _MenuItemData {
+  final IconData icon;
+  final String title;
+  final VoidCallback? onTap;
+
+  _MenuItemData(this.icon, this.title, {this.onTap});
 }

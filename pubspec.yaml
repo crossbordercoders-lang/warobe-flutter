@@ -90,7 +90,7 @@ dev_dependencies:
 
 flutter_launcher_icons:
   ios: true
-  android: false
+  android: true
   image_path: "assets/icon/icon.png"
 
 flutter_native_splash:
