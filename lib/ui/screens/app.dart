@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
@@ -96,6 +97,8 @@ class _AppState extends State<App> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       widget.onLaunch?.call();
       // NotificationService.injected().requestPermissions();
+
+      FlutterNativeSplash.remove();
     });
   }
 }

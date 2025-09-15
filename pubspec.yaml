@@ -93,6 +93,18 @@ flutter_launcher_icons:
   android: false
   image_path: "assets/icon/icon.png"
 
+flutter_native_splash:
+  color: "#fffaf4"          # background color
+  image: "assets/splash/splash.png"   # your splash logo
+  android: true
+  ios: true
+
+  android_12:
+    image: "assets/splash/splash.png"   # your splash logo
+    icon_background_color: "#fffaf4"
+    image_dark: "assets/splash/splash.png"   # your splash logo
+    icon_background_color_dark: "#fffaf4"
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
