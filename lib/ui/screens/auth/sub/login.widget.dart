@@ -110,7 +110,7 @@ class _LoginWidgetState extends State<LoginWidget>
           FadeTransition(
             opacity: _taglineAnimation,
             child: const Text(
-              'Your AI Stylist & Closet',
+              'Your closet, reimagined.',
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 18,

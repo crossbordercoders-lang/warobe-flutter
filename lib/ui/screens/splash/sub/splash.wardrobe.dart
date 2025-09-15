@@ -113,7 +113,7 @@ class _WardrobeSplashState extends State<WardrobeSplash>
                       ),
                       SizedBox(height: 8),
                       Text(
-                        "Your AI Stylist & Closet.",
+                        "Your closet, reimagined.",
                         style: TextStyle(
                           fontFamily: "Poppins",
                           fontSize: 16,
