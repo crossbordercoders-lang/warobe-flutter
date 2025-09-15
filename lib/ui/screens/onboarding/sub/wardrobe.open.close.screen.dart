@@ -60,9 +60,8 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
         final screenWidth = constraints.maxWidth;
 
         // Split: 52% wardrobe, 43% text/button, 5% spacing
-        final wardrobeHeight = screenHeight * 0.52;
-        final spacing = screenHeight * 0.05; // 🔹 space between sections
-        final textHeight = screenHeight * 0.43;
+        final wardrobeHeight = screenHeight * 0.63;
+        final textHeight = screenHeight * 0.37;
         final wardrobeWidth = wardrobeHeight * 0.75;
 
         return Column(
@@ -72,9 +71,7 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
               height: wardrobeHeight,
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.only(
-                    top: screenHeight * 0.1,
-                  ), // 👈 top spacing
+                  padding: EdgeInsets.symmetric(vertical: 16.0),
                   child: SizedBox(
                     width: wardrobeWidth,
                     height: wardrobeHeight,
@@ -95,7 +92,7 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
                         AnimatedPositioned(
                           duration: const Duration(milliseconds: 800),
                           curve: Curves.easeInOut,
-                          left: doorsOpen ? -wardrobeWidth / 2 : 0,
+                          left: doorsOpen ? -wardrobeWidth / 1.8 : 0,
                           top: 0,
                           child: Container(
                             width: wardrobeWidth / 2,
@@ -132,7 +129,7 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
                         AnimatedPositioned(
                           duration: const Duration(milliseconds: 800),
                           curve: Curves.easeInOut,
-                          right: doorsOpen ? -wardrobeWidth / 2 : 0,
+                          right: doorsOpen ? -wardrobeWidth / 1.8 : 0,
                           top: 0,
                           child: Container(
                             width: wardrobeWidth / 2,
@@ -170,9 +167,6 @@ class _WardrobeOpenCloseScreenState extends State<WardrobeOpenCloseScreen> {
                 ),
               ),
             ),
-
-            // 🔹 Spacer (5%)
-            SizedBox(height: spacing),
 
             // 🔹 Text + Button Section (43%)
             SizedBox(

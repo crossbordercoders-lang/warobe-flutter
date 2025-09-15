@@ -54,9 +54,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               descriptionColor: item.descriptionColor,
               titleColor: item.titleColor,
               onDonePress: () {
-                setState(() {
-                  this.index = 1;
-                });
+                goToTab(1);
               },
             ),
           } else if (index == 1) ...{
@@ -73,9 +71,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               descriptionColor: item.descriptionColor,
               titleColor: item.titleColor,
               onDonePress: () {
-                setState(() {
-                  this.index = 2;
-                });
+                goToTab(2);
               },
             ),
           } else ...{
