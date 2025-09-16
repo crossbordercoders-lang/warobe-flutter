@@ -91,7 +91,7 @@ class _LoginBody extends StatelessWidget {
                                 FilteringTextInputFormatter.digitsOnly,
                               ],
                               style: const TextStyle(
-                                fontSize: 16,
+                                fontSize: 12,
                                 fontFamily: "PlaywriteUSModern",
                                 fontWeight: FontWeight.w400,
                                 color: Colors.black,
@@ -106,7 +106,7 @@ class _LoginBody extends StatelessWidget {
                                   borderSide: BorderSide.none,
                                 ),
                                 hintStyle: const TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 14,
                                   fontFamily: "PlaywriteUSModern",
                                   fontWeight: FontWeight.w400,
                                   color: Colors.black54,

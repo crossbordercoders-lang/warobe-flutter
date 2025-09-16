@@ -62,7 +62,6 @@ class _FullImageScreenState extends State<FullImageScreen> {
         final wardrobeHeight = screenHeight * 0.52;
         final spacing = screenHeight * 0.05; // 🔹 space between sections
         final textHeight = screenHeight * 0.43;
-        final wardrobeWidth = wardrobeHeight * 0.75;
 
         return Column(
           children: [

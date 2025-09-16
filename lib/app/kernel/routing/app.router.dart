@@ -17,6 +17,7 @@ import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.detail.screen.d
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.result.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
+import 'package:wardrobe_flutter/ui/screens/profile/edit/edit.profile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/mycredits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
@@ -150,6 +151,13 @@ class AppRouter extends RootStackRouter {
       // reverseDuration: Duration(microseconds: 300),
       page: MyItemsRoute.page,
       path: '/my-items',
+    ),
+    CustomRoute(
+      // transitionsBuilder: TransitionsBuilders.fadeIn,
+      // duration: Duration(microseconds: 300),
+      // reverseDuration: Duration(microseconds: 300),
+      page: EditProfileRoute.page,
+      path: '/edit-profile',
     ),
   ];
 }

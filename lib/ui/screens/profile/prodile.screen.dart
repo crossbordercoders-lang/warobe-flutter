@@ -65,7 +65,7 @@ class _Profile extends StatelessWidget {
                     right: 0,
                     child: GestureDetector(
                       onTap: () {
-                        // handle edit avatar tap
+                        model.navigateToEditProfile(context);
                       },
                       child: Container(
                         decoration: const BoxDecoration(

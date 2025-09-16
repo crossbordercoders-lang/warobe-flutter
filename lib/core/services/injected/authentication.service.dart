@@ -303,43 +303,31 @@ class AuthenticationService {
     BuildContext context,
     Function(bool) callback,
   ) async {
-    await DialogService.of(context).showAlert(
-      Application().parameters.appName,
-      'Are you sure want to delete your account?',
-      actions: <DialogAction<dynamic>>[
-        DialogAction<dynamic>(
-          label: 'Cancel',
-          callback: () {
-            callback(false);
-          },
-        ),
-        DialogAction<dynamic>(
-          label: 'Delete',
-          callback: () async {
-            /*DialogService.of(context).showLoadingDialog();
-
-                final uuId = await authDAO.getCustomerUId();
-                final country = await authDAO.getCountryCode();
-
-                final List<LoginResponseDTO> response =
-                    await authEndpoint.deleteMyAccount("", "");
-
-                DialogService.of(context).closeLoadingDialog();
-
-                if (response?.isNotEmpty == true &&
-                    response!.first.Status == "Success") {
-                  await authDAO.drop();
-                  authState.clearAll();
-                  callback(true);
-                } else {
-                  DialogService.of(context).showError(
-                      'Something went wrong please try again',
-                      title: 'MicroLabs');
-                }*/
-          },
-        ),
-      ],
+    final result = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false, // user must tap a button
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: Text(Application().parameters.appName ?? 'Bref waRobe'),
+          content: const Text('Are you sure want to delete your account?'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop(false); // return false
+              },
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.of(dialogContext).pop(true); // close dialog first
+              },
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
     );
+    callback(result ?? false);
   }
 
   ///

@@ -18,7 +18,6 @@ class ProfileViewModel extends BlockableViewModel {
     user = authenticationService.user;
   }
 
-
   AuthenticationService authenticationService =
       AuthenticationService.injected();
 
@@ -69,5 +68,9 @@ class ProfileViewModel extends BlockableViewModel {
     await AuthenticationService.injected().logout(context, (p0) {
       if (p0) NavigationHelper.navigateToLogin(context);
     });
+  }
+
+  void navigateToEditProfile(BuildContext context) {
+    NavigationHelper.navigateToEditProfile(context);
   }
 }

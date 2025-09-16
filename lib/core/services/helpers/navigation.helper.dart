@@ -104,4 +104,8 @@ class NavigationHelper {
   static void navigateToCreateCloset(BuildContext context) {
     context.router.root.push(CreateClosetRoute());
   }
+
+  static void navigateToEditProfile(BuildContext context) {
+    context.router.root.push(EditProfileRoute());
+  }
 }

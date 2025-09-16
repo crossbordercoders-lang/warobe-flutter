@@ -141,17 +141,17 @@ class ErrorResponse extends DioException {
             return messageJson['message'] as String?;
           }
         }
-        // ✅ Case 2: { "error": "..." }
-        else if (errorJson.containsKey('error') &&
-            errorJson['error'] != null &&
-            errorJson['error'] is String) {
-          return errorJson['error'] as String?;
-        }
-        // ✅ Case 3: { "message": "..." }
+        // ✅ Case 2: { "message": "..." }
         else if (errorJson.containsKey('message') &&
             errorJson['message'] != null &&
             errorJson['message'] is String) {
           return errorJson['message'] as String?;
+        }
+        // ✅ Case 3: { "error": "..." }
+        else if (errorJson.containsKey('error') &&
+            errorJson['error'] != null &&
+            errorJson['error'] is String) {
+          return errorJson['error'] as String?;
         }
         // ✅ Case 4: { "errors": { "field": ["..."] } }
         else if (errorJson.containsKey('errors') &&

@@ -78,14 +78,4 @@ abstract class AuthEndpoint {
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> resend();
-
-  /// Delete my account
-  /// fixme update response
-  @DELETE('users/{id}')
-  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  Future<List<LoginResponseDTO>> deleteMyAccount(
-    @Path("id") String? id,
-    @Query("code") String? code,
-  );
 }

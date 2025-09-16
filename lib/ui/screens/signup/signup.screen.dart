@@ -166,7 +166,7 @@ class _Signup extends StatelessWidget {
                                 FilteringTextInputFormatter.digitsOnly,
                               ],
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 12,
                                 fontFamily: "PlaywriteUSModern",
                                 fontWeight: FontWeight.w400,
                                 color: Colors.black,
@@ -183,13 +183,13 @@ class _Signup extends StatelessWidget {
                                   borderSide: BorderSide.none,
                                 ),
                                 hintStyle: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 14,
                                   fontFamily: "PlaywriteUSModern",
                                   fontWeight: FontWeight.w400,
                                   color: Colors.black54,
                                 ),
                                 labelStyle: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 12,
                                   fontFamily: "PlaywriteUSModern",
                                   fontWeight: FontWeight.w400,
                                   color: Colors.black,
@@ -269,14 +269,27 @@ class _Signup extends StatelessWidget {
                                 if (v == null || v.isEmpty) {
                                   return "Birth year required";
                                 }
-                                final year = int.tryParse(v);
-                                if (year == null ||
-                                    year < 1900 ||
-                                    year > DateTime.now().year) {
-                                  return "Enter valid year";
+
+                                // Must be exactly 4 digits
+                                if (!RegExp(r'^\d{4}$').hasMatch(v)) {
+                                  return "Enter 4-digit year";
                                 }
+
+                                final year = int.tryParse(v);
+                                final currentYear = DateTime.now().year;
+                                final minYear = 1900;
+                                final maxAllowedYear =
+                                    currentYear - 18; // Must be 18+
+
+                                if (year == null ||
+                                    year < minYear ||
+                                    year > maxAllowedYear) {
+                                  return "Enter valid year (18+ only)";
+                                }
+
                                 return null;
                               },
+                              maxLength: 4,
                             ),
 
                             const SizedBox(height: 12),
@@ -372,6 +385,7 @@ class _Signup extends StatelessWidget {
     bool obscureText = false,
     bool enabled = true,
     FocusNode? node,
+    int? maxLength,
   }) {
     return TextFormField(
       controller: controller,
@@ -380,6 +394,10 @@ class _Signup extends StatelessWidget {
       validator: validator,
       obscureText: obscureText,
       enabled: enabled,
+      maxLength: maxLength,
+      maxLengthEnforcement: MaxLengthEnforcement.enforced,
+      buildCounter:
+          (_, {required currentLength, required isFocused, maxLength}) => null,
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TextStyle(
@@ -477,7 +495,7 @@ class _Signup extends StatelessWidget {
           .toList(),
       validator: (v) => v == null ? "$label required" : null,
       style: TextStyle(
-        fontSize: 16,
+        fontSize: 14,
         fontFamily: "PlaywriteUSModern",
         fontWeight: FontWeight.w400,
         color: Colors.black,
@@ -485,13 +503,13 @@ class _Signup extends StatelessWidget {
       decoration: InputDecoration(
         hintText: label,
         hintStyle: TextStyle(
-          fontSize: 16,
+          fontSize: 14,
           fontFamily: "PlaywriteUSModern",
           fontWeight: FontWeight.w400,
           color: Colors.black54,
         ),
         labelStyle: TextStyle(
-          fontSize: 16,
+          fontSize: 14,
           fontFamily: "PlaywriteUSModern",
           fontWeight: FontWeight.w400,
           color: Colors.black,
