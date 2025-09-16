@@ -7,8 +7,6 @@
     <!-- Centered splash icon -->
     <item>
         <bitmap
-            android:width="120dp"
-            android:height="120dp"
             android:antialias="true"
             android:filter="true"
             android:gravity="center"
