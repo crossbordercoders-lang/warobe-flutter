@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
+import 'package:wardrobe_flutter/core/events/outfit.delete.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -56,6 +58,7 @@ class OutfitListViewModel extends BlockableViewModel {
     return ChangeNotifierProxyProvider<AuthState, OutfitListViewModel>(
       create: (BuildContext context) => OutfitListViewModel(closet: closet)
         ..init(context)
+        ..initEvents(context)
         ..getOutfits(context),
       update: (_, AuthState state, OutfitListViewModel? previous) =>
           previous!..update(state),
@@ -303,5 +306,19 @@ class OutfitListViewModel extends BlockableViewModel {
 
   void navigateToOutfitCombination(BuildContext context, String outfitName) {
     NavigationHelper.navigateToCreateOutfit(context, outfitName);
+  }
+
+  void initEvents(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is OutfitDeleteEvent) {
+        if (event.refresh) {
+          if (event.outfit != null && context.mounted) {
+            outfits.remove(event.outfit);
+          }
+          notifyListeners();
+          wardrobeEventBus.complete(OutfitDeleteEvent());
+        }
+      }
+    });
   }
 }

@@ -15,6 +15,8 @@ import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/closet.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
+import 'package:wardrobe_flutter/core/events/item.delete.event.dart';
+import 'package:wardrobe_flutter/core/events/outfit.delete.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -128,6 +130,22 @@ class ClosetDetailViewModel extends BlockableViewModel {
           }
           notifyListeners();
           wardrobeEventBus.complete(ClosetUpdateEvent());
+        }
+      } else if (event is OutfitDeleteEvent) {
+        if (event.refresh) {
+          if (event.outfit != null && context.mounted) {
+            closet.outfits?.remove(event.outfit);
+          }
+          notifyListeners();
+          wardrobeEventBus.complete(OutfitDeleteEvent());
+        }
+      } else if (event is ItemDeleteEvent) {
+        if (event.refresh) {
+          if (event.wardrobe != null && context.mounted) {
+            closet.items?.remove(event.wardrobe);
+          }
+          notifyListeners();
+          wardrobeEventBus.complete(ItemDeleteEvent());
         }
       }
     });

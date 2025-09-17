@@ -14,6 +14,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/outfit.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/outfit.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
@@ -191,6 +192,52 @@ class OutfitDetailViewModel extends BlockableViewModel {
     } finally {
       EasyLoading.dismiss();
       toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  Future<void> confirmDeleteOutfit(BuildContext context) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text("Delete Outfit"),
+          content: const Text("Are you sure you want to delete this outfit?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete == true && context.mounted) {
+      await deleteOutfit(context);
+    }
+  }
+
+  Future<void> deleteOutfit(BuildContext context) async {
+    try {
+      EasyLoading.show(status: 'Deleting outfit...', indicator: const Loader());
+      await _outfitEndpoint.deleteOutfit(outfit!.id!);
+
+      wardrobeEventBus.fire(OutfitDeleteEvent(refresh: true, outfit: outfit));
+      EasyLoading.showSuccess('Deleted successfully...');
+      if (context.mounted) AutoRouter.of(context).pop();
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
     }
   }
 }

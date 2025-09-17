@@ -13,6 +13,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
 import 'package:wardrobe_flutter/core/events/closet.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
+import 'package:wardrobe_flutter/core/events/outfit.delete.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -215,6 +216,11 @@ class HomeViewModel extends BlockableViewModel {
           wardrobeEventBus.complete(ClosetDeleteEvent());
           if (context.mounted) await getClosets(context);
         }
+      } else if (event is OutfitDeleteEvent) {
+        if (event.refresh) {
+          wardrobeEventBus.complete(OutfitDeleteEvent());
+          if (context.mounted) await getOutfits(context);
+        }
       }
     });
   }
@@ -225,6 +231,24 @@ class HomeViewModel extends BlockableViewModel {
         _closetEndpoint.getClosets(page: 1, perPage: 3),
       ]);
       closets = results[0].manyData(Closet.fromJson) ?? [];
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      loading = false;
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  Future<void> getOutfits(BuildContext context) async {
+    try {
+      final results = await Future.wait([
+        _outfitEndpoint.getOutfits(page: 1, perPage: 4),
+      ]);
+      outfits = results[0].manyData(Outfit.fromJson) ?? [];
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(

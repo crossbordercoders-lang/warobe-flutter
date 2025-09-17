@@ -51,6 +51,15 @@ class _OutfitDetail extends StatelessWidget {
             fontFamily: 'PlaywriteUSTrad',
           ),
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: IconButton(
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => model.confirmDeleteOutfit(context),
+            ),
+          ),
+        ],
       ),
 
       body: CustomPaint(
