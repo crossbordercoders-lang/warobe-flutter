@@ -13,6 +13,7 @@ import 'package:phone_form_field/phone_form_field.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/update.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
@@ -64,7 +65,7 @@ class EditProfileViewModel extends BlockableViewModel {
       TextEditingController();
   final TextEditingController birthYearController = TextEditingController();
 
-  String? gender;
+  Gender? gender;
   String countryCode = "+91";
   bool showChangePassword = false;
 
@@ -189,8 +190,8 @@ class EditProfileViewModel extends BlockableViewModel {
     nsn: '',
   );
 
-  void updateGender(String? val) {
-    gender = val ?? '';
+  void updateGender(Gender? value) {
+    gender = value;
     notifyListeners();
   }
 
@@ -212,8 +213,7 @@ class EditProfileViewModel extends BlockableViewModel {
     lastNameController.text = user!.lastName ?? '';
     emailController.text = user!.email ?? '';
     birthYearController.text = user!.birthYear ?? '';
-    gender =
-        user!.gender!.name[0].toUpperCase() + user!.gender!.name.substring(1);
+    gender = user?.gender;
 
     initialNumber = PhoneNumber.parse(user!.phone.toString());
 
@@ -232,7 +232,7 @@ class EditProfileViewModel extends BlockableViewModel {
             username: usernameController.text,
             firstName: firstNameController.text,
             lastName: lastNameController.text,
-            gender: gender == 'Male' ? 1 : 2,
+            gender: gender?.id,
             email: emailController.text,
             password: passwordController.text.isEmpty
                 ? null

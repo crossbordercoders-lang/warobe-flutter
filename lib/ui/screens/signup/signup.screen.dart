@@ -1,11 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/register.viewmodel.dart';
-import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.gender.drop.down.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.input.form.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.password.form.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.phone.form.field.dart';
 
 @RoutePage()
 class SignupScreen extends StatelessWidget {
@@ -27,8 +30,7 @@ class _Signup extends StatelessWidget {
     RegisterViewModel model = RegisterViewModel.provide(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFDF9F6),
-      // light beige background
+      backgroundColor: const Color(0xFFFDF9F6), // light beige background
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -47,17 +49,22 @@ class _Signup extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: CustomPaint(
-        painter: DotBackgroundPainter(),
-        child: KeyboardActions(
-          config: model.buildKeyboardConfig(context),
-          child: Stack(
-            children: [
-              Image.asset(
-                "assets/login/login_bg.png",
-                fit: BoxFit.cover, // keeps aspect ratio
+      body: SafeArea(
+        child: Stack(
+          fit: StackFit.expand,
+
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/bg_white.png',
+                fit: BoxFit.cover,
+                opacity: AlwaysStoppedAnimation(0.4),
               ),
-              SingleChildScrollView(
+            ),
+
+            KeyboardActions(
+              config: model.buildKeyboardConfig(context),
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: Form(
                   key: model.formKey,
@@ -78,7 +85,7 @@ class _Signup extends StatelessWidget {
 
                       // Card with form
                       Container(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(20),
@@ -92,45 +99,41 @@ class _Signup extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            _buildTextField(
-                              "Username",
-                              model.usernameController,
-                              Icons.person,
-                              node: model.usernameNode,
+                            CustomInputFormField(
+                              hint: 'Username',
+                              controller: model.usernameController,
+                              icon: Icons.person_outlined,
+                              focusNode: model.usernameNode,
                               validator: (v) =>
                                   v!.isEmpty ? "Username is required" : null,
                             ),
-
-                            _buildTextField(
-                              "First Name",
-                              model.firstNameController,
-                              Icons.badge,
-                              node: model.firstNameNode,
+                            CustomInputFormField(
+                              hint: "First Name",
+                              controller: model.firstNameController,
+                              icon: Icons.badge_outlined,
+                              focusNode: model.firstNameNode,
                               validator: (v) =>
                                   v!.isEmpty ? "First name is required" : null,
                             ),
-
-                            _buildTextField(
-                              "Last Name",
-                              model.lastNameController,
-                              Icons.badge_outlined,
-                              node: model.lastNameNode,
+                            CustomInputFormField(
+                              hint: "Last Name",
+                              controller: model.lastNameController,
+                              icon: Icons.badge_outlined,
+                              focusNode: model.lastNameNode,
                               validator: (v) =>
                                   v!.isEmpty ? "Last name is required" : null,
                             ),
-
-                            _buildDropdown(
-                              "Gender",
-                              ["Male", "Female"],
-                              model.gender,
-                              model,
+                            CustomGenderDropdown(
+                              label: 'Gender',
+                              items: Gender.values.toList(),
+                              value: model.gender,
+                              onChanged: (value) => model.updateGender(value),
                             ),
-
-                            _buildTextField(
-                              "Email",
-                              model.emailController,
-                              Icons.email,
-                              node: model.emailNode,
+                            CustomInputFormField(
+                              hint: "Email",
+                              controller: model.emailController,
+                              icon: Icons.email_outlined,
+                              focusNode: model.emailNode,
                               keyboardType: TextInputType.emailAddress,
                               validator: (v) {
                                 if (v == null || v.isEmpty) {
@@ -144,68 +147,20 @@ class _Signup extends StatelessWidget {
                                     : "Enter a valid email address";
                               },
                             ),
-
-                            PhoneFormField(
+                            CustomPhoneFormField(
                               validator: PhoneValidator.compose([
                                 PhoneValidator.required(context),
                                 PhoneValidator.validMobile(context),
                               ]),
-
                               initialValue: model.initialNumber,
-
-                              countrySelectorNavigator:
-                                  const CountrySelectorNavigator.dialog(),
                               onChanged: (phoneNumber) =>
                                   model.updatePhone(phoneNumber),
-
-                              enabled: true,
-                              isCountrySelectionEnabled: true,
-                              isCountryButtonPersistent: true,
-
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                              ],
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontFamily: "PlaywriteUSModern",
-                                fontWeight: FontWeight.w400,
-                                color: Colors.black,
-                              ),
-                              // controller: model.mobileController,
-                              decoration: InputDecoration(
-                                isDense: true,
-                                fillColor: Colors.white,
-                                filled: true,
-                                errorText: '',
-                                hintText: 'Mobile Number',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide.none,
-                                ),
-                                hintStyle: TextStyle(
-                                  fontSize: 14,
-                                  fontFamily: "PlaywriteUSModern",
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black54,
-                                ),
-                                labelStyle: TextStyle(
-                                  fontSize: 12,
-                                  fontFamily: "PlaywriteUSModern",
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black,
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                  horizontal: 16,
-                                ),
-                              ),
                             ),
-
-                            _buildTextFieldPassword(
-                              "Password",
-                              model.passwordController,
-                              Icons.lock,
-                              node: model.passwordNode,
+                            CustomPasswordFormField(
+                              hint: "Password",
+                              controller: model.passwordController,
+                              icon: Icons.lock_outlined,
+                              focusNode: model.passwordNode,
                               obscureText: model.obscureText,
                               validator: (v) {
                                 if (v == null || v.isEmpty) {
@@ -229,18 +184,17 @@ class _Signup extends StatelessWidget {
                                 },
                               ),
                             ),
-
-                            _buildTextFieldPassword(
-                              "Confirm Password",
-                              model.confirmPasswordController,
-                              Icons.lock_outline,
-                              node: model.confirmPasswordNode,
+                            CustomPasswordFormField(
+                              hint: "Confirm Password",
+                              controller: model.confirmPasswordController,
+                              icon: Icons.lock_outlined,
+                              focusNode: model.confirmPasswordNode,
                               obscureText: model.obscureTextConfirmPassword,
                               validator: (v) {
                                 if (v == null || v.isEmpty) {
-                                  return "Confirm your password";
+                                  return "Confirm password required";
                                 } else if (v != model.passwordController.text) {
-                                  return "Passwords do not match";
+                                  return "Confirmation password does not match the password";
                                 }
                                 return null;
                               },
@@ -258,12 +212,11 @@ class _Signup extends StatelessWidget {
                                 },
                               ),
                             ),
-
-                            _buildTextField(
-                              "Birth Year",
-                              model.birthYearController,
-                              Icons.calendar_today,
-                              node: model.birthYearNode,
+                            CustomInputFormField(
+                              hint: "Birth Year",
+                              controller: model.birthYearController,
+                              icon: Icons.calendar_today_outlined,
+                              focusNode: model.birthYearNode,
                               keyboardType: TextInputType.number,
                               validator: (v) {
                                 if (v == null || v.isEmpty) {
@@ -290,6 +243,24 @@ class _Signup extends StatelessWidget {
                                 return null;
                               },
                               maxLength: 4,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontFamily: "PlaywriteUSModern",
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black,
+                              ),
+                              hintStyle: TextStyle(
+                                fontSize: 12,
+                                fontFamily: "PlaywriteUSModern",
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black54,
+                              ),
+                              labelStyle: TextStyle(
+                                fontSize: 12,
+                                fontFamily: "PlaywriteUSModern",
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black,
+                              ),
                             ),
 
                             const SizedBox(height: 12),
@@ -364,169 +335,15 @@ class _Signup extends StatelessWidget {
                           ],
                         ),
                       ),
+
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ),
-    );
-  }
-
-  /// Reusable TextField with Material elevation
-  Widget _buildTextField(
-    String hint,
-    TextEditingController controller,
-    IconData icon, {
-    TextInputType keyboardType = TextInputType.text,
-    String? Function(String?)? validator,
-    bool obscureText = false,
-    bool enabled = true,
-    FocusNode? node,
-    int? maxLength,
-  }) {
-    return TextFormField(
-      controller: controller,
-      focusNode: node,
-      keyboardType: keyboardType,
-      validator: validator,
-      obscureText: obscureText,
-      enabled: enabled,
-      maxLength: maxLength,
-      maxLengthEnforcement: MaxLengthEnforcement.enforced,
-      buildCounter:
-          (_, {required currentLength, required isFocused, maxLength}) => null,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black54,
-        ),
-        labelStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black,
-        ),
-        prefixIcon: Icon(icon, color: Colors.black54),
-        filled: true,
-        fillColor: Colors.white,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 16,
-          horizontal: 16,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
-        ),
-        errorText: "", // Always reserve space for error
-      ),
-    );
-  }
-
-  /// Reusable TextField with Material elevation
-  Widget _buildTextFieldPassword(
-    String hint,
-    TextEditingController controller,
-    IconData icon, {
-    TextInputType keyboardType = TextInputType.text,
-    String? Function(String?)? validator,
-    bool obscureText = false,
-    bool enabled = true,
-    FocusNode? node,
-    required IconButton suffixIcon,
-  }) {
-    return TextFormField(
-      controller: controller,
-      focusNode: node,
-      keyboardType: keyboardType,
-      validator: validator,
-      obscureText: obscureText,
-      enabled: enabled,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black54,
-        ),
-        labelStyle: TextStyle(
-          fontSize: 16,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black,
-        ),
-        prefixIcon: Icon(icon, color: Colors.black54),
-        filled: true,
-        fillColor: Colors.white,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 16,
-          horizontal: 16,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
-        ),
-        errorText: "",
-        suffixIcon: suffixIcon,
-      ),
-    );
-  }
-
-  /// Dropdown field with elevation
-  Widget _buildDropdown(
-    String label,
-    List<String> items,
-    String? value,
-    RegisterViewModel model,
-  ) {
-    return DropdownButtonFormField<String>(
-      initialValue: value,
-      onChanged: (val) => model.updateGender(val),
-      items: items
-          .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-          .toList(),
-      validator: (v) => v == null ? "$label required" : null,
-      style: TextStyle(
-        fontSize: 14,
-        fontFamily: "PlaywriteUSModern",
-        fontWeight: FontWeight.w400,
-        color: Colors.black,
-      ),
-      decoration: InputDecoration(
-        hintText: label,
-        hintStyle: TextStyle(
-          fontSize: 14,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black54,
-        ),
-        labelStyle: TextStyle(
-          fontSize: 14,
-          fontFamily: "PlaywriteUSModern",
-          fontWeight: FontWeight.w400,
-          color: Colors.black,
-        ),
-        prefixIcon: const Icon(Icons.wc, color: Colors.black54),
-        filled: true,
-        fillColor: Colors.white,
-        isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 16,
-          horizontal: 16,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
-        ),
-        errorText: "", // Always reserve space for error
       ),
     );
   }

@@ -29,7 +29,10 @@ class Item {
   @JsonKey(name: 'is_required')
   final bool? isRequired;
 
-  Item(this.id, this.name, this.isRequired);
+  @JsonKey(name: 'subcategories')
+  final List<Item>? subCategories;
+
+  Item(this.id, this.name, this.isRequired, this.subCategories);
 
   @override
   bool operator ==(Object other) =>

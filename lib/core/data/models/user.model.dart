@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:wardrobe_flutter/core/data/resources/converters/gender.onverter.dart';
+import 'package:wardrobe_flutter/core/data/resources/converters/gender.converter.dart';
 import 'package:wardrobe_flutter/core/data/resources/converters/string.to.int.converter.dart';
 import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 

@@ -12,19 +12,12 @@ class GenderConverter implements JsonConverter<Gender, int?> {
       case 2:
         return Gender.female;
       default:
-        return Gender.other;
+        return Gender.male;
     }
   }
 
   @override
   int? toJson(Gender object) {
-    switch (object) {
-      case Gender.male:
-        return 1;
-      case Gender.female:
-        return 2;
-      case Gender.other:
-        return null; // or 0 if your API expects it
-    }
+    return object.id;
   }
 }

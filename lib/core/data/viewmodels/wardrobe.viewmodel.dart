@@ -10,6 +10,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.end
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/item.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
@@ -220,6 +221,34 @@ class WardrobeViewModel extends BlockableViewModel {
 
           notifyListeners();
           wardrobeEventBus.complete(ItemUpdateEvent());
+        }
+      } else if (event is ItemDeleteEvent) {
+        if (event.refresh) {
+          if (event.wardrobe == null) return;
+
+          final category = event.wardrobe!.category!;
+          final state = _stateFor(category.id!);
+
+          final items = getItems(category);
+          final page = currentPage(category);
+          final fetchedTotalPages = totalPages(category);
+
+          if (items.isNotEmpty) {
+            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
+            if (index != -1) {
+              items.removeAt(index);
+            }
+          }
+
+          // cache & state update
+          state.itemsByPage[page] = items;
+          state.timestamp = DateTime.now();
+          state.totalPages = fetchedTotalPages;
+          state.loading = false;
+          if (page > state.currentPage) state.currentPage = page;
+
+          notifyListeners();
+          wardrobeEventBus.complete(ItemDeleteEvent());
         }
       }
     });

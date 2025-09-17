@@ -23,6 +23,8 @@ class Wardrobe {
 
   final Item? category;
 
+  final Item? subcategory;
+
   final Item? occasion;
 
   final Item? season;
@@ -43,6 +45,7 @@ class Wardrobe {
     this.id,
     this.name,
     this.category,
+    this.subcategory,
     this.occasion,
     this.season,
     this.pattern,

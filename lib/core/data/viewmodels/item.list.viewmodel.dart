@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
+import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:provider/provider.dart';
@@ -14,6 +15,8 @@ import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
 import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
+import 'package:wardrobe_flutter/core/events/item.delete.event.dart';
+import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -42,6 +45,7 @@ class ItemListViewModel extends BlockableViewModel {
     return ChangeNotifierProxyProvider<AuthState, ItemListViewModel>(
       create: (BuildContext context) => ItemListViewModel(closet: closet)
         ..init(context)
+        ..initEventBus(context)
         ..getItems(context),
       update: (_, AuthState state, ItemListViewModel? previous) =>
           previous!..update(state),
@@ -161,8 +165,8 @@ class ItemListViewModel extends BlockableViewModel {
     }
   }
 
-  void navigateToDetail(BuildContext context, Wardrobe item) {
-    //
+  void navigateToDetail(BuildContext context, Wardrobe wardrobe) {
+    NavigationHelper.navigateToAddItemScreen(context, wardrobe);
   }
 
   Future<void> addToCloset(BuildContext context) async {
@@ -198,5 +202,35 @@ class ItemListViewModel extends BlockableViewModel {
 
   void navigateToCreateItem(BuildContext context) {
     NavigationHelper.navigateToAddItemScreen(context, null);
+  }
+
+  void initEventBus(BuildContext context) {
+    wardrobeEventBus.on<AppEvent>().listen((event) async {
+      if (event is ItemUpdateEvent) {
+        if (event.refresh) {
+          if (event.wardrobe == null) return;
+          if (items.isNotEmpty) {
+            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
+            if (index != -1) {
+              items[index] = event.wardrobe!;
+            }
+          }
+          notifyListeners();
+          wardrobeEventBus.complete(ItemUpdateEvent());
+        }
+      } else if (event is ItemDeleteEvent) {
+        if (event.refresh) {
+          if (event.wardrobe == null) return;
+          if (items.isNotEmpty) {
+            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
+            if (index != -1) {
+              items.removeAt(index);
+            }
+          }
+          notifyListeners();
+          wardrobeEventBus.complete(ItemDeleteEvent());
+        }
+      }
+    });
   }
 }

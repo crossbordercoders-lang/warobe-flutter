@@ -93,11 +93,11 @@ class NavigationHelper {
 
   static void navigateFromNotification() {}
 
-  static void navigateToMyOutfits(BuildContext context, Closet closet) {
+  static void navigateToMyOutfits(BuildContext context, {Closet? closet}) {
     context.router.root.push(MyOutfitRoute(closet: closet));
   }
 
-  static void navigateToMyItems(BuildContext context, Closet closet) {
+  static void navigateToMyItems(BuildContext context, {Closet? closet}) {
     context.router.root.push(MyItemsRoute(closet: closet));
   }
 
@@ -107,5 +107,9 @@ class NavigationHelper {
 
   static void navigateToEditProfile(BuildContext context) {
     context.router.root.push(EditProfileRoute());
+  }
+
+  static void navigateToMyCredits(BuildContext context) {
+    context.router.root.push(MyCreditsRoute());
   }
 }

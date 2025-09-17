@@ -1,10 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/auth/auth.viewmodel.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/sub/login.widget.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.password.form.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.phone.form.field.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
 @RoutePage()
@@ -35,224 +36,178 @@ class _LoginBody extends StatelessWidget {
     final AuthViewModel model = AuthViewModel.provide(context);
 
     return SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  // ✅ Centers content vertically
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    LoginWidget(),
+      child: Stack(
+        fit: StackFit.expand,
 
-                    const SizedBox(height: 24),
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/bg_white.png',
+              fit: BoxFit.cover,
+              opacity: AlwaysStoppedAnimation(0.4),
+            ),
+          ),
 
-                    // 🔑 Login Card
-                    Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 24),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 24,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.transparent,
-                            spreadRadius: 1.5,
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      // ✅ Centers content vertically
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        LoginWidget(),
+
+                        const SizedBox(height: 24),
+
+                        // 🔑 Login Card
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 24),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black12,
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: Form(
-                        key: model.formKey,
-                        child: Column(
-                          children: [
-                            // 📱 Phone field
-                            PhoneFormField(
-                              validator: PhoneValidator.compose([
-                                PhoneValidator.required(context),
-                                PhoneValidator.validMobile(context),
-                              ]),
-                              initialValue: model.initialNumber,
-                              countrySelectorNavigator:
-                                  const CountrySelectorNavigator.dialog(),
-                              onChanged: (phoneNumber) =>
-                                  model.updatePhone(phoneNumber),
-                              enabled: true,
-                              isCountrySelectionEnabled: true,
-                              isCountryButtonPersistent: true,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                              ],
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontFamily: "PlaywriteUSModern",
-                                fontWeight: FontWeight.w400,
-                                color: Colors.black,
-                              ),
-                              decoration: InputDecoration(
-                                isDense: true,
-                                fillColor: Colors.white,
-                                filled: true,
-                                hintText: 'Mobile Number',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide.none,
+                          child: Form(
+                            key: model.formKey,
+                            child: Column(
+                              children: [
+                                // 📱 Phone field
+                                CustomPhoneFormField(
+                                  validator: PhoneValidator.compose([
+                                    PhoneValidator.required(context),
+                                    PhoneValidator.validMobile(context),
+                                  ]),
+                                  initialValue: model.initialNumber,
+                                  onChanged: (phoneNumber) =>
+                                      model.updatePhone(phoneNumber),
                                 ),
-                                hintStyle: const TextStyle(
-                                  fontSize: 14,
-                                  fontFamily: "PlaywriteUSModern",
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black54,
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                  horizontal: 16,
-                                ),
-                              ),
-                            ),
 
-                            const SizedBox(height: 16),
-
-                            // 🔒 Password field
-                            TextFormField(
-                              controller: model.passwordController,
-                              obscureText: model.obscureText,
-                              validator: (v) {
-                                if (v == null || v.isEmpty) {
-                                  return "Password should not be blank";
-                                }
-                                return null;
-                              },
-                              decoration: InputDecoration(
-                                hintText: "Password",
-                                hintStyle: const TextStyle(
-                                  fontSize: 16,
-                                  fontFamily: "PlaywriteUSModern",
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black54,
-                                ),
-                                prefixIcon: const Icon(
-                                  Icons.lock,
-                                  color: Colors.black54,
-                                ),
-                                suffixIcon: IconButton(
-                                  icon: Icon(
-                                    model.obscureText
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                    color: Colors.grey,
-                                  ),
-                                  onPressed: () {
-                                    model.updateVisibility(!model.obscureText);
+                                // 🔒 Password field
+                                CustomPasswordFormField(
+                                  hint: "Password",
+                                  controller: model.passwordController,
+                                  icon: Icons.lock_outlined,
+                                  obscureText: model.obscureText,
+                                  validator: (v) {
+                                    if (v == null || v.isEmpty) {
+                                      return "Password should not be blank";
+                                    }
+                                    return null;
                                   },
-                                ),
-                                filled: true,
-                                fillColor: Colors.white,
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide.none,
-                                ),
-                                isDense: true,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 16,
-                                  horizontal: 16,
-                                ),
-                              ),
-                            ),
-
-                            // Forgot Password
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: TextButton(
-                                onPressed: () {},
-                                child: const Text(
-                                  "Forgot Password?",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontFamily: "PlaywriteUSModern",
-                                    color: Colors.black54,
-                                    decoration: TextDecoration.underline,
+                                  suffixIcon: IconButton(
+                                    icon: Icon(
+                                      model.obscureText
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
+                                      color: Colors.grey,
+                                    ),
+                                    onPressed: () {
+                                      model.updateVisibility(
+                                        !model.obscureText,
+                                      );
+                                    },
                                   ),
                                 ),
+
+                                // Forgot Password
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: TextButton(
+                                    onPressed: () {},
+                                    child: const Text(
+                                      "Forgot Password?",
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontFamily: "PlaywriteUSModern",
+                                        color: Colors.black54,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 8),
+
+                                // Login Button
+                                ElevatedButton(
+                                  onPressed: () {
+                                    model.handleLogin(context);
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFFFDBA74),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(24),
+                                    ),
+                                    minimumSize: const Size.fromHeight(48),
+                                    elevation: 3,
+                                  ),
+                                  child: const Text(
+                                    "Login",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontFamily: "PlaywriteUSModern",
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // 🔗 Sign Up
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text(
+                              "Don’t have an account? ",
+                              style: TextStyle(
+                                color: Colors.black54,
+                                fontSize: 16,
+                                fontFamily: "PlaywriteUSModern",
                               ),
                             ),
-
-                            const SizedBox(height: 8),
-
-                            // Login Button
-                            ElevatedButton(
+                            TextButton(
                               onPressed: () {
-                                model.handleLogin(context);
+                                NavigationHelper.navigateToSignUp(context);
                               },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFFDBA74),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(24),
-                                ),
-                                minimumSize: const Size.fromHeight(48),
-                                elevation: 3,
-                              ),
                               child: const Text(
-                                "Login",
+                                "Sign up",
                                 style: TextStyle(
-                                  fontSize: 16,
+                                  color: Colors.black,
                                   fontFamily: "PlaywriteUSModern",
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  fontSize: 14,
+                                  decoration: TextDecoration.underline,
                                 ),
                               ),
                             ),
                           ],
                         ),
-                      ),
-                    ),
 
-                    const SizedBox(height: 16),
-
-                    // 🔗 Sign Up
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Text(
-                          "Don’t have an account? ",
-                          style: TextStyle(
-                            color: Colors.black54,
-                            fontSize: 16,
-                            fontFamily: "PlaywriteUSModern",
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            NavigationHelper.navigateToSignUp(context);
-                          },
-                          child: const Text(
-                            "Sign up",
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontFamily: "PlaywriteUSModern",
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              decoration: TextDecoration.underline,
-                            ),
-                          ),
-                        ),
+                        const SizedBox(height: 24),
                       ],
                     ),
-
-                    const SizedBox(height: 24),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ],
       ),
     );
   }

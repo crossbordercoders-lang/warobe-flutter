@@ -18,6 +18,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpo
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
+import 'package:wardrobe_flutter/core/events/item.delete.event.dart';
 import 'package:wardrobe_flutter/core/events/item.update.event.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -84,6 +85,8 @@ class AddItemViewModel extends BlockableViewModel {
   List<Closet> closets = <Closet>[];
 
   Item? category;
+  Item? subCategory;
+
   Set<int> selectedClosets = {};
 
   void init(BuildContext context) async {
@@ -100,6 +103,7 @@ class AddItemViewModel extends BlockableViewModel {
 
       textEditingController.text = wardrobe?.name ?? '';
       category = wardrobe?.category;
+      subCategory = wardrobe?.subcategory;
       selectedClosets = wardrobe?.wardrobes?.map((e) => e.id!).toSet() ?? {};
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
@@ -113,7 +117,15 @@ class AddItemViewModel extends BlockableViewModel {
   }
 
   void updateCategory(Item? value) {
+    if (value?.subCategories?.isEmpty == true) {
+      subCategory = null;
+    }
     category = value;
+    notifyListeners();
+  }
+
+  void updateSubCategory(Item? value) {
+    subCategory = value;
     notifyListeners();
   }
 
@@ -212,6 +224,7 @@ class AddItemViewModel extends BlockableViewModel {
         AddItemDTO(
           name: textEditingController.text,
           category: category!.id!,
+          subcategoryId: subCategory?.id,
           wardrobes: selectedClosets.toList(),
         ),
       );
@@ -297,13 +310,58 @@ class AddItemViewModel extends BlockableViewModel {
     }
   }
 
-  void add(Closet closet) {
-    selectedClosets.add(closet.id!);
+  void toggleItem(int id) {
+    if (selectedClosets.contains(id)) {
+      selectedClosets.remove(id);
+    } else {
+      selectedClosets.add(id);
+    }
     notifyListeners();
   }
 
-  void remove(Closet closet) {
-    selectedClosets.remove(closet.id!);
-    notifyListeners();
+  void confirmDeleteItem(BuildContext context) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text("Delete Item"),
+          content: const Text("Are you sure you want to delete this item?"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text("Cancel"),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: const Text("Delete"),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete == true && context.mounted) {
+      await deleteItem(context);
+    }
+  }
+
+  Future<void> deleteItem(BuildContext context) async {
+    try {
+      EasyLoading.show(status: 'Deleting item...', indicator: const Loader());
+      await _addItemEndpoint.deleteItem(wardrobe!.id!);
+
+      wardrobeEventBus.fire(ItemDeleteEvent(refresh: true, wardrobe: wardrobe));
+      EasyLoading.showSuccess('Deleted successfully...');
+      if (context.mounted) AutoRouter.of(context).pop();
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+    }
   }
 }

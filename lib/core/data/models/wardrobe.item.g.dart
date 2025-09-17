@@ -12,6 +12,9 @@ Wardrobe _$WardrobeFromJson(Map<String, dynamic> json) => Wardrobe(
   json['category'] == null
       ? null
       : Item.fromJson(json['category'] as Map<String, dynamic>),
+  json['subcategory'] == null
+      ? null
+      : Item.fromJson(json['subcategory'] as Map<String, dynamic>),
   json['occasion'] == null
       ? null
       : Item.fromJson(json['occasion'] as Map<String, dynamic>),
@@ -35,6 +38,7 @@ Map<String, dynamic> _$WardrobeToJson(Wardrobe instance) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
   'category': instance.category?.toJson(),
+  'subcategory': instance.subcategory?.toJson(),
   'occasion': instance.occasion?.toJson(),
   'season': instance.season?.toJson(),
   'pattern': instance.pattern?.toJson(),

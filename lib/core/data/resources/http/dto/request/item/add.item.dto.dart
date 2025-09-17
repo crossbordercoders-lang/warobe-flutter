@@ -26,6 +26,12 @@ class AddItemDTO {
   final int category;
 
   ///
+  /// category
+  ///
+  @JsonKey(name: 'subcategory_id')
+  final int? subcategoryId;
+
+  ///
   /// pattern
   ///
   @JsonKey(name: 'pattern_id')
@@ -52,6 +58,7 @@ class AddItemDTO {
   AddItemDTO({
     required this.name,
     required this.category,
+    this.subcategoryId,
     this.pattern,
     this.season,
     this.occasion,

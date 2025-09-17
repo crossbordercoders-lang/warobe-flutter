@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/profile.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
@@ -57,9 +56,24 @@ class _Profile extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 48,
-                    backgroundImage: NetworkImage(model.user?.avatar ?? ''),
-                    backgroundColor: Colors.grey[200],
+                    backgroundColor: Colors.grey[350],
+                    child: ClipOval(
+                      child: Image.network(
+                        model.user?.avatar ?? '',
+                        fit: BoxFit.cover,
+                        width: 96,
+                        height: 96,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            Icons.person_outlined,
+                            size: 48,
+                            color: Colors.grey[700],
+                          );
+                        },
+                      ),
+                    ),
                   ),
+
                   Positioned(
                     bottom: 0,
                     right: 0,
@@ -99,13 +113,25 @@ class _Profile extends StatelessWidget {
               /// Menu Items
               _buildMenuCard(
                 items: [
-                  _MenuItemData(Icons.checkroom_outlined, "My Outfits"),
+                  _MenuItemData(
+                    Icons.inventory_2_outlined,
+                    "My Items",
+                    onTap: () {
+                      model.navigateToMyItems(context);
+                    },
+                  ),
+                  _MenuItemData(
+                    Icons.checkroom_outlined,
+                    "My Outfits",
+                    onTap: () {
+                      model.navigateToMyOutfits(context);
+                    },
+                  ),
                   _MenuItemData(
                     Icons.wallet_outlined,
                     "My Credits",
-                    onTap: () => context.router.push(MyCreditsRoute()),
+                    onTap: () => model.navigateToMyCredits(context),
                   ),
-                  _MenuItemData(Icons.inventory_2_outlined, "My Wardrobe"),
                 ],
               ),
               const SizedBox(height: 16),

@@ -73,4 +73,16 @@ class ProfileViewModel extends BlockableViewModel {
   void navigateToEditProfile(BuildContext context) {
     NavigationHelper.navigateToEditProfile(context);
   }
+
+  void navigateToMyItems(BuildContext context) {
+    NavigationHelper.navigateToMyItems(context);
+  }
+
+  void navigateToMyOutfits(BuildContext context) {
+    NavigationHelper.navigateToMyOutfits(context);
+  }
+
+  void navigateToMyCredits(BuildContext context) {
+    NavigationHelper.navigateToMyCredits(context);
+  }
 }

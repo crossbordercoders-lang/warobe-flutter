@@ -1,11 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:wardrobe_flutter/core/data/models/closets.dart';
-import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/add.item.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.drop.down.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/select.chip.multiple.closet.dart';
 
 @RoutePage()
 class AddWardrobeItemScreen extends StatelessWidget {
@@ -36,9 +36,10 @@ class _AddItem extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () => AutoRouter.of(context).maybePop(),
         ),
+        iconTheme: IconThemeData(color: Colors.black87),
         title: Text(
           model.wardrobe != null ? "Edit Item" : "Add Item",
           style: TextStyle(
@@ -48,6 +49,16 @@ class _AddItem extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
+        actions: [
+          if (model.wardrobe != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => model.confirmDeleteItem(context),
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         child: Stack(
@@ -110,11 +121,11 @@ class _AddItem extends StatelessWidget {
 
                           const SizedBox(height: 16),
 
-                          _buildDropdown(
-                            'Category',
-                            'Choose category',
+                          CustomDropdown(
+                            label: 'Category',
+                            hint: "Select a category",
                             borderRadius: BorderRadius.all(Radius.circular(0)),
-                            placeholder: "Choose category *",
+                            placeholder: "Choose one",
                             items: model.categories,
                             value: model.category,
                             onChanged: (value) {
@@ -122,15 +133,34 @@ class _AddItem extends StatelessWidget {
                             },
                           ),
 
+                          if (model.category?.subCategories?.isNotEmpty == true)
+                            const SizedBox(height: 16),
+
+                          if (model.category?.subCategories?.isNotEmpty == true)
+                            CustomDropdown(
+                              label: 'Sub Category',
+                              hint: "Select a sub category",
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(0),
+                              ),
+                              placeholder: "Choose one",
+                              items: model.category?.subCategories ?? [],
+                              value: model.subCategory,
+                              onChanged: (value) {
+                                model.updateSubCategory(value);
+                              },
+                            ),
+
                           const SizedBox(height: 16),
 
-                          _buildSelectChipMultiple(
-                            'Wardrobes',
-                            'Choose wardrobes',
-                            context,
-                            borderRadius: BorderRadius.all(Radius.circular(0)),
-                            items: model.closets,
-                            values: model.selectedClosets,
+                          SelectChipMultiple(
+                            label: 'Wardrobes',
+                            items: model.closets
+                                .map((e) => ChipItem(e.id!, e.name ?? ''))
+                                .toList(),
+                            selectedValues: model.selectedClosets,
+                            addChipItem: (value) => model.toggleItem(value),
+                            removeChipItem: (value) => model.toggleItem(value),
                           ),
                         ],
                       ),
@@ -179,144 +209,6 @@ class _AddItem extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  /// Custom styled dropdown (flat, with icon + beige background)
-  Widget _buildDropdown(
-    String label,
-    String hint, {
-    required BorderRadius borderRadius,
-    required String placeholder,
-    required List<Item> items,
-    required Item? value,
-    required ValueChanged<Item?> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontFamily: "PlaywriteUSModern",
-            color: Colors.black87,
-          ),
-        ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField(
-          hint: Text(
-            hint,
-            style: const TextStyle(
-              fontSize: 16,
-              fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
-            ),
-          ),
-          initialValue: value,
-          items: items
-              .map(
-                (e) => DropdownMenuItem(
-                  value: e,
-                  child: Text(
-                    e.name ?? '',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: "PlaywriteUSModern",
-                    ),
-                  ),
-                ),
-              )
-              .toList(),
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(
-              fontSize: 16,
-              fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey.shade400),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Colors.grey, width: 1.5),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 12,
-            ),
-          ),
-          validator: (value) {
-            if (value == null) return 'Category should not be blank';
-            return null;
-          },
-        ),
-      ],
-    );
-  }
-
-  /// Custom styled dropdown (flat, with icon + beige background)
-  Widget _buildSelectChipMultiple(
-    String label,
-    String hint,
-    BuildContext context, {
-    required BorderRadius borderRadius,
-    required List<Closet> items,
-    required Set<int> values,
-  }) {
-    AddItemViewModel model = AddItemViewModel.provide(context);
-
-    return SizedBox(
-      width: double.infinity,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 14,
-              fontFamily: "PlaywriteUSModern",
-              color: Colors.black87,
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          Wrap(
-            spacing: 8,
-            children: model.closets.map((wardrobe) {
-              final isSelected = model.selectedClosets.contains(wardrobe.id!);
-
-              return FilterChip(
-                label: Text(
-                  wardrobe.name ?? '',
-                  style: const TextStyle(
-                    fontFamily: "PlaywriteUSModern",
-                    fontSize: 13,
-                  ),
-                ),
-                selected: isSelected,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                selectedColor: Color(0xFFFDBA74),
-                onSelected: (bool value) {
-                  if (value == true) {
-                    model.add(wardrobe);
-                  } else {
-                    model.remove(wardrobe);
-                  }
-                },
-              );
-            }).toList(),
-          ),
-        ],
       ),
     );
   }

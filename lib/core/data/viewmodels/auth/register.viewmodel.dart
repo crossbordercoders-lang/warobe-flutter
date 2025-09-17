@@ -7,6 +7,7 @@ import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/resources/enums/gender.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
@@ -50,7 +51,7 @@ class RegisterViewModel extends BlockableViewModel {
       TextEditingController();
   final TextEditingController birthYearController = TextEditingController();
 
-  String? gender;
+  Gender? gender;
   String countryCode = "+91";
   bool termsAgreed = false;
 
@@ -177,8 +178,8 @@ class RegisterViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  void updateGender(String? val) {
-    gender = val ?? '';
+  void updateGender(Gender? value) {
+    gender = value;
     notifyListeners();
   }
 
@@ -201,7 +202,7 @@ class RegisterViewModel extends BlockableViewModel {
           username: usernameController.text,
           firstName: firstNameController.text,
           lastName: lastNameController.text,
-          gender: gender == 'Male' ? 1 : 2,
+          gender: gender?.id ?? 1,
           email: emailController.text,
           countryCode: '+${initialNumber.countryCode}',
           phoneNumber: initialNumber.nsn,
