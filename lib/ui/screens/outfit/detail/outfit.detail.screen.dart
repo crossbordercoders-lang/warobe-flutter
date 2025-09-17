@@ -69,12 +69,15 @@ class _OutfitDetail extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  model.outfit?.ai?.original ?? '',
-                  width: double.infinity,
-                  fit: BoxFit.cover,
+              Hero(
+                tag: 'outfit-picture-${model.outfit?.id}',
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(
+                    model.outfit?.ai?.original ?? '',
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),

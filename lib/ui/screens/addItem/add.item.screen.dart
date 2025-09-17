@@ -78,10 +78,13 @@ class _AddItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  DashedCircleImagePicker(
-                    onTap: () => model.showImagePickerOptions(context),
-                    image: model.imageFilePath,
-                    url: model.wardrobe?.images?.original,
+                  Hero(
+                    tag: 'item-picture-${model.wardrobe?.id}',
+                    child: DashedCircleImagePicker(
+                      onTap: () => model.showImagePickerOptions(context),
+                      image: model.imageFilePath,
+                      url: model.wardrobe?.images?.original,
+                    ),
                   ),
 
                   const SizedBox(height: 24),

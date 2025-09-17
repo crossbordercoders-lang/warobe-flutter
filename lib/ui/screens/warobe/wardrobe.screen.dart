@@ -216,57 +216,60 @@ class _CategoryPageState extends State<CategoryPage> {
           final wardrobe = items[index];
           return GestureDetector(
             onTap: () => model.navigateToDetail(context, wardrobe),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /// Outfit Image with radius + shadow
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        12,
-                      ), // Rounded corners
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          spreadRadius: 1,
-                          blurRadius: 6,
-                          offset: const Offset(0, 3), // subtle shadow below
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        wardrobe.images?.thumb ?? '',
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        errorBuilder: (context, error, stackTrace) => Center(
-                          child: Image.asset(
-                            "assets/images/placeholder.png",
-                            fit: BoxFit.cover,
-                            width: double.infinity,
+            child: Hero(
+              tag: 'item-picture-${wardrobe.id}',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// Outfit Image with radius + shadow
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          12,
+                        ), // Rounded corners
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.08),
+                            spreadRadius: 1,
+                            blurRadius: 6,
+                            offset: const Offset(0, 3), // subtle shadow below
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.network(
+                          wardrobe.images?.thumb ?? '',
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          errorBuilder: (context, error, stackTrace) => Center(
+                            child: Image.asset(
+                              "assets/images/placeholder.png",
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 6),
+                  const SizedBox(height: 6),
 
-                /// Outfit Title
-                Text(
-                  wardrobe.name ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: "PlaywriteUSModern",
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF121417),
+                  /// Outfit Title
+                  Text(
+                    wardrobe.name ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: "PlaywriteUSModern",
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF121417),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

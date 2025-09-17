@@ -229,40 +229,45 @@ class _Closet extends StatelessWidget {
                                           ),
                                           highlightColor: Colors.grey
                                               .withValues(alpha: 0.1),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              boxShadow: [
-                                                BoxShadow(
-                                                  color: Colors.black
-                                                      .withValues(alpha: 0.08),
-                                                  spreadRadius: 1,
-                                                  blurRadius: 6,
-                                                  offset: const Offset(
-                                                    0,
-                                                    3,
-                                                  ), // subtle shadow below
+                                          child: Hero(
+                                            tag: 'outfit-picture-${item.id}',
+                                            child: Container(
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                boxShadow: [
+                                                  BoxShadow(
+                                                    color: Colors.black
+                                                        .withValues(
+                                                          alpha: 0.08,
+                                                        ),
+                                                    spreadRadius: 1,
+                                                    blurRadius: 6,
+                                                    offset: const Offset(
+                                                      0,
+                                                      3,
+                                                    ), // subtle shadow below
+                                                  ),
+                                                ],
+                                              ),
+                                              child: ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                child: Image.network(
+                                                  item.ai?.original ?? '',
+                                                  fit: BoxFit.cover,
+                                                  width: double.infinity,
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) => Image.asset(
+                                                        'assets/images/placeholder.png',
+                                                        fit: BoxFit.cover,
+                                                        height: double.infinity,
+                                                      ),
                                                 ),
-                                              ],
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                              child: Image.network(
-                                                item.ai?.original ?? '',
-                                                fit: BoxFit.cover,
-                                                width: double.infinity,
-                                                errorBuilder:
-                                                    (
-                                                      context,
-                                                      error,
-                                                      stackTrace,
-                                                    ) => Image.asset(
-                                                      'assets/images/placeholder.png',
-                                                      fit: BoxFit.cover,
-                                                      height: double.infinity,
-                                                    ),
                                               ),
                                             ),
                                           ),
@@ -397,72 +402,75 @@ class _Closet extends StatelessWidget {
                                 model.navigateToAddItemScreen(context, item),
                             splashColor: Colors.grey.withValues(alpha: 0.2),
                             highlightColor: Colors.grey.withValues(alpha: 0.1),
-                            child: Stack(
-                              children: [
-                                Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(
-                                          alpha: 0.08,
-                                        ),
-                                        spreadRadius: 1,
-                                        blurRadius: 6,
-                                        offset: const Offset(
-                                          0,
-                                          3,
-                                        ), // subtle shadow below
-                                      ),
-                                    ],
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: AspectRatio(
-                                    aspectRatio: 1 / 1,
-                                    child: ClipRRect(
+                            child: Hero(
+                              tag: 'item-picture-${item.id}',
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
-                                      child: Image.network(
-                                        item.images?.original ?? '',
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (
-                                              context,
-                                              error,
-                                              stackTrace,
-                                            ) => Image.asset(
-                                              'assets/images/placeholder.png',
-                                              fit: BoxFit.cover,
-                                            ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-
-                                // 🗑️ Small delete icon at top-right
-                                Positioned(
-                                  top: 6,
-                                  right: 6,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      model.deleteItem(context, item);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        color: Colors.black.withValues(
-                                          alpha: 0.4,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.08,
+                                          ),
+                                          spreadRadius: 1,
+                                          blurRadius: 6,
+                                          offset: const Offset(
+                                            0,
+                                            3,
+                                          ), // subtle shadow below
                                         ),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.delete_outline,
-                                        size: 16,
-                                        color: Colors.white,
+                                      ],
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: AspectRatio(
+                                      aspectRatio: 1 / 1,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: Image.network(
+                                          item.images?.original ?? '',
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (
+                                                context,
+                                                error,
+                                                stackTrace,
+                                              ) => Image.asset(
+                                                'assets/images/placeholder.png',
+                                                fit: BoxFit.cover,
+                                              ),
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+
+                                  // 🗑️ Small delete icon at top-right
+                                  Positioned(
+                                    top: 6,
+                                    right: 6,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        model.deleteItem(context, item);
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.4,
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const Icon(
+                                          Icons.delete_outline,
+                                          size: 16,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           );
                         },
