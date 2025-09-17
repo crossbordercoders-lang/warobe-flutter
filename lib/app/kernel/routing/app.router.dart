@@ -31,8 +31,11 @@ part 'app.router.gr.dart';
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
   @override
-  List<CustomRoute> get routes => [
-    CustomRoute(
+  RouteType get defaultRouteType => const RouteType.cupertino();
+
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
@@ -41,28 +44,28 @@ class AppRouter extends RootStackRouter {
       initial: true,
       // guards: [AuthGuard()],
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: OnBoardingRoute.page,
       path: '/onboard',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: AuthRoute.page,
       path: '/login',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: SignupRoute.page,
       path: '/signup',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
@@ -75,84 +78,84 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: ProfileRoute.page,
       path: '/profile-screen',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: MyCreditsRoute.page,
       path: '/mycredits-screen',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: OutfitChooserRoute.page,
       path: '/image-chooser',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: OutfitResultRoute.page,
       path: '/outfit-result',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: OutfitDetailRoute.page,
       path: '/outfit-detail',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: AddWardrobeItemRoute.page,
       path: '/add-wardrobe-item',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: OTPRoute.page,
       path: '/otp-screen',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: ClosetDetailRoute.page,
       path: '/closet-detail-screen',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: MyOutfitRoute.page,
       path: '/my-outfits',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: CreateClosetRoute.page,
       path: '/create-closet',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
       page: MyItemsRoute.page,
       path: '/my-items',
     ),
-    CustomRoute(
+    AutoRoute(
       // transitionsBuilder: TransitionsBuilders.fadeIn,
       // duration: Duration(microseconds: 300),
       // reverseDuration: Duration(microseconds: 300),
