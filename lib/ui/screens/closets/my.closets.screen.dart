@@ -94,10 +94,13 @@ class ClosetItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: () {
         NavigationHelper.navigateToClosetDetail(context, closet);
       },
+      borderRadius: BorderRadius.circular(16),
+      splashColor: Colors.grey.withValues(alpha: 0.2),
+      highlightColor: Colors.grey.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,

@@ -103,6 +103,14 @@ class ClosetDetailViewModel extends BlockableViewModel {
     }
   }
 
+  void navigateToOutfitDetail(BuildContext context, Outfit outfit) {
+    NavigationHelper.navigateToOutfitDetail(context, outfit);
+  }
+
+  void navigateToAddItemScreen(BuildContext context, Wardrobe wardrobe) {
+    NavigationHelper.navigateToAddItemScreen(context, wardrobe);
+  }
+
   void navigateToMyOutfits(BuildContext context) {
     NavigationHelper.navigateToMyOutfits(context, closet: closet);
   }

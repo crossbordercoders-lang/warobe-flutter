@@ -105,7 +105,7 @@ class Home extends StatelessWidget {
                                   ? model.outfits[index]
                                   : null;
 
-                              return GestureDetector(
+                              return InkWell(
                                 onTap: outfit != null
                                     ? () {
                                         model.navigateToOutfitDetail(
@@ -114,6 +114,11 @@ class Home extends StatelessWidget {
                                         );
                                       }
                                     : null,
+                                borderRadius: BorderRadius.circular(16),
+                                splashColor: Colors.grey.withValues(alpha: 0.2),
+                                highlightColor: Colors.grey.withValues(
+                                  alpha: 0.1,
+                                ),
                                 child: Container(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(16),
@@ -292,10 +297,17 @@ class Home extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 final item = model.closets[index];
 
-                                return GestureDetector(
+                                return InkWell(
                                   onTap: () => model.navigateToClosetDetail(
                                     context,
                                     item,
+                                  ),
+                                  borderRadius: BorderRadius.circular(16),
+                                  splashColor: Colors.grey.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                  highlightColor: Colors.grey.withValues(
+                                    alpha: 0.1,
                                   ),
                                   child: _buildAlternativeLook(
                                     "${item.name}",

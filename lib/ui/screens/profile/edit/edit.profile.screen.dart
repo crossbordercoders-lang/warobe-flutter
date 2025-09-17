@@ -74,7 +74,7 @@ class _EditProfile extends StatelessWidget {
                   KeyboardActions(
                     config: model.buildKeyboardConfig(context),
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
                       child: Form(
                         key: model.formKey,
                         child: Column(
@@ -85,7 +85,7 @@ class _EditProfile extends StatelessWidget {
                                 children: [
                                   CircleAvatar(
                                     radius: 48,
-                                    backgroundColor: Colors.grey[350],
+                                    backgroundColor: Colors.grey[700],
                                     child: ClipOval(
                                       child: Image.network(
                                         model.user?.avatar ?? '',

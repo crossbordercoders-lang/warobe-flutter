@@ -114,7 +114,7 @@ class HomeViewModel extends BlockableViewModel {
   }
 
   void navigateToOutfitDetail(BuildContext context, Outfit outfit) {
-    // NavigationHelper.navigateToOutfitDetail(context, outfit);
+    NavigationHelper.navigateToOutfitDetail(context, outfit);
   }
 
   void showCreateOutfitDialog(BuildContext context) async {

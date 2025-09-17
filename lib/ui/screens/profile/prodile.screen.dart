@@ -46,7 +46,7 @@ class _Profile extends StatelessWidget {
       body: CustomPaint(
         painter: DotBackgroundPainter(),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -56,7 +56,7 @@ class _Profile extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 48,
-                    backgroundColor: Colors.grey[350],
+                    backgroundColor: Colors.grey[700],
                     child: ClipOval(
                       child: Image.network(
                         model.user?.avatar ?? '',
