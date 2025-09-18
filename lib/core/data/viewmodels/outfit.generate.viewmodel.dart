@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
@@ -64,6 +66,8 @@ class OutfitGenerateViewModel extends BlockableViewModel {
 
   bool get isCreatingOutfit => _isCreatingOutfit;
 
+  final StorageInterface _localStorage = injector<StorageInterface>();
+
   ///
   /// Build this ViewModel
   ///
@@ -75,7 +79,9 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitGenerateViewModel>(
       create: (BuildContext context) =>
-          OutfitGenerateViewModel(outfitName: name)..getCategories(context),
+          OutfitGenerateViewModel(outfitName: name)
+            ..init(context)
+            ..getCategories(context),
       update: (_, AuthState state, OutfitGenerateViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -87,7 +93,10 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   ///
   /// Provide a built ViewModel
   ///
-  static OutfitGenerateViewModel provide(BuildContext context, {bool listen = true}) {
+  static OutfitGenerateViewModel provide(
+    BuildContext context, {
+    bool listen = true,
+  }) {
     return Provider.of<OutfitGenerateViewModel>(context, listen: listen);
   }
 
@@ -296,6 +305,32 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     );
 
     return allRequiredSelected;
+  }
+
+  void removeItem(Wardrobe item) {
+    selectedItems.remove(item);
+    notifyListeners();
+  }
+
+  bool isFirstTimeTutorial = false;
+  bool isInfoVisible = false;
+
+  void init(BuildContext context) async {
+    isFirstTimeTutorial =
+        await _localStorage.retrieveBool('outfit-gen-info') ?? false;
+    notifyListeners();
+  }
+
+  void updateIsFirstTimeTutorial() async {
+    await _localStorage.save('outfit-gen-info', true);
+    isFirstTimeTutorial = true;
+    isInfoVisible = !isInfoVisible;
+    notifyListeners();
+  }
+
+  void displayInfo() {
+    isInfoVisible = !isInfoVisible;
+    notifyListeners();
   }
 }
 

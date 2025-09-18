@@ -8,6 +8,7 @@ import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.generate.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/generate.outfit.overlay.dart';
 
 @RoutePage()
 class OutfitChooserScreen extends StatelessWidget {
@@ -31,64 +32,88 @@ class _Outfit extends StatelessWidget {
   Widget build(BuildContext context) {
     OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF0F0F8),
+    return Stack(
+      children: [
+        Scaffold(
+          backgroundColor: const Color(0xFFF0F0F8),
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => AutoRouter.of(context).maybePop(),
-        ),
-        centerTitle: true,
-        title: Text(
-          'Style Generator',
-          style: TextStyle(
-            fontSize: 20.0,
-            color: Color(0xFF3B2E2E),
-            fontWeight: FontWeight.normal,
-            fontFamily: 'PlaywriteUSTrad',
-          ),
-        ),
-      ),
-
-      body: CustomPaint(
-        painter: DotBackgroundPainter(),
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  if (model.categories.isNotEmpty) _Category(),
-
-                  if (model.clothingData.isNotEmpty)
-                    Expanded(child: _CentralDisplayArea()),
-
-                  if (model.clothingData.isNotEmpty) _WardrobeItem(),
-
-                  const SizedBox(height: 64),
-                ],
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => AutoRouter.of(context).maybePop(),
+            ),
+            centerTitle: true,
+            title: Text(
+              'Style Generator',
+              style: TextStyle(
+                fontSize: 20.0,
+                color: Color(0xFF3B2E2E),
+                fontWeight: FontWeight.normal,
+                fontFamily: 'PlaywriteUSTrad',
               ),
-
-              // Stick CreditSection to bottom
-              Align(alignment: Alignment.bottomCenter, child: _CreditSection()),
-
-              // This widget handles the flying animation on top of the UI
-              if (model.currentAnimation != null) _FlyingItem(),
-
-              /// --- Dimmed overlay with loader ---
-              // if (model.isCreatingOutfit)
-              //   Positioned.fill(
-              //     child: Container(
-              //       color: Colors.black.withValues(alpha: 0.5), // dim background
-              //       child: Center(child: InstantLottie()),
-              //     ),
-              //   ),
+            ),
+            iconTheme: IconThemeData(color: Colors.black87),
+            actions: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8),
+                child: IconButton(
+                  onPressed: () {
+                    model.displayInfo();
+                  },
+                  icon: Icon(Icons.info_outlined),
+                ),
+              ),
             ],
           ),
+
+          body: CustomPaint(
+            painter: DotBackgroundPainter(),
+            child: SafeArea(
+              child: Stack(
+                children: [
+                  Column(
+                    children: [
+                      if (model.categories.isNotEmpty) _Category(),
+
+                      if (model.clothingData.isNotEmpty)
+                        Expanded(child: _CentralDisplayArea()),
+
+                      if (model.clothingData.isNotEmpty) _WardrobeItem(),
+
+                      const SizedBox(height: 64),
+                    ],
+                  ),
+
+                  // Stick CreditSection to bottom
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: _CreditSection(),
+                  ),
+
+                  // This widget handles the flying animation on top of the UI
+                  if (model.currentAnimation != null) _FlyingItem(),
+
+                  /// --- Dimmed overlay with loader ---
+                  // if (model.isCreatingOutfit)
+                  //   Positioned.fill(
+                  //     child: Container(
+                  //       color: Colors.black.withValues(alpha: 0.5), // dim background
+                  //       child: Center(child: InstantLottie()),
+                  //     ),
+                  //   ),
+                ],
+              ),
+            ),
+          ),
         ),
-      ),
+
+        if (model.isFirstTimeTutorial == false || model.isInfoVisible)
+          GenerateOutfitInfoOverlay(
+            onClose: () => model.updateIsFirstTimeTutorial(),
+          ),
+      ],
     );
   }
 }
@@ -330,27 +355,60 @@ class _CentralDisplayArea extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             opacity: isAnimatingItem ? 0.0 : 1.0,
             // Hide item while it's flying
-            child: Container(
-              width: 64,
-              height: 64,
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.1),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              child: ClipOval(
-                child: Image.network(
-                  item.images?.thumb ?? '',
-                  fit: BoxFit.contain,
+                  child: ClipOval(
+                    child: Image.network(
+                      item.images?.thumb ?? '',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
                 ),
-              ),
+                // Close button with larger clickable area
+                Positioned(
+                  top: -10,
+                  right: -10,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () {
+                      model.removeItem(
+                        item,
+                      ); // implement removeItem in ViewModel
+                    },
+                    child: Container(
+                      width: 28,
+                      // larger hitbox
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: Colors.red,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.close,
+                        size: 16, // small icon inside
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
