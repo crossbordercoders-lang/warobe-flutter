@@ -22,8 +22,11 @@ class DataResponse {
   /// pagination
   final Meta? meta;
 
+  @JsonKey(name: 'url')
+  final String? purchaseUrl;
+
   /// constructor
-  DataResponse(this.body, this.meta);
+  DataResponse(this.body, this.meta, this.purchaseUrl);
 
   /// Get data
 

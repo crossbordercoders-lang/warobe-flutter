@@ -112,4 +112,10 @@ class NavigationHelper {
   static void navigateToMyCredits(BuildContext context) {
     context.router.root.push(MyCreditsRoute());
   }
+
+  static void navigateToWebView(BuildContext context, String? purchaseUrl) {
+    context.router.root.push(
+      PurchaseRoute(purchaseUrl: purchaseUrl.toString()),
+    );
+  }
 }

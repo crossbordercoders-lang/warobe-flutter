@@ -53,4 +53,31 @@ abstract class UserEndpoint {
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<void> deleteAccount();
+
+  /// Authentication
+  @GET('packs')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
+  Future<DataResponse> packs();
+
+  /// Authentication
+  @GET('users/histories')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
+  Future<DataResponse> histories();
+
+  /// Authentication
+  @POST('pack/{id}/purchase')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
+  Future<DataResponse> purchase(@Path('id') int id);
 }

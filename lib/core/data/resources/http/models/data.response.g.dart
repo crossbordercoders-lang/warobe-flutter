@@ -11,10 +11,15 @@ DataResponse _$DataResponseFromJson(Map<String, dynamic> json) => DataResponse(
   json['meta'] == null
       ? null
       : Meta.fromJson(json['meta'] as Map<String, dynamic>),
+  json['url'] as String?,
 );
 
 Map<String, dynamic> _$DataResponseToJson(DataResponse instance) =>
-    <String, dynamic>{'data': instance.body, 'meta': instance.meta};
+    <String, dynamic>{
+      'data': instance.body,
+      'meta': instance.meta,
+      'url': instance.purchaseUrl,
+    };
 
 Pagination _$PaginationFromJson(Map<String, dynamic> json) => Pagination(
   total: (json['total'] as num).toInt(),

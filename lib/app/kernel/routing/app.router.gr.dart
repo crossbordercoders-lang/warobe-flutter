@@ -527,6 +527,53 @@ class ProfileRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PurchaseScreen]
+class PurchaseRoute extends PageRouteInfo<PurchaseRouteArgs> {
+  PurchaseRoute({
+    Key? key,
+    required String purchaseUrl,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PurchaseRoute.name,
+         args: PurchaseRouteArgs(key: key, purchaseUrl: purchaseUrl),
+         initialChildren: children,
+       );
+
+  static const String name = 'PurchaseRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PurchaseRouteArgs>();
+      return PurchaseScreen(key: args.key, purchaseUrl: args.purchaseUrl);
+    },
+  );
+}
+
+class PurchaseRouteArgs {
+  const PurchaseRouteArgs({this.key, required this.purchaseUrl});
+
+  final Key? key;
+
+  final String purchaseUrl;
+
+  @override
+  String toString() {
+    return 'PurchaseRouteArgs{key: $key, purchaseUrl: $purchaseUrl}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PurchaseRouteArgs) return false;
+    return key == other.key && purchaseUrl == other.purchaseUrl;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ purchaseUrl.hashCode;
+}
+
+/// generated route for
 /// [RootScreen]
 class RootRoute extends PageRouteInfo<void> {
   const RootRoute({List<PageRouteInfo>? children})
