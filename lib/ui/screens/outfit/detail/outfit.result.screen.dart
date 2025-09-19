@@ -185,7 +185,7 @@ class _OutfitState extends State<_Outfit> with SingleTickerProviderStateMixin {
                       Expanded(
                         child: ElevatedButton.icon(
                           onPressed: () {
-                            model.navigateToDetail(context);
+                            model.navigateToOutfitDetailPopAndPush(context);
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFF9D885),

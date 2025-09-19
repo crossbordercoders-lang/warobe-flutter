@@ -75,8 +75,8 @@ class OutfitResultViewModel extends BlockableViewModel {
     notifyListeners();
   }
 
-  void navigateToDetail(BuildContext context) {
-    NavigationHelper.navigateToOutfitDetail(context, outfit!);
+  void navigateToOutfitDetailPopAndPush(BuildContext context) {
+    NavigationHelper.navigateToOutfitDetailPopAndPush(context, outfit!);
   }
 
   void showCreateOutfitDialog(BuildContext context) async {

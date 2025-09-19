@@ -171,7 +171,10 @@ class _Category extends StatelessWidget {
       height: size.height * 0.09,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: size.width * 0.02,
+          vertical: size.height * 0.015,
+        ),
         itemCount: model.clothingData.keys.length,
         separatorBuilder: (_, _) => SizedBox(width: size.width * 0.02),
         itemBuilder: (context, index) {
@@ -182,7 +185,10 @@ class _Category extends StatelessWidget {
             onTap: () => model.onCategorySelected(category, context),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: EdgeInsets.symmetric(
+                horizontal: size.width * 0.06,
+                vertical: size.height * 0.01,
+              ),
               decoration: BoxDecoration(
                 color: isSelected
                     ? const Color(0xFFFDBA74)
