@@ -160,13 +160,13 @@ class _OutfitEndpoint implements OutfitEndpoint {
   }
 
   @override
-  Future<DataResponse> deleteOutfit(int id) async {
+  Future<void> deleteOutfit(int id) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<DataResponse>(
+    final _options = _setStreamType<void>(
       Options(
             method: 'DELETE',
             headers: _headers,
@@ -181,15 +181,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late DataResponse _value;
-    try {
-      _value = DataResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
-      rethrow;
-    }
-    return _value;
+    await _dio.fetch<void>(_options);
   }
 
   @override

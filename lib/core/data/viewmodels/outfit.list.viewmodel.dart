@@ -312,8 +312,9 @@ class OutfitListViewModel extends BlockableViewModel {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
       if (event is OutfitDeleteEvent) {
         if (event.refresh) {
-          if (event.outfit != null && context.mounted) {
-            outfits.remove(event.outfit);
+          final index = outfits.indexWhere((e) => e.id == event.outfit?.id);
+          if (index != -1) {
+            outfits.removeAt(index);
           }
           notifyListeners();
           wardrobeEventBus.complete(OutfitDeleteEvent());

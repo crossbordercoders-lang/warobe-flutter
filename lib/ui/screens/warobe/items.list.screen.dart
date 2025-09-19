@@ -34,10 +34,6 @@ class _Outfit extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => AutoRouter.of(context).maybePop(),
-        ),
         iconTheme: IconThemeData(color: Colors.black),
         title: const Text(
           "My Items",

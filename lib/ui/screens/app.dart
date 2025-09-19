@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:provider/provider.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
@@ -66,12 +67,24 @@ class _AppState extends State<App> {
             ),
             builder: EasyLoading.init(
               builder: (context, child) {
-                // 🔑 Force consistent text scaling across all devices
-                return MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                  child: child!,
+                return UpgradeAlert(
+                  dialogStyle: UpgradeDialogStyle.material,
+                  upgrader: Upgrader(
+                    durationUntilAlertAgain: const Duration(days: 1),
+                  ),
+                  cupertinoButtonTextStyle: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                    fontFamily: "PlaywriteUSModern",
+                  ),
+                  navigatorKey: _appRouter.navigatorKey,
+                  showIgnore: false,
+                  child: MediaQuery(
+                    data: MediaQuery.of(
+                      context,
+                    ).copyWith(textScaler: const TextScaler.linear(1.0)),
+                    child: child!,
+                  ),
                 );
               },
             ),

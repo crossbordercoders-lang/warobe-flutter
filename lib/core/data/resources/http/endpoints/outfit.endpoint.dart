@@ -56,7 +56,7 @@ abstract class OutfitEndpoint {
   @DELETE('outfits/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  Future<DataResponse> deleteOutfit(@Path('id') int id);
+  Future<void> deleteOutfit(@Path('id') int id);
 
   /// get outfits
   @GET('outfits')
