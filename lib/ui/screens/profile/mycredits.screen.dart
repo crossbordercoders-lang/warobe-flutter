@@ -51,127 +51,159 @@ class _MyCredits extends StatelessWidget {
           ? Center(child: Loader())
           : CustomPaint(
               painter: DotBackgroundPainter(),
-              child: Column(
-                children: [
-                  /// Top balance section
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 8),
-                        Text(
-                          "Current Balance: ${model.user?.credits} Credit(s)",
-                          style: TextStyle(
-                            fontFamily: "PlaywriteUSModern",
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF121417),
+              child: SingleChildScrollView(
+                physics: BouncingScrollPhysics(),
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    // Current Balance
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 6,
+                            offset: const Offset(0, 3),
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          const Text(
+                            "Current Balance",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.black54,
+                              fontFamily: "PlaywriteUSModern",
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            "${model.user?.credits}",
+                            style: const TextStyle(
+                              fontSize: 40,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: "PlaywriteUSModern",
+                              color: Colors.black87,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            "1 Outfit = 1 Credits",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontFamily: "PlaywriteUSModern",
+                              color: Colors.black54,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
 
-                  /// Scrollable body
-                  Expanded(
-                    child: SingleChildScrollView(
-                      physics: BouncingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
+                    const SizedBox(height: 24),
+
+                    // Top Up Packages
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        "Top Up Packages",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    Column(
+                      children: model.packs.map((p) {
+                        return CreditPackCard(
+                          name: p.name,
+                          credits: p.credits,
+                          price: p.price.toDouble(),
+                          currency: p.currency,
+                          onTap: () {
+                            model.purchase(context, p);
+                          },
+                        );
+                      }).toList(),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Usage History
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text(
+                        "Usage History",
+                        style: TextStyle(
+                          fontFamily: "PlaywriteUSModern",
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: model.histories.entries.map((entry) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              model.formatTransactionDate(entry.key),
+                              style: const TextStyle(
+                                fontFamily: "PlaywriteUSModern",
+                                fontSize: 14,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            ...entry.value.map((tx) {
+                              final time = model.formatTime(tx.createdAt);
+                              return TransactionItem(
+                                summary: tx.summary,
+                                time: time,
+                                amount: tx.modelValue,
+                                type: tx.modelType,
+                              );
+                            }),
+                            const SizedBox(height: 16),
+                          ],
+                        );
+                      }).toList(),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    /// Weekly outfits + balance warning
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 6,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          /// Packs section
-                          const Text(
-                            "Top Up Credits",
-                            style: TextStyle(
-                              fontFamily: "PlaywriteUSModern",
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Column(
-                            children: model.packs.map((p) {
-                              return CreditPackCard(
-                                name: p.name,
-                                credits: p.credits,
-                                price: p.price.toDouble(),
-                                currency: p.currency,
-                                onTap: () {
-                                  model.purchase(context, p);
-                                },
-                              );
-                            }).toList(),
-                          ),
-
-                          const SizedBox(height: 24),
-
-                          /// Transaction history
-                          const Text(
-                            "Usage History",
-                            style: TextStyle(
-                              fontFamily: "PlaywriteUSModern",
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: model.histories.entries.map((entry) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    model.formatTransactionDate(entry.key),
-                                    style: const TextStyle(
-                                      fontFamily: "PlaywriteUSModern",
-                                      fontSize: 14,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  ...entry.value.map((tx) {
-                                    final time = model.formatTime(tx.createdAt);
-                                    return TransactionItem(
-                                      summary: tx.summary,
-                                      time: time,
-                                      amount: tx.modelValue,
-                                      type: tx.modelType,
-                                    );
-                                  }),
-                                  const SizedBox(height: 16),
-                                ],
-                              );
-                            }).toList(),
-                          ),
-
-                          const SizedBox(height: 24),
-
-                          /// Weekly outfits + balance warning
-                          Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade200,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
+                          Row(
+                            children: [
+                              Expanded(
+                                child: const Text(
                                   "Outfits Generated This Week",
                                   style: TextStyle(
                                     fontFamily: "PlaywriteUSModern",
@@ -179,55 +211,35 @@ class _MyCredits extends StatelessWidget {
                                     color: Color(0xFF121417),
                                   ),
                                 ),
-                                const SizedBox(height: 12),
-                                LinearProgressIndicator(
-                                  value: 5 / 7,
-                                  color: const Color(0xFFF2B77A),
-                                  backgroundColor: Colors.yellow.shade100,
-                                ),
-                                const SizedBox(height: 8),
-                                const Align(
-                                  alignment: Alignment.centerRight,
-                                  child: Text(
-                                    "5/7",
-                                    style: TextStyle(
-                                      fontFamily: "PlaywriteUSModern",
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xFF121417),
-                                    ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Align(
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  "5/7",
+                                  style: TextStyle(
+                                    fontFamily: "PlaywriteUSModern",
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF121417),
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-
-                          const SizedBox(height: 24),
-
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.orange),
-                              borderRadius: BorderRadius.circular(12),
-                              color: Colors.yellow.shade50,
-                            ),
-                            child: const Center(
-                              child: Text(
-                                "Low balance! Top up to keep generating outfits.",
-                                style: TextStyle(
-                                  fontFamily: "PlaywriteUSModern",
-                                  fontSize: 14,
-                                  color: Colors.brown,
-                                ),
                               ),
-                            ),
+                            ],
                           ),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 12),
+                          LinearProgressIndicator(
+                            value: 5 / 7,
+                            color: const Color(0xFFF2B77A),
+                            backgroundColor: Colors.yellow.shade100,
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                ],
+
+                    const SizedBox(height: 24),
+                  ],
+                ),
               ),
             ),
     );
@@ -255,60 +267,67 @@ class CreditPackCard extends StatelessWidget {
   Widget build(BuildContext context) {
     CreditsViewModel model = CreditsViewModel.provide(context);
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 6,
-              offset: const Offset(0, 3),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  "$credits Credit(s) - ${model.formatCurrency(price, currency, context)}",
+                  style: const TextStyle(
+                    fontFamily: "PlaywriteUSModern",
+                    fontSize: 14,
+                    color: Color(0xFF78716C),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.star, color: const Color(0xFFF2B77A), size: 28),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      fontFamily: "PlaywriteUSModern",
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    "$credits Credits",
-                    style: const TextStyle(
-                      fontFamily: "PlaywriteUSModern",
-                      fontSize: 14,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
+          ),
+
+          ElevatedButton(
+            onPressed: onTap,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.grey[200],
+              foregroundColor: Colors.black87,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
-            Text(
-              model.formatCurrency(price, currency, context),
-              style: const TextStyle(
+            child: const Text(
+              "Top Up",
+              style: TextStyle(
                 fontFamily: "PlaywriteUSModern",
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF121417),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -342,12 +361,20 @@ class TransactionItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            type == ModelType.outfit
-                ? Icons.auto_awesome_outlined
-                : Icons.credit_card_outlined,
-            color: Colors.black,
-            size: 20,
+          CircleAvatar(
+            backgroundColor: type == ModelType.outfit
+                ? Color(0xFFFEE2E2)
+                : Color(0xFFDCFCE7),
+            radius: 24,
+            child: Icon(
+              type == ModelType.outfit
+                  ? Icons.checkroom_outlined
+                  : Icons.add_outlined,
+              color: type == ModelType.outfit
+                  ? Color(0xFFDC2626)
+                  : Color(0xFF16A34A),
+              size: 20,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -381,7 +408,7 @@ class TransactionItem extends StatelessWidget {
               fontFamily: "PlaywriteUSModern",
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: isCredit ? Color(0xFF22C55E) : Color(0xFFEF4444),
+              color: isCredit ? Color(0xFFDC2626) : Color(0xFF16A34A),
             ),
           ),
         ],

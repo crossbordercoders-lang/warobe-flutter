@@ -94,7 +94,7 @@ class CreditsViewModel extends BlockableViewModel {
     }
   }
 
-  void getHistory(BuildContext context) async {
+  Future<void> getHistory(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
       final response = await _userEndpoint.histories();
@@ -186,6 +186,7 @@ class CreditsViewModel extends BlockableViewModel {
         if (event.refresh) {
           wardrobeEventBus.complete(PurchaseEvent());
           await authenticationService.reload();
+          if (context.mounted) await getHistory(context);
         }
       }
     });
