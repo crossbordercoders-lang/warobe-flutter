@@ -89,9 +89,6 @@ class _Outfit extends StatelessWidget {
                     final item = model.items[index];
                     final isSelected = model.selectedItems.contains(item.id);
 
-                    debugPrint('item.id ${item.id}');
-                    debugPrint('item.id ${model.selectedItems}');
-
                     return GestureDetector(
                       onTap: () {
                         if (model.closet != null) {
@@ -100,91 +97,99 @@ class _Outfit extends StatelessWidget {
                           model.navigateToDetail(context, item);
                         }
                       },
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          /// Outfit Image with radius + shadow
-                          Expanded(
-                            child: Stack(
-                              children: [
-                                Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    // Rounded corners
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withValues(
-                                          alpha: 0.08,
+                      child: Hero(
+                        tag: 'item-picture-${item.id}',
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            /// Outfit Image with radius + shadow
+                            Expanded(
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(12),
+                                      // Rounded corners
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withValues(
+                                            alpha: 0.08,
+                                          ),
+                                          spreadRadius: 1,
+                                          blurRadius: 6,
+                                          offset: const Offset(
+                                            0,
+                                            3,
+                                          ), // subtle shadow below
                                         ),
-                                        spreadRadius: 1,
-                                        blurRadius: 6,
-                                        offset: const Offset(
-                                          0,
-                                          3,
-                                        ), // subtle shadow below
+                                      ],
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.network(
+                                        item.images?.original ?? '',
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        errorBuilder:
+                                            (
+                                              context,
+                                              error,
+                                              stackTrace,
+                                            ) => Image.asset(
+                                              "assets/images/placeholder.png",
+                                              fit: BoxFit.cover,
+                                            ),
                                       ),
-                                    ],
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: Image.network(
-                                      item.images?.original ?? '',
-                                      fit: BoxFit.cover,
-                                      width: double.infinity,
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              Image.asset(
-                                                "assets/images/placeholder.png",
-                                                fit: BoxFit.cover,
-                                              ),
                                     ),
                                   ),
-                                ),
 
-                                // ✅ Selection overlay
-                                if (model.closet != null)
-                                  Positioned.fill(
-                                    child: AnimatedContainer(
-                                      duration: const Duration(
-                                        milliseconds: 200,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: isSelected
-                                            ? Colors.black.withValues(
-                                                alpha: 0.4,
+                                  // ✅ Selection overlay
+                                  if (model.closet != null)
+                                    Positioned.fill(
+                                      child: AnimatedContainer(
+                                        duration: const Duration(
+                                          milliseconds: 200,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: isSelected
+                                              ? Colors.black.withValues(
+                                                  alpha: 0.4,
+                                                )
+                                              : Colors.transparent,
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
+                                        child: isSelected
+                                            ? const Center(
+                                                child: Icon(
+                                                  Icons.check_circle,
+                                                  color: Colors.white,
+                                                  size: 40,
+                                                ),
                                               )
-                                            : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(12),
+                                            : null,
                                       ),
-                                      child: isSelected
-                                          ? const Center(
-                                              child: Icon(
-                                                Icons.check_circle,
-                                                color: Colors.white,
-                                                size: 40,
-                                              ),
-                                            )
-                                          : null,
                                     ),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 6),
+                            const SizedBox(height: 6),
 
-                          /// Outfit Title
-                          Text(
-                            item.name ?? '',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontFamily: "PlaywriteUSModern",
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF121417),
+                            /// Outfit Title
+                            Text(
+                              item.name ?? '',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: "PlaywriteUSModern",
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF121417),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   },

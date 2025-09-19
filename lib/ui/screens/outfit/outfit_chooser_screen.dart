@@ -350,61 +350,30 @@ class _CentralDisplayArea extends StatelessWidget {
           child: AnimatedOpacity(
             duration: const Duration(milliseconds: 200),
             opacity: isAnimatingItem ? 0.0 : 1.0,
-            // Hide item while it's flying
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  padding: const EdgeInsets.all(5),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: ClipOval(
-                    child: Image.network(
-                      item.images?.thumb ?? '',
-                      fit: BoxFit.contain,
+            child: InkWell(
+              onTap: () => model.removeItem(item),
+              child: Container(
+                width: 64,
+                height: 64,
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Image.network(
+                    item.images?.thumb ?? '',
+                    fit: BoxFit.contain,
                   ),
                 ),
-                // Close button with larger clickable area
-                Positioned(
-                  top: -10,
-                  right: -10,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: () {
-                      model.removeItem(
-                        item,
-                      ); // implement removeItem in ViewModel
-                    },
-                    child: Container(
-                      width: 28,
-                      // larger hitbox
-                      height: 28,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        size: 16, // small icon inside
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

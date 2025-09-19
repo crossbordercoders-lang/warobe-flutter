@@ -76,7 +76,89 @@ class _OutfitDetail extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
+
+              Divider(),
+
+              const SizedBox(height: 16),
+
+              Align(
+                alignment: Alignment.centerLeft,
+                child: const Text(
+                  "Items in this Outfit",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: "PlaywriteUSModern",
+                    color: Color(0xFF171511),
+                  ),
+                ),
+              ),
+
+              GridView.builder(
+                itemCount: model.outfit?.wardrobeItems?.length ?? 0,
+                padding: EdgeInsets.symmetric(horizontal: 0, vertical: 20),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                  childAspectRatio: 1,
+                ),
+                itemBuilder: (context, index) {
+                  final item = model.outfit!.wardrobeItems![index];
+
+                  return InkWell(
+                    onTap: () => model.navigateToAddItemScreen(context, item),
+                    splashColor: Colors.grey.withValues(alpha: 0.2),
+                    highlightColor: Colors.grey.withValues(alpha: 0.1),
+                    child: Hero(
+                      tag: 'item-picture-${item.id}',
+                      child: Stack(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.08),
+                                  spreadRadius: 1,
+                                  blurRadius: 6,
+                                  offset: const Offset(
+                                    0,
+                                    3,
+                                  ), // subtle shadow below
+                                ),
+                              ],
+                            ),
+                            alignment: Alignment.center,
+                            child: AspectRatio(
+                              aspectRatio: 1 / 1,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  item.images?.original ?? '',
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Image.asset(
+                                        'assets/images/placeholder.png',
+                                        fit: BoxFit.cover,
+                                      ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+
+              Divider(),
+
+              const SizedBox(height: 16),
 
               /// Outfit Name
               CustomTextField(

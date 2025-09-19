@@ -171,7 +171,11 @@ class _Closet extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
+
+                    Divider(),
+
+                    const SizedBox(height: 20),
 
                     // 🔹 Saved Outfits horizontal scroll
                     Padding(
@@ -358,7 +362,11 @@ class _Closet extends StatelessWidget {
                           ),
                         ),
                       ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
+
+                    Divider(),
+
+                    const SizedBox(height: 20),
 
                     // 🔹 Items Grid
                     Padding(

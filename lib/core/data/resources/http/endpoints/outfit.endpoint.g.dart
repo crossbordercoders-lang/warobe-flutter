@@ -228,7 +228,7 @@ class _OutfitEndpoint implements OutfitEndpoint {
   @override
   Future<DataResponse> outfit(
     int id, {
-    String include = 'seasons,occasions,wardrobes',
+    String include = 'seasons,occasions,wardrobe_items,wardrobes',
   }) async {
     final _extra = <String, dynamic>{'authenticate': true};
     final queryParameters = <String, dynamic>{r'include': include};

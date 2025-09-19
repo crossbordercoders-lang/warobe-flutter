@@ -240,16 +240,15 @@ class _CategoryPageState extends State<CategoryPage> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: Image.network(
-                          wardrobe.images?.thumb ?? '',
+                          wardrobe.images?.original ?? '',
                           fit: BoxFit.cover,
                           width: double.infinity,
-                          errorBuilder: (context, error, stackTrace) => Center(
-                            child: Image.asset(
-                              "assets/images/placeholder.png",
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(
+                                "assets/images/placeholder.png",
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              ),
                         ),
                       ),
                     ),

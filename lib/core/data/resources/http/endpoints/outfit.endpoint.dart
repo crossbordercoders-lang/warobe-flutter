@@ -74,6 +74,7 @@ abstract class OutfitEndpoint {
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
   Future<DataResponse> outfit(
     @Path('id') int id, {
-    @Query('include') String include = 'seasons,occasions,wardrobes',
+    @Query('include')
+    String include = 'seasons,occasions,wardrobe_items,wardrobes',
   });
 }

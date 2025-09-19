@@ -8,6 +8,7 @@ import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
+import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/attributes.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
@@ -239,6 +240,10 @@ class OutfitDetailViewModel extends BlockableViewModel {
     } finally {
       EasyLoading.dismiss();
     }
+  }
+
+  void navigateToAddItemScreen(BuildContext context, Wardrobe wardrobe) {
+    NavigationHelper.navigateToAddItemScreen(context, wardrobe);
   }
 }
 
