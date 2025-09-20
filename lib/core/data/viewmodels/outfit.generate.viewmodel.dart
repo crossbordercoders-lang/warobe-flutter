@@ -322,10 +322,12 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   }
 
   void updateIsFirstTimeTutorial() async {
-    await _localStorage.save('outfit-gen-info', true);
+    isInfoVisible = isFirstTimeTutorial == false ? false : !isInfoVisible;
     isFirstTimeTutorial = true;
-    isInfoVisible = !isInfoVisible;
     notifyListeners();
+    Future.delayed(const Duration(seconds: 1), () async {
+      await _localStorage.save('outfit-gen-info', true);
+    });
   }
 
   void displayInfo() {

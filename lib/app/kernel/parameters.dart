@@ -22,7 +22,9 @@ class Parameters {
   /// Server url
   final String? serverUrl;
 
-  final String? tokenUrl;
+  final String? privacyUrl;
+
+  final String? aboutUsUrl;
 
   final String? keysUrl;
 
@@ -38,7 +40,8 @@ class Parameters {
     this.appName,
     required this.environement,
     this.serverUrl,
-    this.tokenUrl,
+    this.privacyUrl,
+    this.aboutUsUrl,
     this.keysUrl,
   });
 

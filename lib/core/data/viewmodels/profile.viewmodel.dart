@@ -85,4 +85,12 @@ class ProfileViewModel extends BlockableViewModel {
   void navigateToMyCredits(BuildContext context) {
     NavigationHelper.navigateToMyCredits(context);
   }
+
+  void navigateToWebView(BuildContext context, String? url) {
+    NavigationHelper.navigateToWebView(context, url);
+  }
+
+  void navigateToContactUs(BuildContext context) {
+    NavigationHelper.navigateToContactUs(context);
+  }
 }

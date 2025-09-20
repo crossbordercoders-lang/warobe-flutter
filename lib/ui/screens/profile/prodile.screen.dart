@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/profile.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 
@@ -137,9 +138,31 @@ class _Profile extends StatelessWidget {
               const SizedBox(height: 16),
               _buildMenuCard(
                 items: [
-                  _MenuItemData(Icons.help_outline, "Help"),
-                  _MenuItemData(Icons.privacy_tip_outlined, "Privacy Policy"),
-                  _MenuItemData(Icons.mail_outline, "Contact Us"),
+                  _MenuItemData(
+                    Icons.info_outlined,
+                    "About Us",
+                    onTap: () {
+                      model.navigateToWebView(
+                        context,
+                        Application().parameters.aboutUsUrl,
+                      );
+                    },
+                  ),
+                  _MenuItemData(
+                    Icons.privacy_tip_outlined,
+                    "Privacy Policy",
+                    onTap: () {
+                      model.navigateToWebView(
+                        context,
+                        Application().parameters.privacyUrl,
+                      );
+                    },
+                  ),
+                  _MenuItemData(
+                    Icons.mail_outline,
+                    "Contact Us",
+                    onTap: () => model.navigateToContactUs(context),
+                  ),
                 ],
               ),
 

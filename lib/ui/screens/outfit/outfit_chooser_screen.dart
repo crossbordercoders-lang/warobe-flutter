@@ -88,7 +88,7 @@ class _Outfit extends StatelessWidget {
             ),
           ),
         ),
-        if (model.isFirstTimeTutorial == false || model.isInfoVisible)
+        if (!model.isFirstTimeTutorial || model.isInfoVisible)
           GenerateOutfitInfoOverlay(
             onClose: () => model.updateIsFirstTimeTutorial(),
           ),
@@ -128,6 +128,7 @@ class _InstantLottieState extends State<InstantLottie>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final double centerSize = size.width * 0.35; // your proportional size
 
     return FadeTransition(
       opacity: _fade,
@@ -135,25 +136,28 @@ class _InstantLottieState extends State<InstantLottie>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Lottie.asset(
-              'assets/lottie/outfit.json',
-              fit: BoxFit.contain,
-              repeat: true,
-              height: size.height * 0.2,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                'Generating...',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.normal,
-                  fontSize: size.width * 0.04,
-                  fontFamily: 'PlaywriteUSModern',
-                ),
+            SizedBox(
+              width: centerSize,
+              height: centerSize,
+              child: Lottie.asset(
+                'assets/lottie/outfit.json',
+                fit: BoxFit.contain,
+                repeat: true,
               ),
             ),
+            // Padding(
+            //   padding: const EdgeInsets.all(8.0),
+            //   child: Text(
+            //     'Generating...',
+            //     textAlign: TextAlign.center,
+            //     style: TextStyle(
+            //       color: Colors.black,
+            //       fontWeight: FontWeight.normal,
+            //       fontSize: size.width * 0.04,
+            //       fontFamily: 'PlaywriteUSModern',
+            //     ),
+            //   ),
+            // ),
           ],
         ),
       ),

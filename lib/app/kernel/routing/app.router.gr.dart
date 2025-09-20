@@ -123,6 +123,22 @@ class ClosetDetailRouteArgs {
 }
 
 /// generated route for
+/// [ContactUsScreen]
+class ContactUsRoute extends PageRouteInfo<void> {
+  const ContactUsRoute({List<PageRouteInfo>? children})
+    : super(ContactUsRoute.name, initialChildren: children);
+
+  static const String name = 'ContactUsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ContactUsScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [CreateClosetScreen]
 class CreateClosetRoute extends PageRouteInfo<void> {
   const CreateClosetRoute({List<PageRouteInfo>? children})
@@ -619,4 +635,48 @@ class WardrobeRoute extends PageRouteInfo<void> {
       return const WardrobeScreen();
     },
   );
+}
+
+/// generated route for
+/// [WebViewScreen]
+class WebViewRoute extends PageRouteInfo<WebViewRouteArgs> {
+  WebViewRoute({Key? key, required String url, List<PageRouteInfo>? children})
+    : super(
+        WebViewRoute.name,
+        args: WebViewRouteArgs(key: key, url: url),
+        initialChildren: children,
+      );
+
+  static const String name = 'WebViewRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<WebViewRouteArgs>();
+      return WebViewScreen(key: args.key, url: args.url);
+    },
+  );
+}
+
+class WebViewRouteArgs {
+  const WebViewRouteArgs({this.key, required this.url});
+
+  final Key? key;
+
+  final String url;
+
+  @override
+  String toString() {
+    return 'WebViewRouteArgs{key: $key, url: $url}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! WebViewRouteArgs) return false;
+    return key == other.key && url == other.url;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ url.hashCode;
 }

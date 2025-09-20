@@ -76,7 +76,10 @@ class NavigationHelper {
     context.router.root.push(OutfitDetailRoute(outfit: outfit));
   }
 
-  static void navigateToOutfitDetailPopAndPush(BuildContext context, Outfit outfit) {
+  static void navigateToOutfitDetailPopAndPush(
+    BuildContext context,
+    Outfit outfit,
+  ) {
     context.router.root.popAndPush(OutfitDetailRoute(outfit: outfit));
   }
 
@@ -117,9 +120,20 @@ class NavigationHelper {
     context.router.root.push(MyCreditsRoute());
   }
 
-  static void navigateToWebView(BuildContext context, String? purchaseUrl) {
+  static void navigateToWebViewPurchase(
+    BuildContext context,
+    String? purchaseUrl,
+  ) {
     context.router.root.push(
       PurchaseRoute(purchaseUrl: purchaseUrl.toString()),
     );
+  }
+
+  static void navigateToWebView(BuildContext context, String? url) {
+    context.router.root.push(WebViewRoute(url: url.toString()));
+  }
+
+  static void navigateToContactUs(BuildContext context) {
+    context.router.root.push(ContactUsRoute());
   }
 }

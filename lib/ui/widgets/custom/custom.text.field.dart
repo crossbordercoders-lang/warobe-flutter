@@ -8,6 +8,10 @@ class CustomTextField extends StatelessWidget {
   final bool? readOnly;
   final TextEditingController controller;
   final String? Function(String?)? validator;
+  final TextInputType keyboardType;
+  final int? maxLines;
+  final bool? filled;
+  final Color? fillColor;
 
   const CustomTextField({
     super.key,
@@ -18,6 +22,10 @@ class CustomTextField extends StatelessWidget {
     this.value,
     this.enabled,
     this.readOnly,
+    this.keyboardType = TextInputType.text,
+    this.maxLines,
+    this.filled,
+    this.fillColor,
   });
 
   @override
@@ -67,10 +75,14 @@ class CustomTextField extends StatelessWidget {
               borderSide: const BorderSide(color: Colors.grey, width: 1.5),
             ),
             contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 12,
+              vertical: 16,
+              horizontal: 16,
             ),
+            filled: filled,
+            fillColor: fillColor,
           ),
+          keyboardType: keyboardType,
+          maxLines: maxLines,
         ),
       ],
     );

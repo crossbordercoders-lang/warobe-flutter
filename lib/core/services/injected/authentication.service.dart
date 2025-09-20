@@ -12,7 +12,6 @@ import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dt
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
-import 'package:wardrobe_flutter/core/data/resources/http/endpoints/token.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
@@ -45,8 +44,6 @@ class AuthenticationService {
   ///
   /// [UserEndpoint]
   late UserEndpoint userEndpoint;
-
-  TokenEndpoint tokenEndpoint = TokenEndpoint();
 
   ///
   /// [AuthState]

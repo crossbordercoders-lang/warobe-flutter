@@ -75,7 +75,7 @@ class CreditsViewModel extends BlockableViewModel {
   }
 
   void navigateToWebView(BuildContext context, String? purchaseUrl) {
-    NavigationHelper.navigateToWebView(context, purchaseUrl);
+    NavigationHelper.navigateToWebViewPurchase(context, purchaseUrl);
   }
 
   void getPacks(BuildContext context) async {

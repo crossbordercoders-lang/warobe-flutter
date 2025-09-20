@@ -65,29 +65,33 @@ class _AppState extends State<App> {
                 textTheme: ButtonTextTheme.primary,
               ),
             ),
-            builder: EasyLoading.init(
-              builder: (context, child) {
-                return UpgradeAlert(
-                  dialogStyle: UpgradeDialogStyle.material,
-                  upgrader: Upgrader(
-                    durationUntilAlertAgain: const Duration(days: 1),
-                  ),
-                  cupertinoButtonTextStyle: TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontFamily: "PlaywriteUSModern",
-                  ),
-                  navigatorKey: _appRouter.navigatorKey,
-                  showIgnore: false,
-                  child: MediaQuery(
+
+            builder: (context, child) {
+              return UpgradeAlert(
+                dialogStyle: UpgradeDialogStyle.material,
+                upgrader: Upgrader(
+                  durationUntilAlertAgain: const Duration(days: 1),
+                  debugLogging: true,
+                  debugDisplayAlways: true,
+                ),
+                cupertinoButtonTextStyle: TextStyle(
+                  color: Colors.black,
+                  fontSize: 16,
+                  fontFamily: "PlaywriteUSModern",
+                ),
+                navigatorKey: _appRouter.navigatorKey,
+                showIgnore: false,
+                child: EasyLoading.init()(
+                  context,
+                  MediaQuery(
                     data: MediaQuery.of(
                       context,
                     ).copyWith(textScaler: const TextScaler.linear(1.0)),
                     child: child!,
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           );
         },
       ),

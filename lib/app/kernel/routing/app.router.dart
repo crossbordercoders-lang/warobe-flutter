@@ -17,15 +17,17 @@ import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.detail.screen.d
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.result.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
+import 'package:wardrobe_flutter/ui/screens/profile/contact/contact.us.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/edit/edit.profile.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/mycredits.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/prodile.screen.dart';
-import 'package:wardrobe_flutter/ui/screens/profile/purchase/purchase.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/purchase/purchase.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/root/index.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/signup/signup.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/splash/landing.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/warobe/items.list.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/warobe/wardrobe.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/web/webview.screen.dart';
 
 part 'app.router.gr.dart';
 
@@ -68,5 +70,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: MyItemsRoute.page, path: '/my-items'),
     AutoRoute(page: EditProfileRoute.page, path: '/edit-profile'),
     AutoRoute(page: PurchaseRoute.page, path: '/purchase'),
+    AutoRoute(
+      page: WebViewRoute.page,
+      path: '/webview',
+      fullscreenDialog: true,
+    ),
+    AutoRoute(page: ContactUsRoute.page, path: '/contact-us'),
   ];
 }

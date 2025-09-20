@@ -15,7 +15,8 @@ void main() async {
     parameters: const Parameters(
       appName: 'Bref Wardrobe',
       serverUrl: 'https://warobe.org/api/',
-      tokenUrl: '',
+      privacyUrl: 'https://warobe.org/cgu',
+      aboutUsUrl: 'https://warobe.org',
       keysUrl: '',
       environement: Environment.development,
     ),
