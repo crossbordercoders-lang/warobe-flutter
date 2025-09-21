@@ -71,8 +71,6 @@ class _AppState extends State<App> {
                 dialogStyle: UpgradeDialogStyle.material,
                 upgrader: Upgrader(
                   durationUntilAlertAgain: const Duration(days: 1),
-                  debugLogging: true,
-                  debugDisplayAlways: true,
                 ),
                 cupertinoButtonTextStyle: TextStyle(
                   color: Colors.black,
