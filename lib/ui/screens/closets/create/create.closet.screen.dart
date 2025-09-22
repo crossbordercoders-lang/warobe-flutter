@@ -1,11 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.create..viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
 
 @RoutePage()
 class CreateClosetScreen extends StatelessWidget {
-  const CreateClosetScreen({super.key});
+  const CreateClosetScreen({super.key, this.closet});
+
+  final Closet? closet;
 
   @override
   Widget build(BuildContext context) {
@@ -13,6 +16,7 @@ class CreateClosetScreen extends StatelessWidget {
       builder: (_, _) {
         return _CreateCloset();
       },
+      closet: closet,
     );
   }
 }

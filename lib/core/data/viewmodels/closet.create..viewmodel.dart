@@ -27,7 +27,7 @@ class ClosetCreateViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  ClosetCreateViewModel() {
+  ClosetCreateViewModel({this.closet}) {
     user = authenticationService.user;
   }
 
@@ -35,6 +35,8 @@ class ClosetCreateViewModel extends BlockableViewModel {
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
+
+  Closet? closet;
 
   ///
   User? user;
@@ -50,9 +52,10 @@ class ClosetCreateViewModel extends BlockableViewModel {
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
+    Closet? closet,
   }) {
     return ChangeNotifierProxyProvider<AuthState, ClosetCreateViewModel>(
-      create: (BuildContext context) => ClosetCreateViewModel(),
+      create: (BuildContext context) => ClosetCreateViewModel(closet: closet),
       update: (_, AuthState state, ClosetCreateViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -165,8 +168,6 @@ class ClosetCreateViewModel extends BlockableViewModel {
       toggleBlocking(block: false, notify: true);
     }
   }
-
-  Closet? closet;
 
   /// Processes a single item: adds it to the DB and then uploads its image.
   /// Throws an error if any step fails.

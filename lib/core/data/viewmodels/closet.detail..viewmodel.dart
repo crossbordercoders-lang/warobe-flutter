@@ -242,4 +242,8 @@ class ClosetDetailViewModel extends BlockableViewModel {
       toggleBlocking(block: false, notify: true);
     }
   }
+
+  void editCloset(BuildContext context) {
+    NavigationHelper.navigateToCreateCloset(context, closet);
+  }
 }

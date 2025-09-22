@@ -251,6 +251,6 @@ class ClosetsViewModel extends BlockableViewModel {
   }
 
   void navigateToCreateCloset(BuildContext context) {
-    NavigationHelper.navigateToCreateCloset(context);
+    NavigationHelper.navigateToCreateCloset(context, null);
   }
 }

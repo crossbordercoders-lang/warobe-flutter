@@ -140,18 +140,48 @@ class ContactUsRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [CreateClosetScreen]
-class CreateClosetRoute extends PageRouteInfo<void> {
-  const CreateClosetRoute({List<PageRouteInfo>? children})
-    : super(CreateClosetRoute.name, initialChildren: children);
+class CreateClosetRoute extends PageRouteInfo<CreateClosetRouteArgs> {
+  CreateClosetRoute({Key? key, Closet? closet, List<PageRouteInfo>? children})
+    : super(
+        CreateClosetRoute.name,
+        args: CreateClosetRouteArgs(key: key, closet: closet),
+        initialChildren: children,
+      );
 
   static const String name = 'CreateClosetRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const CreateClosetScreen();
+      final args = data.argsAs<CreateClosetRouteArgs>(
+        orElse: () => const CreateClosetRouteArgs(),
+      );
+      return CreateClosetScreen(key: args.key, closet: args.closet);
     },
   );
+}
+
+class CreateClosetRouteArgs {
+  const CreateClosetRouteArgs({this.key, this.closet});
+
+  final Key? key;
+
+  final Closet? closet;
+
+  @override
+  String toString() {
+    return 'CreateClosetRouteArgs{key: $key, closet: $closet}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CreateClosetRouteArgs) return false;
+    return key == other.key && closet == other.closet;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ closet.hashCode;
 }
 
 /// generated route for

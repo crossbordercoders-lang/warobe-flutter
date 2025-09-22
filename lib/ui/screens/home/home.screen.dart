@@ -34,7 +34,7 @@ class Home extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         title: const Text(
-          "Your Outfit for Today 👗✨",
+          "Your Outfit for Today",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
             fontSize: 20,

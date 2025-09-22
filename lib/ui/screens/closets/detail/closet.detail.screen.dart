@@ -61,9 +61,37 @@ class _Closet extends StatelessWidget {
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: IconButton(
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () => model.confirmDeleteCloset(context),
+            child: PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert), // 3 dots icon
+              onSelected: (value) {
+                if (value == 'edit') {
+                  model.editCloset(context); // 👉 your edit handler
+                } else if (value == 'delete') {
+                  model.confirmDeleteCloset(context); // 👉 your delete handler
+                }
+              },
+              itemBuilder: (BuildContext context) => [
+                const PopupMenuItem<String>(
+                  value: 'edit',
+                  child: Row(
+                    children: [
+                      Icon(Icons.edit_outlined, size: 18),
+                      SizedBox(width: 8),
+                      Text('Edit'),
+                    ],
+                  ),
+                ),
+                const PopupMenuItem<String>(
+                  value: 'delete',
+                  child: Row(
+                    children: [
+                      Icon(Icons.delete_outlined, size: 18),
+                      SizedBox(width: 8),
+                      Text('Delete'),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ],
