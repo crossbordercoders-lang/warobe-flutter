@@ -32,7 +32,7 @@ class _CreateCloset extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: Colors.black87),
         centerTitle: true,
         title: const Text(
           "Create Closet",

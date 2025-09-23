@@ -34,7 +34,7 @@ class _Outfit extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: Colors.black87),
         title: const Text(
           "My Outfits",
           style: TextStyle(

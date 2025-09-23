@@ -3,11 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/otp_request_dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
+import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
 ///
 /// [OTPViewModel]
@@ -94,5 +96,8 @@ class OTPViewModel extends BlockableViewModel {
   void updateConnectivityState(BuildContext context, ConnectivityState value) {
     isConnected = value.isConnected;
     notifyListeners();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FloatingTextController.textNotifier.value = AppScreenCodes.acc009;
+    });
   }
 }

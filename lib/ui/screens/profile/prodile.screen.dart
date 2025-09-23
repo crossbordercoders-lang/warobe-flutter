@@ -27,7 +27,7 @@ class _Profile extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xfff8f3ef),
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.black),
+        iconTheme: const IconThemeData(color: Colors.black87),
         systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarBrightness: Brightness.light,
         ),

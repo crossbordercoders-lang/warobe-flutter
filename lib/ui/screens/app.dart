@@ -6,22 +6,14 @@ import 'package:upgrader/upgrader.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
+import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
+import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
-///
-/// [App]
-///
-/// First/main Widget
 ///
 class App extends StatefulWidget {
-  ///
-  /// Constructor
-  ///
   const App({super.key, this.onLaunch, this.onDispose});
 
-  /// When app first build
   final VoidCallback? onLaunch;
-
-  /// When app disposed
   final VoidCallback? onDispose;
 
   @override
@@ -30,6 +22,88 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final AppRouter _appRouter = injector<AppRouter>();
+
+  // Notifier to track current route
+  final ValueNotifier<String> currentRouteNotifier = ValueNotifier('');
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  void _initialize() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      widget.onLaunch?.call();
+      FlutterNativeSplash.remove();
+    });
+
+    // Listen to route changes
+    currentRouteNotifier.addListener(_updateTextNotifier);
+  }
+
+  void _updateTextNotifier() {
+    final routeName = currentRouteNotifier.value;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // OnBoarding Screen with tabs
+      if (routeName.contains('/onboard')) {
+      }
+      // Authentication screens
+      else if (routeName.contains('/login')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.acc001;
+      } else if (routeName.contains('/signup')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.acc005;
+      } else if (routeName.contains('/otp-screen')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.acc009;
+      }
+      // Main / Root screens
+      else if (routeName.contains('/main')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.hme001;
+      }
+      // Outfit screens
+      else if (routeName.contains('/image-chooser')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.out001;
+      } else if (routeName.contains('/outfit-result')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.out006;
+      } else if (routeName.contains('/outfit-detail')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.out009;
+      } else if (routeName.contains('/my-outfits')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.out013;
+      }
+      // Wardrobe / Closet screens
+      else if (routeName.contains('/add-wardrobe-item')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.itm002;
+      } else if (routeName.contains('/closet-detail-screen')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.clo005;
+      } else if (routeName.contains('/create-closet')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.clo003;
+      } else if (routeName.contains('/my-items')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.itm009;
+      }
+      // Profile
+      else if (routeName.contains('/mycredits-screen')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.pro016;
+      } else if (routeName.contains('/edit-profile')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.pro011;
+      } else if (routeName.contains('/purchase')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.pro018;
+      }
+      // Webview & Contact
+      else if (routeName.contains('/webview')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.pro006;
+      } else if (routeName.contains('/contact-us')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.pro008;
+      }
+      // Default fallback
+      else {
+        FloatingTextController.textNotifier.value = AppScreenCodes.onb001;
+      }
+
+      debugPrint(
+        'Route: $routeName → FloatingTextController: ${FloatingTextController.textNotifier.value}',
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +114,9 @@ class _AppState extends State<App> {
           return MaterialApp.router(
             routeInformationParser: _appRouter.defaultRouteParser(),
             routerDelegate: _appRouter.delegate(
-              navigatorObservers: () => <NavigatorObserver>[],
+              navigatorObservers: () => [
+                RouteObserverNotifier(currentRouteNotifier),
+              ],
             ),
             title: Application().parameters.appName!,
             debugShowCheckedModeBanner: false,
@@ -58,21 +134,20 @@ class _AppState extends State<App> {
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
-                iconTheme: IconThemeData(color: Colors.white),
+                iconTheme: IconThemeData(color: Colors.black87),
               ),
               buttonTheme: const ButtonThemeData(
                 buttonColor: Color(0xFF0E6C93),
                 textTheme: ButtonTextTheme.primary,
               ),
             ),
-
             builder: (context, child) {
               return UpgradeAlert(
                 dialogStyle: UpgradeDialogStyle.material,
                 upgrader: Upgrader(
                   durationUntilAlertAgain: const Duration(days: 1),
                 ),
-                cupertinoButtonTextStyle: TextStyle(
+                cupertinoButtonTextStyle: const TextStyle(
                   color: Colors.black,
                   fontSize: 16,
                   fontFamily: "PlaywriteUSModern",
@@ -85,7 +160,7 @@ class _AppState extends State<App> {
                     data: MediaQuery.of(
                       context,
                     ).copyWith(textScaler: const TextScaler.linear(1.0)),
-                    child: child!,
+                    child: GlobalWrapper(child: child!),
                   ),
                 ),
               );
@@ -98,24 +173,38 @@ class _AppState extends State<App> {
 
   @override
   void dispose() {
+    currentRouteNotifier.removeListener(_updateTextNotifier);
     widget.onDispose?.call();
     super.dispose();
   }
-
-  @override
-  void initState() {
-    super.initState();
-    _initialize();
-  }
-
-  void _initialize() {
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      widget.onLaunch?.call();
-      // NotificationService.injected().requestPermissions();
-
-      FlutterNativeSplash.remove();
-    });
-  }
 }
 
-enum IntroScreenType { defaultConfig, customConfig, customLayout }
+/// Custom NavigatorObserver to track route changes
+class RouteObserverNotifier extends NavigatorObserver {
+  final ValueNotifier<String> routeNotifier;
+
+  RouteObserverNotifier(this.routeNotifier);
+
+  final AppRouter _appRouter = injector<AppRouter>();
+
+  @override
+  void didPush(Route route, Route? previousRoute) {
+    super.didPush(route, previousRoute);
+    _updateRoute(route);
+  }
+
+  @override
+  void didPop(Route route, Route? previousRoute) {
+    super.didPop(route, previousRoute);
+    if (previousRoute != null) {
+      _updateRoute(previousRoute);
+    }
+  }
+
+  void _updateRoute(Route route) {
+    final topRoute = _appRouter.topRoute; // top route in the stack
+    final path = topRoute.path;
+    routeNotifier.value = path;
+    debugPrint('Current route path: $path');
+  }
+}

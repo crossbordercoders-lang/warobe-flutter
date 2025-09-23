@@ -3,7 +3,9 @@ import 'package:floaty_nav_bar/floaty_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
+import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/main.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
 @RoutePage()
 class RootScreen extends StatelessWidget {
@@ -54,7 +56,13 @@ class RootScreenBody extends StatelessWidget {
                         ? Colors.white
                         : Colors.black,
                   ),
-                  onTap: () => tabsRouter.setActiveIndex(0),
+                  onTap: () {
+                    tabsRouter.setActiveIndex(0);
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      FloatingTextController.textNotifier.value =
+                          AppScreenCodes.hme001;
+                    });
+                  },
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 0
@@ -76,7 +84,13 @@ class RootScreenBody extends StatelessWidget {
                         ? Colors.white
                         : Colors.black,
                   ),
-                  onTap: () => tabsRouter.setActiveIndex(1),
+                  onTap: () {
+                    tabsRouter.setActiveIndex(1);
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      FloatingTextController.textNotifier.value =
+                          AppScreenCodes.clo001;
+                    });
+                  },
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFFDBA74),
@@ -105,7 +119,13 @@ class RootScreenBody extends StatelessWidget {
                         ? Colors.white
                         : Colors.black,
                   ),
-                  onTap: () => tabsRouter.setActiveIndex(2),
+                  onTap: () {
+                    tabsRouter.setActiveIndex(2);
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      FloatingTextController.textNotifier.value =
+                          AppScreenCodes.itm001;
+                    });
+                  },
                   floatyActionButton: FloatyActionButton(
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFFDBA74),
@@ -134,7 +154,13 @@ class RootScreenBody extends StatelessWidget {
                         ? Colors.white
                         : Colors.black,
                   ),
-                  onTap: () => tabsRouter.setActiveIndex(3),
+                  onTap: () {
+                    tabsRouter.setActiveIndex(3);
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      FloatingTextController.textNotifier.value =
+                          AppScreenCodes.pro001;
+                    });
+                  },
                 ).copyWith(
                   titleStyle: TextStyle(
                     color: tabsRouter.activeIndex == 3

@@ -43,7 +43,7 @@ class _EditProfile extends StatelessWidget {
           ),
         ),
         centerTitle: true,
-        iconTheme: IconThemeData(color: Colors.black),
+        iconTheme: IconThemeData(color: Colors.black87),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),

@@ -57,7 +57,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
-    AutoRoute(page: ProfileRoute.page, path: '/profile-screen'),
     AutoRoute(page: MyCreditsRoute.page, path: '/mycredits-screen'),
     AutoRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
     AutoRoute(page: OutfitResultRoute.page, path: '/outfit-result'),

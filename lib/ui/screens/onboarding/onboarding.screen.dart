@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:intro_slider/intro_slider.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
+import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/sub/full.image.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/sub/outfit.generator.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/onboarding/sub/wardrobe.open.close.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
 @RoutePage()
 class OnBoardingScreen extends StatefulWidget {
@@ -28,9 +30,26 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     }
   }
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FloatingTextController.textNotifier.value = AppScreenCodes.onb002;
+    });
+  }
+
   void onTabChangeCompleted(int index) {
+    debugPrint('index $index');
     setState(() {
       this.index = index;
+    });
+    // update notifier safely
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FloatingTextController.textNotifier.value = index == 0
+          ? AppScreenCodes.onb002
+          : index == 1
+          ? AppScreenCodes.onb003
+          : AppScreenCodes.onb004;
     });
   }
 
