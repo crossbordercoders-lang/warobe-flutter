@@ -71,14 +71,15 @@ class _AppState extends State<App> {
         FloatingTextController.textNotifier.value = AppScreenCodes.out013;
       }
       // Wardrobe / Closet screens
-      else if (routeName.contains('/add-wardrobe-item')) {
+      else if (routeName.contains('/my-items')) {
+        FloatingTextController.textNotifier.value =
+            AppScreenCodes.itm009; // profile
+      } else if (routeName.contains('/add-wardrobe-item')) {
         FloatingTextController.textNotifier.value = AppScreenCodes.itm002;
       } else if (routeName.contains('/closet-detail-screen')) {
         FloatingTextController.textNotifier.value = AppScreenCodes.clo005;
       } else if (routeName.contains('/create-closet')) {
         FloatingTextController.textNotifier.value = AppScreenCodes.clo003;
-      } else if (routeName.contains('/my-items')) {
-        FloatingTextController.textNotifier.value = AppScreenCodes.itm009;
       }
       // Profile
       else if (routeName.contains('/mycredits-screen')) {

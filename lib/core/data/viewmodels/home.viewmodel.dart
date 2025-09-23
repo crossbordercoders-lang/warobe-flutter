@@ -3,7 +3,6 @@ import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
-import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
@@ -19,7 +18,6 @@ import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
 import 'package:wardrobe_flutter/main.dart';
-import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
 ///
 /// [HomeViewModel]
@@ -73,9 +71,6 @@ class HomeViewModel extends BlockableViewModel {
   void update(MainViewModel state) {
     user = state.user;
     notifyListeners();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      FloatingTextController.textNotifier.value = AppScreenCodes.hme001;
-    });
   }
 
   List<Outfit> outfits = <Outfit>[];
