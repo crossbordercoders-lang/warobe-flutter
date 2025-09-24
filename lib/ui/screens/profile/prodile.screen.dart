@@ -55,22 +55,25 @@ class _Profile extends StatelessWidget {
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  CircleAvatar(
-                    radius: 48,
-                    backgroundColor: Colors.grey[700],
-                    child: ClipOval(
-                      child: Image.network(
-                        model.user?.avatar ?? '',
-                        fit: BoxFit.cover,
-                        width: 96,
-                        height: 96,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Icon(
-                            Icons.person_outlined,
-                            size: 48,
-                            color: Colors.grey[700],
-                          );
-                        },
+                  InkWell(
+                    onTap: () => model.showImage(context),
+                    child: CircleAvatar(
+                      radius: 48,
+                      backgroundColor: Colors.grey[700],
+                      child: ClipOval(
+                        child: Image.network(
+                          model.user?.avatar ?? '',
+                          fit: BoxFit.cover,
+                          width: 96,
+                          height: 96,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Icon(
+                              Icons.person_outlined,
+                              size: 48,
+                              color: Colors.grey[700],
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -78,20 +81,17 @@ class _Profile extends StatelessWidget {
                   Positioned(
                     bottom: 0,
                     right: 0,
-                    child: GestureDetector(
+                    child: InkWell(
                       onTap: () {
                         model.navigateToEditProfile(context);
                       },
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFF2B77A),
-                          shape: BoxShape.circle,
-                        ),
-                        padding: const EdgeInsets.all(6),
-                        child: const Icon(
+                      child: const CircleAvatar(
+                        radius: 18,
+                        backgroundColor: Colors.orange,
+                        child: Icon(
                           Icons.edit,
-                          size: 16,
                           color: Colors.white,
+                          size: 18,
                         ),
                       ),
                     ),

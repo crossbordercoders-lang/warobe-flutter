@@ -59,27 +59,29 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: true,
-      child: Stack(
-        children: [
-          WebViewWidget(controller: _controller),
-          Positioned(
-            top: 40,
-            left: 16,
-            child: GestureDetector(
-              onTap: () => AutoRouter.of(context).pop(),
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.3),
-                  shape: BoxShape.circle,
+    return SafeArea(
+      child: PopScope(
+        canPop: true,
+        child: Stack(
+          children: [
+            WebViewWidget(controller: _controller),
+            Positioned(
+              top: 40,
+              left: 16,
+              child: GestureDetector(
+                onTap: () => AutoRouter.of(context).pop(),
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.3),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.close, color: Colors.white, size: 24),
                 ),
-                child: const Icon(Icons.close, color: Colors.white, size: 24),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

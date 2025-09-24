@@ -258,7 +258,7 @@ class AuthenticationService {
       barrierDismissible: false, // user must tap a button
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: Text(Application().parameters.appName ?? 'Bref waRobe'),
+          title: Text(Application().parameters.appName ?? 'waRobe'),
           content: const Text("Are you sure you want to logout?"),
           actions: [
             TextButton(
@@ -305,7 +305,7 @@ class AuthenticationService {
       barrierDismissible: false, // user must tap a button
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: Text(Application().parameters.appName ?? 'Bref waRobe'),
+          title: Text(Application().parameters.appName ?? 'waRobe'),
           content: const Text('Are you sure want to delete your account?'),
           actions: [
             TextButton(

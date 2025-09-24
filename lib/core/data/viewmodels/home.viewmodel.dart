@@ -210,7 +210,10 @@ class HomeViewModel extends BlockableViewModel {
   void initEventBus(BuildContext context) async {
     wardrobeEventBus.on<AppEvent>().listen((event) async {
       if (event is ClosetListEvent) {
-        if (event.refresh) {}
+        if (event.refresh) {
+          wardrobeEventBus.complete(ClosetListEvent());
+          if (context.mounted) await getClosets(context);
+        }
       } else if (event is ClosetDeleteEvent) {
         if (event.refresh) {
           wardrobeEventBus.complete(ClosetDeleteEvent());

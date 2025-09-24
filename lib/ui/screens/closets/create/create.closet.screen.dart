@@ -69,6 +69,10 @@ class _CreateCloset extends StatelessWidget {
                     DashedCircleImagePicker(
                       onTap: () => model.showImagePickerOptions(context),
                       image: model.imageFilePath,
+                      url:
+                          model.closet?.image?.original ??
+                          model.closet?.defaultImage ??
+                          '',
                     ),
 
                     const SizedBox(height: 24),
@@ -117,7 +121,11 @@ class _CreateCloset extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () {
-                          model.createCloset(context);
+                          if (model.closet == null) {
+                            model.createCloset(context);
+                          } else {
+                            model.updateCloset(context);
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFFDBA74),
@@ -127,8 +135,8 @@ class _CreateCloset extends StatelessWidget {
                           elevation: 3,
                           minimumSize: Size.fromRadius(24),
                         ),
-                        child: const Text(
-                          "Create",
+                        child: Text(
+                          model.closet == null ? "Create" : 'Update',
                           style: TextStyle(
                             fontSize: 16,
                             fontFamily: "PlaywriteUSModern",

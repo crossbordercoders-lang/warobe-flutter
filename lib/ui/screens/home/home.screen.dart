@@ -398,6 +398,8 @@ class Home extends StatelessWidget {
                     child: Image.asset(
                       "assets/images/placeholder.png",
                       fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
                     ),
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -77,6 +78,7 @@ class ClosetCreateViewModel extends BlockableViewModel {
   ///
   void update(AuthState state) {
     user = state.user;
+    textEditingController.text = closet?.name ?? '';
     notifyListeners();
   }
 
@@ -169,6 +171,37 @@ class ClosetCreateViewModel extends BlockableViewModel {
     }
   }
 
+  void updateCloset(BuildContext context) async {
+    if (formKey.currentState?.validate() == false) {
+      return;
+    }
+
+    try {
+      EasyLoading.show(status: 'Updating your closet!', indicator: Loader());
+
+      // 1. Create a list of futures by calling the helper for each item
+      await processUpdateCloset();
+
+      // If we reach here, everything was successful!
+      EasyLoading.showSuccess('Closet updated successfully!');
+      if (context.mounted && closet != null) {
+        wardrobeEventBus.fire(
+          ClosetListEvent(refresh: true, isNew: true, closet: closet),
+        );
+        AutoRouter.of(context).pop();
+      }
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
   /// Processes a single item: adds it to the DB and then uploads its image.
   /// Throws an error if any step fails.
   Future<void> processCloset() async {
@@ -197,6 +230,37 @@ class ClosetCreateViewModel extends BlockableViewModel {
       // If anything fails for this item, print a message and rethrow the error.
       // Future.wait will catch this and stop the entire process.
       debugPrint("Failed to process create closet $e");
+      rethrow;
+    }
+  }
+
+  Future<void> processUpdateCloset() async {
+    try {
+      // STEP 1: Add the item's details (name, category, etc.)
+      DataResponse response = await _closetEndpoint.editCloset(
+        closet!.id!,
+        EditWardrobeDTO(name: textEditingController.text),
+      );
+
+      // Extract the new item's ID from the response
+      closet = response.data(Closet.fromJson);
+      final int? itemId = closet?.id;
+
+      // STEP 2: Upload the image for that new item ID
+      // Only attempt to upload if there is a file path
+      if (itemId != null &&
+          imageFilePath != null &&
+          imageFilePath!.isNotEmpty) {
+        final imageResponse = await _closetEndpoint.closetImage(
+          itemId,
+          File(imageFilePath!),
+        );
+        closet = imageResponse.data(Closet.fromJson);
+      }
+    } catch (e) {
+      // If anything fails for this item, print a message and rethrow the error.
+      // Future.wait will catch this and stop the entire process.
+      debugPrint("Failed to process update closet $e");
       rethrow;
     }
   }

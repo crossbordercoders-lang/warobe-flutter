@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:event_bus_plus/res/app_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
@@ -245,5 +246,11 @@ class ClosetDetailViewModel extends BlockableViewModel {
 
   void editCloset(BuildContext context) {
     NavigationHelper.navigateToCreateCloset(context, closet);
+  }
+
+  String updatedDate(BuildContext context) {
+    return DateFormat(
+      "dd MMM yyyy, HH:mm a",
+    ).format(DateTime.parse(closet.updatedAt!));
   }
 }

@@ -58,6 +58,13 @@ class DashedCircleImagePicker extends StatelessWidget {
                       fit: BoxFit.cover,
                       width: 160,
                       height: 160,
+                      errorBuilder: (context, error, stackTrace) => Center(
+                        child: Icon(
+                          Icons.camera_alt_outlined,
+                          color: const Color(0xFFD6C7BB),
+                          size: 48,
+                        ),
+                      ),
                     ),
                   ),
                 },

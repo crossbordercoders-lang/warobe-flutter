@@ -13,7 +13,7 @@ void main() async {
 
   await Application.initialize(
     parameters: const Parameters(
-      appName: 'Bref Wardrobe',
+      appName: 'waRobe',
       serverUrl: 'https://warobe.org/api/',
       privacyUrl: 'https://warobe.org/cgu',
       aboutUsUrl: 'https://warobe.org',

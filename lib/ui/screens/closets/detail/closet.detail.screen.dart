@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.detail..viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
@@ -133,7 +134,7 @@ class _Closet extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  "${model.closet.itemCount} item(s) | ${model.closet.outfitCount} Saved Outfits\nLast updated Aug 25",
+                                  "${model.closet.itemCount} item(s) | ${model.closet.outfitCount} Saved Outfits\nLast updated on ${model.updatedDate(context)}",
                                   style: TextStyle(
                                     color: Colors.grey.shade600,
                                     fontSize: 13,
@@ -618,7 +619,7 @@ class EmptyClosetWidget extends StatelessWidget {
               // Button
               ElevatedButton.icon(
                 onPressed: onAddOutfit,
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.add, color: Colors.white),
                 label: const Text(
                   "Add Outfit",
                   style: TextStyle(
@@ -670,8 +671,8 @@ class EmptyItemsWidget extends StatelessWidget {
                   color: Colors.grey.shade200,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(
-                  Icons.checkroom, // wardrobe / clothes icon
+                child: Icon(
+                  MdiIcons.tshirtCrewOutline, // wardrobe / clothes icon
                   size: 64,
                   color: Colors.grey,
                 ),

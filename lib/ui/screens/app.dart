@@ -119,7 +119,7 @@ class _AppState extends State<App> {
                 RouteObserverNotifier(currentRouteNotifier),
               ],
             ),
-            title: Application().parameters.appName!,
+            title: Application().parameters.appName ?? 'waRobe',
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
               primaryColor: const Color(0xFF0E6C93),
