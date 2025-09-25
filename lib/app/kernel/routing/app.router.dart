@@ -7,6 +7,7 @@ import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/ui/screens/addItem/add.item.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/auth/auth.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/auth/forgot/forgot.password.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/create/create.closet.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/detail/closet.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/closets/my.closets.screen.dart';
@@ -75,5 +76,6 @@ class AppRouter extends RootStackRouter {
       fullscreenDialog: true,
     ),
     AutoRoute(page: ContactUsRoute.page, path: '/contact-us'),
+    AutoRoute(page: ForgotPasswordRoute.page, path: '/forgot-password'),
   ];
 }

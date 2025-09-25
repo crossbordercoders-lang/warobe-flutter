@@ -136,4 +136,8 @@ class NavigationHelper {
   static void navigateToContactUs(BuildContext context) {
     context.router.root.push(ContactUsRoute());
   }
+
+  static void navigateToForgotPassword(BuildContext context) {
+    context.router.root.push(ForgotPasswordRoute());
+  }
 }

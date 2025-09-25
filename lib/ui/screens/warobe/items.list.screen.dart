@@ -250,8 +250,8 @@ class EmptyOutfitWidget extends StatelessWidget {
                   color: Colors.grey.shade200,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(
-                  Icons.checkroom, // wardrobe / clothes icon
+                child: Icon(
+                  MdiIcons.tshirtCrewOutline, // wardrobe / clothes icon
                   size: 64,
                   color: Colors.grey,
                 ),

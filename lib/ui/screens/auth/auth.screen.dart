@@ -124,7 +124,9 @@ class _LoginBody extends StatelessWidget {
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: TextButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      model.navigateToForgotPassword(context);
+                                    },
                                     child: const Text(
                                       "Forgot Password?",
                                       style: TextStyle(

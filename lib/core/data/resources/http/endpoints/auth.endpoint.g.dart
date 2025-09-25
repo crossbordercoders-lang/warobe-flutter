@@ -52,6 +52,32 @@ class _AuthEndpoint implements AuthEndpoint {
   }
 
   @override
+  Future<void> recover(RecoverRequestDTO dto) async {
+    final _extra = <String, dynamic>{'authenticate': false};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(dto.toJson());
+    final _options = _setStreamType<void>(
+      Options(
+            method: 'POST',
+            headers: _headers,
+            extra: _extra,
+            contentType: 'application/json',
+          )
+          .compose(
+            _dio.options,
+            'forgot-password',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
   Future<LoginResponseDTO> refreshToken(RefreshRequestDTO dto) async {
     final _extra = <String, dynamic>{'authenticate': false};
     final queryParameters = <String, dynamic>{};

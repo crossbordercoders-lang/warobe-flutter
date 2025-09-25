@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/auth.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/states/connectivity.state.dart';
+import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 
 ///
@@ -106,5 +107,9 @@ class AuthViewModel extends BlockableViewModel {
   void updatePhone(PhoneNumber phoneNumber) {
     initialNumber = phoneNumber;
     notifyListeners();
+  }
+
+  void navigateToForgotPassword(BuildContext context) {
+    NavigationHelper.navigateToForgotPassword(context);
   }
 }

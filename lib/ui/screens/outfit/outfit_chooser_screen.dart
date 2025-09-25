@@ -400,7 +400,7 @@ class _WardrobeItem extends StatelessWidget {
     final List<Color> borderColors = [
       Colors.orange,
       Colors.blue,
-      Colors.pink,
+      Colors.purple,
       Colors.green,
     ];
 
@@ -454,7 +454,7 @@ class _WardrobeItem extends StatelessWidget {
                           item.images?.original ?? '',
                           fit: BoxFit.contain,
                           errorBuilder: (_, _, _) =>
-                              const Icon(Icons.error, color: Colors.red),
+                              const Icon(Icons.error, color: Colors.grey),
                         ),
                       ),
                     ),

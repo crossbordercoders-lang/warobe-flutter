@@ -55,6 +55,8 @@ class _AppState extends State<App> {
         FloatingTextController.textNotifier.value = AppScreenCodes.acc005;
       } else if (routeName.contains('/otp-screen')) {
         FloatingTextController.textNotifier.value = AppScreenCodes.acc009;
+      } else if (routeName.contains('/forgot-password')) {
+        FloatingTextController.textNotifier.value = AppScreenCodes.acc003;
       }
       // Main / Root screens
       else if (routeName.contains('/main')) {

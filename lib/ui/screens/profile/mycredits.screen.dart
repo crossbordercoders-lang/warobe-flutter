@@ -408,7 +408,7 @@ class TransactionItem extends StatelessWidget {
               fontFamily: "PlaywriteUSModern",
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: isCredit ? Color(0xFFDC2626) : Color(0xFF16A34A),
+              color: isCredit ? Color(0xFF16A34A) : Color(0xFFDC2626),
             ),
           ),
         ],

@@ -8,6 +8,7 @@ import 'package:wardrobe_flutter/core/data/models/setup.model.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/login.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/otp_request_dto.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/dto/request/recover.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/refresh.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/register.request.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/responses/login.dto.dart';
@@ -330,20 +331,30 @@ class AuthenticationService {
   ///
   /// recover
   ///
-  // Future<void> recover(
-  //   BuildContext context,
-  //   String? email,
-  //   VoidCallback onClose,
-  // ) async {
-  //   try {
-  //     await authEndpoint.recover(RecoverRequestDTO(email: email!));
-  //     await DialogService.of(
-  //       context,
-  //     ).showSuccess(tr(LocaleKeys.recoveryAlert), callback: onClose);
-  //   } catch (e) {
-  //     //
-  //   }
-  // }
+  Future<void> recover(
+    BuildContext context,
+    String? phone,
+    VoidCallback onClose,
+  ) async {
+    try {
+      EasyLoading.show(status: 'Recover password...', indicator: Loader());
+      await authEndpoint.recover(RecoverRequestDTO(phone!));
+      EasyLoading.dismiss();
+       if (context.mounted) {
+        await DialogService.of(
+          context,
+        ).showSuccess('Temporary password sent via SMS.', callback: onClose);
+      }
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      EasyLoading.dismiss();
+    }
+  }
 
   ///
   /// Reset the service
