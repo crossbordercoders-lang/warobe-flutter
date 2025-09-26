@@ -78,7 +78,15 @@ class _Closet extends StatelessWidget {
                     children: [
                       Icon(Icons.edit_outlined, size: 18),
                       SizedBox(width: 8),
-                      Text('Edit'),
+                      Text(
+                        'Edit',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: "PlaywriteUSModern",
+                          color: Color(0xFF171511),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -88,7 +96,15 @@ class _Closet extends StatelessWidget {
                     children: [
                       Icon(Icons.delete_outlined, size: 18),
                       SizedBox(width: 8),
-                      Text('Delete'),
+                      Text(
+                        'Delete',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: "PlaywriteUSModern",
+                          color: Color(0xFF171511),
+                        ),
+                      ),
                     ],
                   ),
                 ),

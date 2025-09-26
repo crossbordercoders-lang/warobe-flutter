@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -177,11 +178,23 @@ class AddItemViewModel extends BlockableViewModel {
   Future<void> _pickImage(ImageSource source) async {
     final pickedFile = await ImagePicker().pickImage(
       source: source,
-      imageQuality: 80, // Optional: You can set image quality
+      imageQuality: null, // Optional: You can set image quality
     );
 
     if (pickedFile != null) {
-      imageFilePath = pickedFile.path;
+      final file = File(pickedFile.path);
+
+      // Compress to about 70% quality
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        file.absolute.path,
+        "${file.path}_compressed.jpg",
+        quality: 70, // Quality percentage (not exact size but close)
+      );
+
+      debugPrint("Original: ${file.lengthSync()} bytes");
+      debugPrint("Compressed: ${File(compressed!.path).lengthSync()} bytes");
+
+      imageFilePath = compressed?.path;
     }
 
     notifyListeners();
@@ -194,6 +207,7 @@ class AddItemViewModel extends BlockableViewModel {
         AddItemDTO(
           name: textEditingController.text,
           category: category!.id!,
+          subcategoryId: subCategory?.id,
           wardrobes: selectedClosets.toList(),
         ),
       );
@@ -206,7 +220,11 @@ class AddItemViewModel extends BlockableViewModel {
       if (itemId != null &&
           imageFilePath != null &&
           imageFilePath!.isNotEmpty) {
-        await _addItemEndpoint.image(itemId, File(imageFilePath.toString()));
+        DataResponse image = await _addItemEndpoint.image(
+          itemId,
+          File(imageFilePath.toString()),
+        );
+        wardrobe = image.data(Wardrobe.fromJson);
       }
     } catch (e) {
       // If anything fails for this item, print a message and rethrow the error.
@@ -238,7 +256,11 @@ class AddItemViewModel extends BlockableViewModel {
       if (itemId != null &&
           imageFilePath != null &&
           imageFilePath!.isNotEmpty) {
-        await _addItemEndpoint.image(itemId, File(imageFilePath.toString()));
+        DataResponse image = await _addItemEndpoint.image(
+          itemId,
+          File(imageFilePath.toString()),
+        );
+        wardrobe = image.data(Wardrobe.fromJson);
       }
     } catch (e) {
       // If anything fails for this item, print a message and rethrow the error.
@@ -252,29 +274,31 @@ class AddItemViewModel extends BlockableViewModel {
   Future<void> submitAllItems(BuildContext context) async {
     if (formKey.currentState?.validate() == false) {
       return;
-    }
+    } else if (imageFilePath == null || imageFilePath?.isEmpty == true) {
+      DialogService.of(context).showError('Item image is required');
+    } else {
+      toggleBlocking(block: true, notify: true);
+      try {
+        EasyLoading.show(status: 'Adding item...', indicator: Loader());
 
-    toggleBlocking(block: true, notify: true);
-    try {
-      EasyLoading.show(status: 'Adding item...', indicator: Loader());
+        // 1. Create a list of futures by calling the helper for each item
+        await processSingleItem();
 
-      // 1. Create a list of futures by calling the helper for each item
-      await processSingleItem();
-
-      EasyLoading.showSuccess('Item added successfully!');
-      if (context.mounted) {
-        AutoRouter.of(context).maybePop(true);
+        EasyLoading.showSuccess('Item added successfully!');
+        if (context.mounted) {
+          AutoRouter.of(context).maybePop(true);
+        }
+      } on DioException catch (e) {
+        // This will catch the FIRST error that occurs in any of the parallel tasks
+        if (context.mounted && e is ErrorResponse) {
+          DialogService.of(
+            context,
+          ).showError(e.handleErrorResponse() ?? e.toString());
+        }
+      } finally {
+        EasyLoading.dismiss();
+        toggleBlocking(block: false, notify: true);
       }
-    } on DioException catch (e) {
-      // This will catch the FIRST error that occurs in any of the parallel tasks
-      if (context.mounted && e is ErrorResponse) {
-        DialogService.of(
-          context,
-        ).showError(e.handleErrorResponse() ?? e.toString());
-      }
-    } finally {
-      EasyLoading.dismiss();
-      toggleBlocking(block: false, notify: true);
     }
   }
 
@@ -282,31 +306,36 @@ class AddItemViewModel extends BlockableViewModel {
   Future<void> updateAllItems(BuildContext context) async {
     if (formKey.currentState?.validate() == false) {
       return;
-    }
+    } else if (wardrobe?.images == null &&
+        (imageFilePath == null || imageFilePath?.isEmpty == true)) {
+      DialogService.of(context).showError('Item image is required');
+    } else {
+      toggleBlocking(block: true, notify: true);
+      try {
+        EasyLoading.show(status: 'Updating item...', indicator: Loader());
 
-    toggleBlocking(block: true, notify: true);
-    try {
-      EasyLoading.show(status: 'Updating item...', indicator: Loader());
+        // 1. Create a list of futures by calling the helper for each item
+        await processUpdateItem();
 
-      // 1. Create a list of futures by calling the helper for each item
-      await processUpdateItem();
+        wardrobeEventBus.fire(
+          ItemUpdateEvent(refresh: true, wardrobe: wardrobe),
+        );
 
-      wardrobeEventBus.fire(ItemUpdateEvent(refresh: true, wardrobe: wardrobe));
-
-      EasyLoading.showSuccess('Item updated successfully!');
-      if (context.mounted) {
-        AutoRouter.of(context).maybePop(true);
+        EasyLoading.showSuccess('Item updated successfully!');
+        if (context.mounted) {
+          AutoRouter.of(context).maybePop(true);
+        }
+      } on DioException catch (e) {
+        // This will catch the FIRST error that occurs in any of the parallel tasks
+        if (context.mounted && e is ErrorResponse) {
+          DialogService.of(
+            context,
+          ).showError(e.handleErrorResponse() ?? e.toString());
+        }
+      } finally {
+        EasyLoading.dismiss();
+        toggleBlocking(block: false, notify: true);
       }
-    } on DioException catch (e) {
-      // This will catch the FIRST error that occurs in any of the parallel tasks
-      if (context.mounted && e is ErrorResponse) {
-        DialogService.of(
-          context,
-        ).showError(e.handleErrorResponse() ?? e.toString());
-      }
-    } finally {
-      EasyLoading.dismiss();
-      toggleBlocking(block: false, notify: true);
     }
   }
 

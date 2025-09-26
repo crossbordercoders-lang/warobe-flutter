@@ -287,7 +287,7 @@ class Home extends StatelessWidget {
                     child: model.loading
                         ? SizedBox(height: 224, child: Center(child: Loader()))
                         : SizedBox(
-                            height: 224,
+                            height: 232,
                             child: ListView.separated(
                               padding: EdgeInsets.symmetric(horizontal: 16),
                               separatorBuilder: (context, index) =>
@@ -372,35 +372,33 @@ class Home extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Container(
-              width: 160,
-              height: 192,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16), // Rounded corners
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    spreadRadius: 1,
-                    blurRadius: 6,
-                    offset: const Offset(0, 3), // subtle shadow below
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(16)),
-                child: Image.network(
-                  image ?? '',
-                  fit: BoxFit.cover,
-                  width: 160,
-                  height: 192,
-                  errorBuilder: (context, error, stackTrace) => Center(
-                    child: Image.asset(
-                      "assets/images/placeholder.png",
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                    ),
+          Container(
+            width: 160,
+            height: 192,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16), // Rounded corners
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  spreadRadius: 1,
+                  blurRadius: 6,
+                  offset: const Offset(0, 3), // subtle shadow below
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(16)),
+              child: Image.network(
+                image ?? '',
+                fit: BoxFit.cover,
+                width: 160,
+                height: 192,
+                errorBuilder: (context, error, stackTrace) => Center(
+                  child: Image.asset(
+                    "assets/images/placeholder.png",
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
                   ),
                 ),
               ),

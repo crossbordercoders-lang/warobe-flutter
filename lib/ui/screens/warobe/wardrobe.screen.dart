@@ -188,7 +188,17 @@ class _CategoryPageState extends State<CategoryPage> {
     }
 
     if (items.isEmpty && !loading) {
-      return const Center(child: Text('No items found.'));
+      return const Center(
+        child: Text(
+          'No items found.',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            fontFamily: "PlaywriteUSModern",
+            color: Color(0xFF171511),
+          ),
+        ),
+      );
     }
 
     return RefreshIndicator(

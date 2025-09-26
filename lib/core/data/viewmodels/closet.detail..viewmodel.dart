@@ -250,7 +250,7 @@ class ClosetDetailViewModel extends BlockableViewModel {
 
   String updatedDate(BuildContext context) {
     return DateFormat(
-      "dd MMM yyyy, HH:mm a",
-    ).format(DateTime.parse(closet.updatedAt!));
+      "dd MMM yyyy, hh:mm a",
+    ).format(DateTime.parse(closet.updatedAt!).toLocal());
   }
 }

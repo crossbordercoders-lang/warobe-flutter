@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
@@ -130,11 +131,23 @@ class ClosetCreateViewModel extends BlockableViewModel {
   Future<void> _pickImage(ImageSource source) async {
     final pickedFile = await ImagePicker().pickImage(
       source: source,
-      imageQuality: 80, // Optional: You can set image quality
+      imageQuality: null, // Optional: You can set image quality
     );
 
     if (pickedFile != null) {
-      imageFilePath = pickedFile.path;
+      final file = File(pickedFile.path);
+
+      // Compress to about 70% quality
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        file.absolute.path,
+        "${file.path}_compressed.jpg",
+        quality: 70, // Quality percentage (not exact size but close)
+      );
+
+      debugPrint("Original: ${file.lengthSync()} bytes");
+      debugPrint("Compressed: ${File(compressed!.path).lengthSync()} bytes");
+
+      imageFilePath = compressed?.path;
     }
 
     notifyListeners();

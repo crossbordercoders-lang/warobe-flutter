@@ -51,6 +51,7 @@ class CreditsViewModel extends BlockableViewModel {
     return ChangeNotifierProxyProvider<AuthState, CreditsViewModel>(
       create: (BuildContext context) => CreditsViewModel()
         ..initEventBus(context)
+        ..getUser(context)
         ..getPacks(context)
         ..getHistory(context),
       update: (_, AuthState state, CreditsViewModel? previous) =>
@@ -78,6 +79,22 @@ class CreditsViewModel extends BlockableViewModel {
     NavigationHelper.navigateToWebViewPurchase(context, purchaseUrl);
   }
 
+  void getUser(BuildContext context) async {
+    toggleBlocking(block: true, notify: true);
+    try {
+      final response = await _userEndpoint.me();
+      user = response.data(User.fromJson);
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
   void getPacks(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
@@ -100,10 +117,6 @@ class CreditsViewModel extends BlockableViewModel {
       final response = await _userEndpoint.histories();
       final data = response.manyData(History.fromJson) ?? [];
       histories = groupHistoriesByDate(data);
-
-      for (var tx in data) {
-        histories.putIfAbsent(tx.date, () => []).add(tx);
-      }
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(

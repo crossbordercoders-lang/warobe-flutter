@@ -7,6 +7,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:phone_form_field/phone_form_field.dart';
@@ -300,7 +301,7 @@ class EditProfileViewModel extends BlockableViewModel {
   Future<void> _pickImage(ImageSource source, BuildContext context) async {
     final pickedFile = await ImagePicker().pickImage(
       source: source,
-      imageQuality: 80, // Optional: You can set image quality
+      imageQuality: null, // Optional: You can set image quality
     );
 
     if (pickedFile != null && context.mounted) {
@@ -310,7 +311,19 @@ class EditProfileViewModel extends BlockableViewModel {
 
   void uploadAvatar(BuildContext context, XFile pickedFile) async {
     try {
-      DataResponse response = await _userEndpoint.avatar(File(pickedFile.path));
+      final file = File(pickedFile.path);
+
+      // Compress to about 70% quality
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        file.absolute.path,
+        "${file.path}_compressed.jpg",
+        quality: 70, // Quality percentage (not exact size but close)
+      );
+
+      debugPrint("Original: ${file.lengthSync()} bytes");
+      debugPrint("Compressed: ${File(compressed!.path).lengthSync()} bytes");
+
+      DataResponse response = await _userEndpoint.avatar(File(compressed.path));
       User? user = response.data(User.fromJson);
       if (user != null) {
         authenticationService.authDAO.saveUser(user);
