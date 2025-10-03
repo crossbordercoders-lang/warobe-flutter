@@ -4,9 +4,10 @@ import 'dart:math' show cos, pi, sin;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.generate.viewmodel.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/sub/saved.outfit.sheet.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/animate.oval.widget.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/dot.background.painter.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/generate.outfit.overlay.dart';
 
@@ -36,7 +37,7 @@ class _Outfit extends StatelessWidget {
     return Stack(
       children: [
         Scaffold(
-          backgroundColor: const Color(0xFFF0F0F8),
+          backgroundColor: const Color(0xFFF2EDEB),
           appBar: AppBar(
             backgroundColor: Colors.white,
             elevation: 0,
@@ -45,7 +46,6 @@ class _Outfit extends StatelessWidget {
               'Style Generator',
               style: TextStyle(
                 fontSize: size.width * 0.05,
-                // dynamic
                 color: const Color(0xFF3B2E2E),
                 fontWeight: FontWeight.normal,
                 fontFamily: 'PlaywriteUSTrad',
@@ -71,96 +71,45 @@ class _Outfit extends StatelessWidget {
                 children: [
                   Column(
                     children: [
+                      // if (model.categories.isNotEmpty) _Category(),
+                      // if (model.clothingData.isNotEmpty)
+                      //   Expanded(child: _CentralDisplayArea()),
+                      // if (model.clothingData.isNotEmpty) _WardrobeItem(),
+                      // SizedBox(height: size.height * 0.08),
                       if (model.categories.isNotEmpty) _Category(),
                       if (model.clothingData.isNotEmpty)
                         Expanded(child: _CentralDisplayArea()),
                       if (model.clothingData.isNotEmpty) _WardrobeItem(),
-                      SizedBox(height: size.height * 0.08),
+                      SizedBox(height: size.height * 0.02),
+                      _CreditSection(),
+                      SizedBox(height: size.height * 0.02),
+
+                      /// NEW Saved Outfits Sheet
+                      // SizedBox(height: size.height * 0.02),
+                      // SizedBox(
+                      //   height: size.height * 0.28, // Adjustable height
+                      //   child: SavedOutfitsSheet(),
+                      // ),
                     ],
-                  ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: _CreditSection(),
-                  ),
+                  ), // Align(
+                  //   alignment: Alignment.bottomCenter,
+                  //   child: _CreditSection(),
+                  // ),
                   if (model.currentAnimation != null) _FlyingItem(),
+
+                  // 👇 Add the bottom sheet
+                  SavedOutfitsSheet(),
                 ],
               ),
             ),
           ),
         ),
+
         if (!model.isFirstTimeTutorial || model.isInfoVisible)
           GenerateOutfitInfoOverlay(
             onClose: () => model.updateIsFirstTimeTutorial(),
           ),
       ],
-    );
-  }
-}
-
-class InstantLottie extends StatefulWidget {
-  const InstantLottie({super.key});
-
-  @override
-  State<InstantLottie> createState() => _InstantLottieState();
-}
-
-class _InstantLottieState extends State<InstantLottie>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fade;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 600),
-    )..forward();
-    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-    final double centerSize = size.width * 0.35; // your proportional size
-
-    return FadeTransition(
-      opacity: _fade,
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: centerSize,
-              height: centerSize,
-              child: Lottie.asset(
-                'assets/lottie/outfit.json',
-                fit: BoxFit.contain,
-                repeat: true,
-              ),
-            ),
-            // Padding(
-            //   padding: const EdgeInsets.all(8.0),
-            //   child: Text(
-            //     'Generating...',
-            //     textAlign: TextAlign.center,
-            //     style: TextStyle(
-            //       color: Colors.black,
-            //       fontWeight: FontWeight.normal,
-            //       fontSize: size.width * 0.04,
-            //       fontFamily: 'PlaywriteUSModern',
-            //     ),
-            //   ),
-            // ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -222,86 +171,182 @@ class _Category extends StatelessWidget {
   }
 }
 
-class _CentralDisplayArea extends StatelessWidget {
+class _CentralDisplayArea extends StatefulWidget {
+  @override
+  State<_CentralDisplayArea> createState() => _CentralDisplayAreaState();
+}
+
+class _CentralDisplayAreaState extends State<_CentralDisplayArea>
+    with TickerProviderStateMixin {
+  late AnimationController _controller;
+  late AnimationController _dotsController;
+  late Animation<double> _animation1;
+  late Animation<double> _animation2;
+  late Animation<double> _animation3;
+
+  bool shouldAnimate = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 8),
+    )..repeat(); // infinite rotation
+    _dotsController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1000),
+    )..repeat();
+    _animation1 = Tween<double>(begin: 0, end: -8).animate(
+      CurvedAnimation(
+        parent: _dotsController,
+        curve: const Interval(0.0, 0.3, curve: Curves.easeOut),
+      ),
+    );
+    _animation2 = Tween<double>(begin: 0, end: -8).animate(
+      CurvedAnimation(
+        parent: _dotsController,
+        curve: const Interval(0.2, 0.6, curve: Curves.easeOut),
+      ),
+    );
+    _animation3 = Tween<double>(begin: 0, end: -8).animate(
+      CurvedAnimation(
+        parent: _dotsController,
+        curve: const Interval(0.4, 1.0, curve: Curves.easeOut),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _dotsController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(context);
+    OutfitGenerateViewModel model = OutfitGenerateViewModel.provide(
+      context,
+      listen: true,
+    );
     final size = MediaQuery.of(context).size;
 
     final double centerSize = size.width * 0.35;
-    final double orbitRadius = size.width * 0.45;
+    // final double orbitRadius = size.width * 0.75;
 
     bool hasEssential = model.getEssential();
 
+    setState(() {
+      shouldAnimate = model.selectedItems.isNotEmpty;
+    });
+
     return Padding(
       padding: const EdgeInsets.all(16.0),
+
       child: AspectRatio(
         aspectRatio: 1.0,
         child: Stack(
           key: model.centralAreaKey,
           alignment: Alignment.center,
           children: [
-            CustomPaint(
-              size: Size(orbitRadius, orbitRadius),
-              painter: DottedCirclePainter(
-                color: Colors.grey.shade400,
-                strokeWidth: 1.2,
-                gap: 6,
-              ),
-            ),
-            if (hasEssential)
-              GestureDetector(
-                onTap: () {
-                  if (!model.isCreatingOutfit) model.generateOutfit(context);
-                },
-                child: Container(
-                  alignment: Alignment.center,
-                  width: centerSize,
-                  height: centerSize,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFDBA74),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(0xFFFDBA74),
-                        blurRadius: 20,
-                        spreadRadius: 5,
-                      ),
-                    ],
+            AnimatedDashedHalfOval(isTop: true, shouldAnimate: shouldAnimate),
+
+            AnimatedDashedHalfOval(isTop: false, shouldAnimate: shouldAnimate),
+
+            GestureDetector(
+              onTap: hasEssential
+                  ? () {
+                      if (!model.isCreatingOutfit) {
+                        model.generateOutfit(context);
+                      }
+                    }
+                  : null,
+              child: Container(
+                alignment: Alignment.center,
+                width: centerSize,
+                height: centerSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFF5C587), Color(0xFFF5C587)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  child: model.isCreatingOutfit
-                      ? InstantLottie()
-                      : const PulseText(),
-                ),
-              )
-            else
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0.8, end: 1.2),
-                duration: const Duration(seconds: 1),
-                curve: Curves.easeInOut,
-                builder: (context, scale, child) {
-                  return Transform.scale(scale: scale, child: child);
-                },
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.touch_app,
-                      color: Colors.grey.shade500,
-                      size: size.width * 0.08,
-                    ),
-                    SizedBox(height: size.height * 0.008),
-                    Text(
-                      "Pick items to begin!",
-                      style: TextStyle(
-                        color: Colors.grey.shade600,
-                        fontSize: size.width * 0.04,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.yellow.withValues(alpha: 0.6),
+                      blurRadius: 30,
+                      spreadRadius: 8,
                     ),
                   ],
                 ),
+                child: model.isCreatingOutfit
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(3, (index) {
+                              return AnimatedBuilder(
+                                animation: index == 0
+                                    ? _animation1
+                                    : index == 1
+                                    ? _animation2
+                                    : _animation3,
+                                builder: (context, child) {
+                                  return Transform.translate(
+                                    offset: Offset(
+                                      0,
+                                      index == 0
+                                          ? _animation1.value
+                                          : index == 1
+                                          ? _animation2.value
+                                          : _animation3.value,
+                                    ),
+                                    child: child,
+                                  );
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                  ),
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: Colors.black,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            "Generating...",
+                            style: TextStyle(
+                              fontFamily: "PlaywriteUSModern",
+                              color: Colors.black,
+                              fontWeight: FontWeight.w600,
+                              fontSize: size.width * 0.035,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Center(
+                        child: Text(
+                          hasEssential ? "Generate\nOutfit" : "Add\nItems",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: "PlaywriteUSModern",
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
+                            fontSize: size.width * 0.045,
+                          ),
+                        ),
+                      ),
               ),
+            ),
             ..._buildOrbitingItems(model, size),
           ],
         ),
@@ -337,9 +382,8 @@ class _CentralDisplayArea extends StatelessWidget {
                   Container(
                     width: size.width * 0.16,
                     height: size.width * 0.16,
-                    padding: EdgeInsets.all(size.width * 0.015),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Color(0xFFD9CFCF),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -352,7 +396,8 @@ class _CentralDisplayArea extends StatelessWidget {
                     child: ClipOval(
                       child: Image.network(
                         item.images?.thumb ?? '',
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
+                        alignment: Alignment.topCenter,
                       ),
                     ),
                   ),
@@ -361,7 +406,6 @@ class _CentralDisplayArea extends StatelessWidget {
                     top: 0,
                     right: 0,
                     child: Container(
-                      padding: EdgeInsets.all(size.width * 0.01),
                       decoration: const BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
@@ -398,10 +442,10 @@ class _WardrobeItem extends StatelessWidget {
     }
 
     final List<Color> borderColors = [
-      Colors.orange,
-      Colors.blue,
-      Colors.purple,
-      Colors.green,
+      Colors.transparent,
+      Colors.transparent,
+      Colors.transparent,
+      Colors.transparent,
     ];
 
     return Container(
@@ -436,7 +480,7 @@ class _WardrobeItem extends StatelessWidget {
                     height: size.width * 0.24,
                     margin: EdgeInsets.symmetric(horizontal: size.width * 0.02),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Color(0xFFD9CFCF),
                       shape: BoxShape.circle,
                       border: Border.all(color: borderColor, width: 4),
                       boxShadow: [
@@ -465,14 +509,13 @@ class _WardrobeItem extends StatelessWidget {
                       top: 12,
                       right: 12,
                       child: Container(
-                        padding: EdgeInsets.all(size.width * 0.01),
                         decoration: const BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.check_circle,
-                          color: borderColor,
+                          color: Colors.green,
                           size: size.width * 0.05,
                         ),
                       ),
@@ -566,48 +609,6 @@ class _CreditSection extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class PulseText extends StatefulWidget {
-  const PulseText({super.key});
-
-  @override
-  State<PulseText> createState() => _PulseTextState();
-}
-
-class _PulseTextState extends State<PulseText> {
-  bool _bigger = true;
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-
-    return TweenAnimationBuilder<double>(
-      duration: const Duration(seconds: 1),
-      curve: Curves.easeInOut,
-      tween: Tween<double>(begin: 1.0, end: _bigger ? 1.1 : 1.0),
-      onEnd: () {
-        setState(() {
-          _bigger = !_bigger;
-        });
-      },
-      builder: (context, scale, child) {
-        return Transform.scale(scale: scale, child: child);
-      },
-      child: Center(
-        child: Text(
-          'Generate\nOutfit',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: "PlaywriteUSModern",
-            color: Colors.black,
-            fontWeight: FontWeight.w600,
-            fontSize: size.width * 0.045,
-          ),
-        ),
       ),
     );
   }

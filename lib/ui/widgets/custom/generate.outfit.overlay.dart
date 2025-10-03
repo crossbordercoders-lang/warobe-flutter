@@ -81,7 +81,7 @@ class _GenerateOutfitInfoOverlayState extends State<GenerateOutfitInfoOverlay>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      "You must add at least 1 Top and 1 Bottom to begin.",
+                      "Include a minimum of two tops and two bottoms to complete an outfit.",
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 14,
