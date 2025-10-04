@@ -329,7 +329,7 @@ class Home extends StatelessWidget {
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         onPressed: () {
-                          model.showCreateOutfitDialog(context);
+                          model.navigateToCreateOutfit(context);
                         },
                         style: ElevatedButton.styleFrom(
                           elevation: 3,

@@ -147,7 +147,7 @@ class ClosetCreateViewModel extends BlockableViewModel {
       debugPrint("Original: ${file.lengthSync()} bytes");
       debugPrint("Compressed: ${File(compressed!.path).lengthSync()} bytes");
 
-      imageFilePath = compressed?.path;
+      imageFilePath = compressed.path;
     }
 
     notifyListeners();

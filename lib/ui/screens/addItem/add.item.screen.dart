@@ -130,6 +130,10 @@ class _AddItem extends StatelessWidget {
                             onChanged: (value) {
                               model.updateCategory(value);
                             },
+                            validator: (value) {
+                              if (value == null) return 'Choose one category';
+                              return null;
+                            },
                           ),
 
                           if (model.category?.subCategories?.isNotEmpty == true)
@@ -149,6 +153,28 @@ class _AddItem extends StatelessWidget {
                                 model.updateSubCategory(value);
                               },
                             ),
+
+                          const SizedBox(height: 16),
+
+                          CustomDropdown(
+                            label: 'Occasions',
+                            hint: "Select a occasions",
+                            borderRadius: BorderRadius.all(Radius.circular(0)),
+                            placeholder: "Choose one",
+                            items: model.occasions,
+                            value: model.selectedOccasion,
+                            onChanged: (value) {
+                              model.updateOccasion(value);
+                            },
+                            validator: model.occasions.isEmpty
+                                ? null
+                                : (value) {
+                                    if (value == null) {
+                                      return 'Choose one occasion';
+                                    }
+                                    return null;
+                                  },
+                          ),
 
                           const SizedBox(height: 16),
 

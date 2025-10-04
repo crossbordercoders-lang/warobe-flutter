@@ -41,6 +41,9 @@ class Wardrobe {
 
   final List<Closet>? wardrobes;
 
+  @JsonKey(name: 'used_in_outfit')
+  final bool? usedInOutfit;
+
   Wardrobe(
     this.id,
     this.name,
@@ -53,5 +56,17 @@ class Wardrobe {
     this.createdAt,
     this.updatedAt,
     this.wardrobes,
+    this.usedInOutfit,
   );
+}
+
+extension WardrobeOccasionsExt on List<Wardrobe> {
+  List<Item> get distinctOccasions {
+    final occasions = where(
+      (w) => w.occasion != null,
+    ).map((w) => w.occasion!).toSet(); // ensures uniqueness
+    final list = occasions.toList();
+    list.insert(0, Item(name: 'Anything', colorCode: '#CFD8DC', id: 0));
+    return list;
+  }
 }

@@ -14,6 +14,7 @@ import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/item/add.item.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/add.item.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/attributes.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/categories.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/closet.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.dart';
@@ -39,6 +40,7 @@ class AddItemViewModel extends BlockableViewModel {
 
   final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
   final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
+  final AttributesEndpoint _attributesEndpoint = AttributesEndpoint();
   final ClosetEndpoint _closetEndpoint = ClosetEndpoint();
 
   AuthenticationService authenticationService =
@@ -83,10 +85,12 @@ class AddItemViewModel extends BlockableViewModel {
   }
 
   List<Item> categories = <Item>[];
+  List<Item> occasions = <Item>[];
   List<Closet> closets = <Closet>[];
 
   Item? category;
   Item? subCategory;
+  Item? selectedOccasion;
 
   Set<int> selectedClosets = {};
 
@@ -97,14 +101,17 @@ class AddItemViewModel extends BlockableViewModel {
       final results = await Future.wait([
         _categoriesEndpoint.categories(),
         _closetEndpoint.listWardrobes(),
+        _attributesEndpoint.occasions(),
       ]);
 
       categories = results[0].manyData(Item.fromJson) ?? [];
       closets = results[1].manyData(Closet.fromJson) ?? [];
+      occasions = results[2].manyData(Item.fromJson) ?? [];
 
       textEditingController.text = wardrobe?.name ?? '';
       category = wardrobe?.category;
       subCategory = wardrobe?.subcategory;
+      selectedOccasion = wardrobe?.occasion;
       selectedClosets = wardrobe?.wardrobes?.map((e) => e.id!).toSet() ?? {};
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
@@ -122,6 +129,11 @@ class AddItemViewModel extends BlockableViewModel {
       subCategory = null;
     }
     category = value;
+    notifyListeners();
+  }
+
+  void updateOccasion(Item? value) {
+    selectedOccasion = value;
     notifyListeners();
   }
 
@@ -194,7 +206,7 @@ class AddItemViewModel extends BlockableViewModel {
       debugPrint("Original: ${file.lengthSync()} bytes");
       debugPrint("Compressed: ${File(compressed!.path).lengthSync()} bytes");
 
-      imageFilePath = compressed?.path;
+      imageFilePath = compressed.path;
     }
 
     notifyListeners();
@@ -209,6 +221,7 @@ class AddItemViewModel extends BlockableViewModel {
           category: category!.id!,
           subcategoryId: subCategory?.id,
           wardrobes: selectedClosets.toList(),
+          occasion: selectedOccasion!.id,
         ),
       );
 
@@ -244,6 +257,7 @@ class AddItemViewModel extends BlockableViewModel {
           category: category!.id!,
           subcategoryId: subCategory?.id,
           wardrobes: selectedClosets.toList(),
+          occasion: selectedOccasion!.id,
         ),
       );
 

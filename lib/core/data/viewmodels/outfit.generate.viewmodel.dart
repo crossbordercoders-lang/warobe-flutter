@@ -28,11 +28,9 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   ///
   /// Constructor
   ///
-  OutfitGenerateViewModel({this.outfitName}) {
+  OutfitGenerateViewModel() {
     user = authenticationService.user;
   }
-
-  String? outfitName;
 
   final CategoriesEndpoint _categoriesEndpoint = CategoriesEndpoint();
   final AddItemEndpoint _addItemEndpoint = AddItemEndpoint();
@@ -58,6 +56,8 @@ class OutfitGenerateViewModel extends BlockableViewModel {
 
   List<Wardrobe> get selectedItems => _selectedItems;
 
+  List<Item> get selectedOccasions => _selectedItems.distinctOccasions;
+
   Map<int, GlobalKey> get itemKeys => _itemKeys;
 
   GlobalKey get centralAreaKey => _centralAreaKey;
@@ -68,6 +68,10 @@ class OutfitGenerateViewModel extends BlockableViewModel {
 
   final StorageInterface _localStorage = injector<StorageInterface>();
 
+  Item? get selectedSuggestion => _selectedSuggestion;
+
+  Item? _selectedSuggestion;
+
   ///
   /// Build this ViewModel
   ///
@@ -75,13 +79,11 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   buildWithProvider({
     required Widget Function(BuildContext context, Widget? child)? builder,
     Widget? child,
-    String? name,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitGenerateViewModel>(
-      create: (BuildContext context) =>
-          OutfitGenerateViewModel(outfitName: name)
-            ..init(context)
-            ..getCategories(context),
+      create: (BuildContext context) => OutfitGenerateViewModel()
+        ..init(context)
+        ..getCategories(context),
       update: (_, AuthState state, OutfitGenerateViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -239,7 +241,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     int selectedCategory,
     BuildContext context,
   ) async {
-    toggleBlocking(block: true, notify: true);
+    // toggleBlocking(block: true, notify: true);
     try {
       final response = await _addItemEndpoint.getItems(selectedCategory);
       final wardrobeItems = response.manyData(Wardrobe.fromJson) ?? [];
@@ -260,28 +262,32 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   }
 
   void generateOutfit(BuildContext context) async {
-    _isCreatingOutfit = true;
-    notifyListeners();
-
-    final items = selectedItems.map((e) => e.id!).toList();
-
-    try {
-      final DataResponse response = await _outfitEndpoint.outfits(
-        OutfitDTO(name: '$outfitName', items: items),
-      );
-      final outfit = response.data(Outfit.fromJson);
-      if (context.mounted && outfit != null) {
-        NavigationHelper.navigateToOutfitPopAndPush(context, outfit);
-      }
-    } on DioException catch (e) {
-      if (context.mounted && e is ErrorResponse) {
-        DialogService.of(
-          context,
-        ).showError(e.handleErrorResponse() ?? e.message.toString());
-      }
-    } finally {
-      _isCreatingOutfit = false;
+    if (_selectedSuggestion == null) {
+      DialogService.of(context).showError('Please choose one outfit style !');
+    } else {
+      _isCreatingOutfit = true;
       notifyListeners();
+
+      final items = selectedItems.map((e) => e.id!).toList();
+
+      try {
+        final DataResponse response = await _outfitEndpoint.outfits(
+          OutfitDTO(name: '${selectedSuggestion?.name}', items: items),
+        );
+        final outfit = response.data(Outfit.fromJson);
+        if (context.mounted && outfit != null) {
+          NavigationHelper.navigateToOutfitPopAndPush(context, outfit);
+        }
+      } on DioException catch (e) {
+        if (context.mounted && e is ErrorResponse) {
+          DialogService.of(
+            context,
+          ).showError(e.handleErrorResponse() ?? e.message.toString());
+        }
+      } finally {
+        _isCreatingOutfit = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -293,18 +299,21 @@ class OutfitGenerateViewModel extends BlockableViewModel {
         .whereType<int>()
         .toList();
 
-    // Get selected category IDs
-    final selectedCategoryIds = selectedItems
-        .map((item) => item.category?.id)
-        .whereType<int>()
-        .toSet();
+    // Count how many items are selected per category
+    final Map<int, int> categoryCounts = {};
+    for (final item in selectedItems) {
+      final id = item.category?.id;
+      if (id != null) {
+        categoryCounts[id] = (categoryCounts[id] ?? 0) + 1;
+      }
+    }
 
-    // Check if all required category IDs are in selected
-    final allRequiredSelected = requiredCategoryIds.every(
-      (reqId) => selectedCategoryIds.contains(reqId),
+    // Check that each required category has at least 2 items
+    final allRequiredSatisfied = requiredCategoryIds.every(
+      (reqId) => (categoryCounts[reqId] ?? 0) >= 2,
     );
 
-    return allRequiredSelected;
+    return allRequiredSatisfied;
   }
 
   void removeItem(Wardrobe item) {
@@ -332,6 +341,11 @@ class OutfitGenerateViewModel extends BlockableViewModel {
 
   void displayInfo() {
     isInfoVisible = !isInfoVisible;
+    notifyListeners();
+  }
+
+  void updateSuggestion(Item occasion) {
+    _selectedSuggestion = occasion;
     notifyListeners();
   }
 }

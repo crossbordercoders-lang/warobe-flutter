@@ -42,6 +42,17 @@ class _AnimatedDashedHalfOvalState extends State<AnimatedDashedHalfOval>
   }
 
   @override
+  void didUpdateWidget(covariant AnimatedDashedHalfOval oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.shouldAnimate && !_controller.isAnimating) {
+      _controller.repeat();
+    } else if (!widget.shouldAnimate && _controller.isAnimating) {
+      _controller.stop();
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -49,19 +60,26 @@ class _AnimatedDashedHalfOvalState extends State<AnimatedDashedHalfOval>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (_, _) {
-        return CustomPaint(
-          painter: _DashedHalfOvalPainter(
-            isTop: widget.isTop,
-            strokeWidth: widget.strokeWidth,
-            dashLength: widget.dashLength,
-            gap: widget.gap,
-            color: widget.color,
-            shift: _controller.value, // animated offset
-          ),
-          size: Size.infinite,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        print('constraints 1 ${constraints.maxHeight}');
+        print('constraints 1 ${constraints.maxWidth}');
+
+        return AnimatedBuilder(
+          animation: _controller,
+          builder: (_, _) {
+            return CustomPaint(
+              painter: _DashedHalfOvalPainter(
+                isTop: widget.isTop,
+                strokeWidth: widget.strokeWidth,
+                dashLength: widget.dashLength,
+                gap: widget.gap,
+                color: widget.color,
+                shift: _controller.value, // animated offset
+              ),
+              size: Size(constraints.maxWidth, constraints.maxHeight),
+            );
+          },
         );
       },
     );
@@ -93,11 +111,14 @@ class _DashedHalfOvalPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
 
+    final sizeValue = size.width > size.height ? size.height : size.width;
+
+    final double orbitRadius =
+        sizeValue * (size.width <= 360 ? 0.6 : 0.45); // smaller orbit radius
+
     // Dynamic oval radii
-    final double rx = size.width <= 360 ? size.width * 0.55 : size.width * 0.45;
-    final double ry = size.width <= 360
-        ? size.height * 0.45
-        : size.height * 0.375;
+    final double rx = orbitRadius;
+    final double ry = orbitRadius * 0.65;
 
     final rect = Rect.fromCenter(
       center: Offset(size.width / 2, size.height / 2),

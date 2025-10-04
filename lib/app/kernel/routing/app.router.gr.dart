@@ -434,48 +434,18 @@ class OnBoardingRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [OutfitChooserScreen]
-class OutfitChooserRoute extends PageRouteInfo<OutfitChooserRouteArgs> {
-  OutfitChooserRoute({Key? key, String? name, List<PageRouteInfo>? children})
-    : super(
-        OutfitChooserRoute.name,
-        args: OutfitChooserRouteArgs(key: key, name: name),
-        initialChildren: children,
-      );
+class OutfitChooserRoute extends PageRouteInfo<void> {
+  const OutfitChooserRoute({List<PageRouteInfo>? children})
+    : super(OutfitChooserRoute.name, initialChildren: children);
 
   static const String name = 'OutfitChooserRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<OutfitChooserRouteArgs>(
-        orElse: () => const OutfitChooserRouteArgs(),
-      );
-      return OutfitChooserScreen(key: args.key, name: args.name);
+      return const OutfitChooserScreen();
     },
   );
-}
-
-class OutfitChooserRouteArgs {
-  const OutfitChooserRouteArgs({this.key, this.name});
-
-  final Key? key;
-
-  final String? name;
-
-  @override
-  String toString() {
-    return 'OutfitChooserRouteArgs{key: $key, name: $name}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! OutfitChooserRouteArgs) return false;
-    return key == other.key && name == other.name;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ name.hashCode;
 }
 
 /// generated route for

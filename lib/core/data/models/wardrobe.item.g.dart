@@ -32,6 +32,7 @@ Wardrobe _$WardrobeFromJson(Map<String, dynamic> json) => Wardrobe(
   (json['wardrobes'] as List<dynamic>?)
       ?.map((e) => Closet.fromJson(e as Map<String, dynamic>))
       .toList(),
+  json['used_in_outfit'] as bool?,
 );
 
 Map<String, dynamic> _$WardrobeToJson(Wardrobe instance) => <String, dynamic>{
@@ -46,4 +47,5 @@ Map<String, dynamic> _$WardrobeToJson(Wardrobe instance) => <String, dynamic>{
   'created_at': instance.createdAt,
   'updated_at': instance.updatedAt,
   'wardrobes': instance.wardrobes?.map((e) => e.toJson()).toList(),
+  'used_in_outfit': instance.usedInOutfit,
 };

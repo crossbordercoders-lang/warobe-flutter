@@ -95,7 +95,7 @@ class RootScreenBody extends StatelessWidget {
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFFDBA74),
                     onTap: () {
-                      model.showCreateOutfitDialog(context);
+                      model.navigateToCreateOutfit(context);
                     },
                   ),
                 ).copyWith(
@@ -130,7 +130,7 @@ class RootScreenBody extends StatelessWidget {
                     icon: Icon(MdiIcons.creationOutline, color: Colors.white),
                     backgroundColor: const Color(0xFFFDBA74),
                     onTap: () {
-                      model.showCreateOutfitDialog(context);
+                      model.navigateToCreateOutfit(context);
                     },
                   ),
                 ).copyWith(

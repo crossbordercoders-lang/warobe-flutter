@@ -65,7 +65,7 @@ class _Outfit extends StatelessWidget {
               ? Center(child: Loader())
               : model.isEmptyOutfits
               ? EmptyOutfitWidget(
-                  onAddOutfit: () => model.showCreateOutfitDialog(context),
+                  onAddOutfit: () => model.navigateToCreateOutfit(context),
                 )
               : GridView.builder(
                   controller: model.scrollController,

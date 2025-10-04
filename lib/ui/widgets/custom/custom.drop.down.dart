@@ -9,6 +9,7 @@ class CustomDropdown extends StatelessWidget {
   final List<Item> items;
   final Item? value;
   final ValueChanged<Item?> onChanged;
+  final String? Function(Item?)? validator;
 
   const CustomDropdown({
     super.key,
@@ -19,6 +20,7 @@ class CustomDropdown extends StatelessWidget {
     required this.items,
     required this.value,
     required this.onChanged,
+    this.validator,
   });
 
   @override
@@ -82,10 +84,7 @@ class CustomDropdown extends StatelessWidget {
               vertical: 12,
             ),
           ),
-          validator: (value) {
-            if (value == null) return 'Category should not be blank';
-            return null;
-          },
+          validator: validator,
         ),
       ],
     );

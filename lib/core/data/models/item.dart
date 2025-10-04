@@ -26,13 +26,16 @@ class Item {
   @JsonKey(name: 'first_name')
   final String? name;
 
+  @JsonKey(name: 'color_code')
+  final String? colorCode;
+
   @JsonKey(name: 'is_required')
   final bool? isRequired;
 
   @JsonKey(name: 'subcategories')
   final List<Item>? subCategories;
 
-  Item(this.id, this.name, this.isRequired, this.subCategories);
+  Item({this.id, this.name, this.isRequired, this.subCategories, this.colorCode});
 
   @override
   bool operator ==(Object other) =>
