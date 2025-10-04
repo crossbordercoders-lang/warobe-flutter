@@ -9,6 +9,7 @@ import 'package:wardrobe_flutter/core/data/models/outfit.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/add_to_wardrobe.dto.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/endpoints/outfit.endpoint.dart';
+import 'package:wardrobe_flutter/core/data/resources/http/endpoints/user.endpoint.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/outfit.update.event.dart';
@@ -31,6 +32,8 @@ class OutfitResultViewModel extends BlockableViewModel {
 
   final OutfitEndpoint _outfitEndpoint = OutfitEndpoint();
 
+  final UserEndpoint _userEndpoint = UserEndpoint();
+
   AuthenticationService authenticationService =
       AuthenticationService.injected();
 
@@ -49,8 +52,9 @@ class OutfitResultViewModel extends BlockableViewModel {
     Outfit? outfit,
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitResultViewModel>(
-      create: (BuildContext context) =>
-          OutfitResultViewModel(outfit: outfit)..initEventBus(context),
+      create: (BuildContext context) => OutfitResultViewModel(outfit: outfit)
+        ..getUser(context)
+        ..initEventBus(context),
       update: (_, AuthState state, OutfitResultViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -111,6 +115,22 @@ class OutfitResultViewModel extends BlockableViewModel {
       }
     } finally {
       EasyLoading.dismiss();
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  void getUser(BuildContext context) async {
+    toggleBlocking(block: true, notify: true);
+    try {
+      final response = await _userEndpoint.me();
+      user = response.data(User.fromJson);
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.message.toString());
+      }
+    } finally {
       toggleBlocking(block: false, notify: true);
     }
   }
