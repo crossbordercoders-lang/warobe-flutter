@@ -66,7 +66,7 @@ extension WardrobeOccasionsExt on List<Wardrobe> {
       (w) => w.occasion != null,
     ).map((w) => w.occasion!).toSet(); // ensures uniqueness
     final list = occasions.toList();
-    list.insert(0, Item(name: 'Anything', colorCode: '#CFD8DC', id: 0));
+    list.insert(0, Item(name: 'Any-Outfit', colorCode: '#CFD8DC', id: 0));
     return list;
   }
 }
