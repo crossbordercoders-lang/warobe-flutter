@@ -125,6 +125,7 @@ class _AppState extends State<App> {
             debugShowCheckedModeBanner: false,
             theme: ThemeData(
               primaryColor: const Color(0xFF0E6C93),
+              fontFamily: "PlaywriteUSModern",
               colorScheme: ColorScheme.fromSeed(
                 seedColor: const Color(0xFF0E6C93),
                 primary: const Color(0xFF0E6C93),
@@ -142,6 +143,33 @@ class _AppState extends State<App> {
               buttonTheme: const ButtonThemeData(
                 buttonColor: Color(0xFF0E6C93),
                 textTheme: ButtonTextTheme.primary,
+              ),
+              dialogTheme: DialogThemeData(
+                backgroundColor: Colors.white,
+                titleTextStyle: TextStyle(
+                  fontFamily: "PlaywriteUSTrad",
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF171511),
+                ),
+                contentTextStyle: TextStyle(
+                  fontFamily: "PlaywriteUSTrad",
+                  fontSize: 16,
+                  color: Color(0xFF171511),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                ),
+              ),
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  textStyle: const TextStyle(
+                    fontFamily: "PlaywriteUSTrad",
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  foregroundColor: const Color(0xFF0E6C93),
+                ),
               ),
             ),
             builder: (context, child) {

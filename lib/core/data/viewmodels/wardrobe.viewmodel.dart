@@ -85,6 +85,11 @@ class WardrobeViewModel extends BlockableViewModel {
       toggleBlocking(block: false, notify: true);
     }
 
+    // ✅ Always ensure "All" category is first
+    categories.insert(0, Item(id: 0, name: "All"));
+
+    notifyListeners(); // important so TabController sees new length
+
     if (categories.isNotEmpty) {
       // Preload first tab
       await loadItems(categories.first, page: 1, force: force);
@@ -114,7 +119,7 @@ class WardrobeViewModel extends BlockableViewModel {
     int page = 1,
     bool force = false,
   }) async {
-    final int categoryId = category.id!;
+    final int categoryId = category.id ?? 0;
     final s = _stateFor(categoryId);
 
     // Cache hit (valid for 1 minute, and the requested page exists)
@@ -128,7 +133,10 @@ class WardrobeViewModel extends BlockableViewModel {
     notifyListeners();
 
     try {
-      final response = await _addItemEndpoint.getItems(categoryId, page: page);
+      final response = await _addItemEndpoint.getItems(
+        categoryId == 0 ? null : categoryId,
+        page: page,
+      );
 
       final List<Wardrobe> items =
           response.manyData(Wardrobe.fromJson) ?? <Wardrobe>[];
@@ -199,25 +207,9 @@ class WardrobeViewModel extends BlockableViewModel {
           if (event.wardrobe == null) return;
 
           final category = event.wardrobe!.category!;
-          final state = _stateFor(category.id!);
 
-          final items = getItems(category);
-          final page = currentPage(category);
-          final fetchedTotalPages = totalPages(category);
-
-          if (items.isNotEmpty) {
-            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
-            if (index != -1) {
-              items[index] = event.wardrobe!;
-            }
-          }
-
-          // cache & state update
-          state.itemsByPage[page] = items;
-          state.timestamp = DateTime.now();
-          state.totalPages = fetchedTotalPages;
-          state.loading = false;
-          if (page > state.currentPage) state.currentPage = page;
+          updateState(Item(id: 0, name: "All"), event.wardrobe); // all category
+          updateState(category, event.wardrobe); // actual category
 
           notifyListeners();
           wardrobeEventBus.complete(ItemUpdateEvent());
@@ -227,31 +219,59 @@ class WardrobeViewModel extends BlockableViewModel {
           if (event.wardrobe == null) return;
 
           final category = event.wardrobe!.category!;
-          final state = _stateFor(category.id!);
 
-          final items = getItems(category);
-          final page = currentPage(category);
-          final fetchedTotalPages = totalPages(category);
-
-          if (items.isNotEmpty) {
-            final index = items.indexWhere((e) => e.id == event.wardrobe!.id);
-            if (index != -1) {
-              items.removeAt(index);
-            }
-          }
-
-          // cache & state update
-          state.itemsByPage[page] = items;
-          state.timestamp = DateTime.now();
-          state.totalPages = fetchedTotalPages;
-          state.loading = false;
-          if (page > state.currentPage) state.currentPage = page;
+          deleteState(Item(id: 0, name: "All"), event.wardrobe); // all category
+          deleteState(category, event.wardrobe); // actual category
 
           notifyListeners();
           wardrobeEventBus.complete(ItemDeleteEvent());
         }
       }
     });
+  }
+
+  void updateState(Item category, Wardrobe? wardrobe) {
+    final state = _stateFor(category.id!);
+
+    final items = getItems(category);
+    final page = currentPage(category);
+    final fetchedTotalPages = totalPages(category);
+
+    if (items.isNotEmpty) {
+      final index = items.indexWhere((e) => e.id == wardrobe!.id);
+      if (index != -1) {
+        items[index] = wardrobe!;
+      }
+    }
+
+    // cache & state update
+    state.itemsByPage[page] = items;
+    state.timestamp = DateTime.now();
+    state.totalPages = fetchedTotalPages;
+    state.loading = false;
+    if (page > state.currentPage) state.currentPage = page;
+  }
+
+  void deleteState(Item category, Wardrobe? wardrobe) {
+    final state = _stateFor(category.id!);
+
+    final items = getItems(category);
+    final page = currentPage(category);
+    final fetchedTotalPages = totalPages(category);
+
+    if (items.isNotEmpty) {
+      final index = items.indexWhere((e) => e.id == wardrobe!.id);
+      if (index != -1) {
+        items.removeAt(index);
+      }
+    }
+
+    // cache & state update
+    state.itemsByPage[page] = items;
+    state.timestamp = DateTime.now();
+    state.totalPages = fetchedTotalPages;
+    state.loading = false;
+    if (page > state.currentPage) state.currentPage = page;
   }
 }
 
