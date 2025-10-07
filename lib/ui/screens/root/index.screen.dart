@@ -31,8 +31,8 @@ class RootScreenBody extends StatelessWidget {
     return AutoTabsScaffold(
       routes: const [
         HomeRoute(),
-        MyClosetsRoute(),
         WardrobeRoute(),
+        MyClosetsRoute(),
         ProfileRoute(),
       ],
       bottomNavigationBuilder: (context, tabsRouter) {
@@ -76,9 +76,9 @@ class RootScreenBody extends StatelessWidget {
                   margin: EdgeInsets.zero,
                   selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 1,
-                  title: 'Closet',
+                  title: 'Items',
                   icon: Icon(
-                    MdiIcons.wardrobeOutline,
+                    MdiIcons.tshirtCrewOutline,
                     size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 1
                         ? Colors.white
@@ -111,9 +111,9 @@ class RootScreenBody extends StatelessWidget {
                   margin: EdgeInsets.zero,
                   selectedColor: const Color(0xFFFDBA74),
                   isSelected: tabsRouter.activeIndex == 2,
-                  title: 'Items',
+                  title: 'Closet',
                   icon: Icon(
-                    MdiIcons.tshirtCrewOutline,
+                    MdiIcons.wardrobeOutline,
                     size: isSmall ? 20 : 22,
                     color: tabsRouter.activeIndex == 2
                         ? Colors.white

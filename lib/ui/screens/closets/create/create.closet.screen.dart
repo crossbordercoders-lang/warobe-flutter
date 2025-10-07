@@ -34,8 +34,8 @@ class _CreateCloset extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.black87),
         centerTitle: true,
-        title: const Text(
-          "Create Closet",
+        title: Text(
+          model.closet != null ? "Update Closet" : "Create Closet",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
@@ -58,14 +58,13 @@ class _CreateCloset extends StatelessWidget {
               ),
             ),
 
-            Padding(
+            SingleChildScrollView(
               padding: const EdgeInsets.all(16.0),
               child: Center(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    /// Image placeholder
                     DashedCircleImagePicker(
                       onTap: () => model.showImagePickerOptions(context),
                       image: model.imageFilePath,

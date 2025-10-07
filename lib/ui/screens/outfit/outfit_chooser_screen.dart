@@ -36,7 +36,7 @@ class _Outfit extends StatelessWidget {
         Scaffold(
           backgroundColor: const Color(0xFFF2EDEB),
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: const Color(0xFFF2EDEB),
             elevation: 0,
             centerTitle: true,
             title: Text(
@@ -194,7 +194,7 @@ class _Category extends StatelessWidget {
               vertical: verticalPadding,
             ),
             itemCount: model.clothingData.keys.length,
-            separatorBuilder: (_, __) =>
+            separatorBuilder: (_, _) =>
                 SizedBox(width: constraints.maxWidth * 0.02),
             itemBuilder: (context, index) {
               final category = model.clothingData.keys.elementAt(index);
@@ -251,8 +251,9 @@ class _Category extends StatelessWidget {
 
   Color colorFromHex(String hexString) {
     final buffer = StringBuffer();
-    if (hexString.length == 6 || hexString.length == 7)
+    if (hexString.length == 6 || hexString.length == 7) {
       buffer.write('ff'); // add alpha if missing
+    }
     buffer.write(hexString.replaceFirst('#', ''));
     return Color(int.parse(buffer.toString(), radix: 16));
   }
@@ -283,7 +284,7 @@ class _Suggestions extends StatelessWidget {
               vertical: verticalPadding,
             ),
             itemCount: model.selectedOccasions.length,
-            separatorBuilder: (_, __) =>
+            separatorBuilder: (_, _) =>
                 SizedBox(width: constraints.maxWidth * 0.02),
             itemBuilder: (context, index) {
               final occasion = model.selectedOccasions[index];
@@ -331,15 +332,16 @@ class _Suggestions extends StatelessWidget {
 
   Color colorFromHex(String hexString) {
     final buffer = StringBuffer();
-    if (hexString.length == 6 || hexString.length == 7)
+    if (hexString.length == 6 || hexString.length == 7) {
       buffer.write('ff'); // add alpha if missing
+    }
     buffer.write(hexString.replaceFirst('#', ''));
     return Color(int.parse(buffer.toString(), radix: 16));
   }
 }
 
 class CentralDisplayArea extends StatelessWidget {
-  CentralDisplayArea({required this.shouldAnimate});
+  const CentralDisplayArea({super.key, required this.shouldAnimate});
 
   final bool shouldAnimate;
 
@@ -349,8 +351,6 @@ class CentralDisplayArea extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        print('constraints ${constraints.maxHeight}');
-        print('constraints ${constraints.maxWidth}');
 
         final size = constraints.maxWidth > constraints.maxHeight
             ? constraints.maxHeight

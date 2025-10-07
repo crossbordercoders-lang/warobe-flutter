@@ -16,6 +16,7 @@ import 'package:wardrobe_flutter/core/data/resources/http/models/data.response.d
 import 'package:wardrobe_flutter/core/data/resources/http/models/error.response.dart';
 import 'package:wardrobe_flutter/core/data/states/auth.state.dart';
 import 'package:wardrobe_flutter/core/events/closet.list.event.dart';
+import 'package:wardrobe_flutter/core/events/closet.update.event.dart';
 import 'package:wardrobe_flutter/core/services/helpers/navigation.helper.dart';
 import 'package:wardrobe_flutter/core/services/injected/authentication.service.dart';
 import 'package:wardrobe_flutter/core/services/ui/dialog.service.dart';
@@ -201,6 +202,7 @@ class ClosetCreateViewModel extends BlockableViewModel {
         wardrobeEventBus.fire(
           ClosetListEvent(refresh: true, isNew: true, closet: closet),
         );
+        wardrobeEventBus.fire(ClosetUpdateEvent(refresh: true, closet: closet));
         AutoRouter.of(context).pop();
       }
     } on DioException catch (e) {

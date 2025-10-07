@@ -53,8 +53,8 @@ class AppRouter extends RootStackRouter {
       path: '/main',
       children: [
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
-        AutoRoute(page: MyClosetsRoute.page, path: 'my-closets'),
         AutoRoute(page: WardrobeRoute.page, path: 'my-wardrobe'),
+        AutoRoute(page: MyClosetsRoute.page, path: 'my-closets'),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),

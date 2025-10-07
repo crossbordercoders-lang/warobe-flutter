@@ -232,17 +232,16 @@ class EmptyOutfitWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: Colors.white,
-      margin: EdgeInsets.symmetric(horizontal: 16),
-      child: SizedBox(
-        width: double.infinity,
+    return Center(
+      child: Card(
+        color: Colors.white,
+        margin: EdgeInsets.symmetric(horizontal: 16),
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              // Wardrobe-like placeholder using an icon
               Container(
                 width: 120,
                 height: 120,
