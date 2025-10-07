@@ -57,9 +57,8 @@ class _Outfit extends StatelessWidget {
                 icon: const Icon(Icons.info_outlined),
               ),
               IconButton(
-                onPressed: () {
-                },
-                icon: const Icon(Icons.style_outlined),
+                onPressed: () {},
+                icon: const Icon(Icons.swap_vert_outlined),
               ),
             ],
           ),
