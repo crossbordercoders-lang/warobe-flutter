@@ -50,14 +50,16 @@ class _Outfit extends StatelessWidget {
             ),
             iconTheme: const IconThemeData(color: Colors.black87),
             actions: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: IconButton(
-                  onPressed: () {
-                    model.displayInfo();
-                  },
-                  icon: const Icon(Icons.info_outlined),
-                ),
+              IconButton(
+                onPressed: () {
+                  model.displayInfo();
+                },
+                icon: const Icon(Icons.info_outlined),
+              ),
+              IconButton(
+                onPressed: () {
+                },
+                icon: const Icon(Icons.style_outlined),
               ),
             ],
           ),
