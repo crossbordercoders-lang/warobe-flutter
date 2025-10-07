@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/closet.create..viewmodel.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/circle.image.picker.dart';
+import 'package:wardrobe_flutter/ui/widgets/custom/custom.text.field.dart';
 
 @RoutePage()
 class CreateClosetScreen extends StatelessWidget {
@@ -97,16 +98,17 @@ class _CreateCloset extends StatelessWidget {
                         key: model.formKey,
                         child: Column(
                           children: [
-                            _buildTextField(
-                              "Closet Name",
-                              "e.a. Formal, Casual, To donate",
-                              model.textEditingController,
+                            CustomTextField(
+                              label: "Closet Name",
+                              hint: "e.a. Formal, Casual, To donate",
+                              controller: model.textEditingController,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return 'Closet name should not be blank';
                                 }
                                 return null;
                               },
+                              maxLines: 1,
                             ),
                           ],
                         ),
@@ -152,53 +154,6 @@ class _CreateCloset extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildTextField(
-    String label,
-    String hint,
-    TextEditingController controller, {
-    String? Function(String?)? validator,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontFamily: "PlaywriteUSModern",
-            color: Colors.black87,
-          ),
-        ),
-        const SizedBox(height: 4),
-        TextFormField(
-          controller: controller,
-          validator: validator,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(
-              fontSize: 16,
-              fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.white),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.white),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 12,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

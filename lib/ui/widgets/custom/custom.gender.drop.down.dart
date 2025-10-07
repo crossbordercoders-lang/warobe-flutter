@@ -49,7 +49,7 @@ class CustomGenderDropdown extends StatelessWidget {
           fontSize: 14,
           fontFamily: "PlaywriteUSModern",
           fontWeight: FontWeight.w400,
-          color: Colors.black54,
+          color: Colors.black45,
         ),
         labelStyle: const TextStyle(
           fontSize: 14,

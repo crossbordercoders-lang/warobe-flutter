@@ -66,9 +66,9 @@ class CustomDropdown extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: const TextStyle(
-              fontSize: 16,
+              fontSize: 14,
               fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
+              color: Colors.black45,
             ),
             border: OutlineInputBorder(borderRadius: borderRadius),
             enabledBorder: OutlineInputBorder(

@@ -56,9 +56,9 @@ class CustomTextField extends StatelessWidget {
             hintText: hint,
             labelText: value,
             hintStyle: const TextStyle(
-              fontSize: 16,
+              fontSize: 14,
               fontFamily: "PlaywriteUSModern",
-              color: Colors.black54,
+              color: Colors.black45,
             ),
             labelStyle: const TextStyle(
               fontSize: 16,
@@ -74,10 +74,7 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               borderSide: const BorderSide(color: Colors.grey, width: 1.5),
             ),
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 16,
-              horizontal: 16,
-            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
             filled: filled,
             fillColor: fillColor,
           ),
