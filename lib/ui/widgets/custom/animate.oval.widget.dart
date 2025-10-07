@@ -62,9 +62,6 @@ class _AnimatedDashedHalfOvalState extends State<AnimatedDashedHalfOval>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        print('constraints 1 ${constraints.maxHeight}');
-        print('constraints 1 ${constraints.maxWidth}');
-
         return AnimatedBuilder(
           animation: _controller,
           builder: (_, _) {
@@ -112,13 +109,11 @@ class _DashedHalfOvalPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final sizeValue = size.width > size.height ? size.height : size.width;
-
-    final double orbitRadius =
-        sizeValue * (size.width <= 360 ? 0.6 : 0.45); // smaller orbit radius
+    final double orbitRadius = sizeValue * 0.4; // smaller orbit radius
 
     // Dynamic oval radii
     final double rx = orbitRadius;
-    final double ry = orbitRadius * 0.65;
+    final double ry = orbitRadius * 0.8;
 
     final rect = Rect.fromCenter(
       center: Offset(size.width / 2, size.height / 2),

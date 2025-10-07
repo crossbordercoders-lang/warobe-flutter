@@ -110,7 +110,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.clothingData.isNotEmpty)
                                 SizedBox(
-                                  height: maxHeight * 0.46,
+                                  height: maxHeight * 0.55,
                                   child: CentralDisplayArea(
                                     shouldAnimate:
                                         model.selectedItems.isNotEmpty,
@@ -121,7 +121,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.clothingData.isNotEmpty)
                                 SizedBox(
-                                  height: maxHeight * 0.19,
+                                  height: maxHeight * 0.1,
                                   child: _WardrobeItem(),
                                 ),
 
@@ -351,15 +351,13 @@ class CentralDisplayArea extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-
         final size = constraints.maxWidth > constraints.maxHeight
             ? constraints.maxHeight
             : constraints.maxWidth;
 
-        final double centerSize = size * 0.4; // smaller button
-        final double orbitRadius =
-            size *
-            (constraints.maxWidth <= 360 ? 0.6 : 0.45); // smaller orbit radius
+        final double centerSize = size * 0.35; // smaller button
+        final double orbitRadius = size * 0.4; // outer orbit radius
+
         bool hasEssential = model.getEssential();
 
         return Center(
@@ -400,7 +398,7 @@ class CentralDisplayArea extends StatelessWidget {
     final int count = model.selectedItems.length;
 
     final double xRadius = radius; // width of oval
-    final double yRadius = radius * 0.65; // height of oval
+    final double yRadius = radius * 0.8; // height of oval
 
     for (int i = 0; i < count; i++) {
       final double angle = (2 * pi * i) / count;
@@ -483,91 +481,80 @@ class _WardrobeItem extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Container(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(
-              horizontal: constraints.maxWidth * 0.02,
-            ),
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              final item = items[index];
-              final isSelected = model.selectedItems.any(
-                (selected) => selected.id == item.id,
-              );
+        return ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 8.0),
+          itemCount: items.length,
+          separatorBuilder: (context, index) => SizedBox(width: 8.0),
+          itemBuilder: (context, index) {
+            final item = items[index];
+            final isSelected = model.selectedItems.any(
+              (selected) => selected.id == item.id,
+            );
 
-              return TweenAnimationBuilder<double>(
-                key: model.itemKeys[item.id],
-                tween: Tween(begin: 1.0, end: isSelected ? 0.95 : 1.0),
-                duration: const Duration(milliseconds: 200),
-                builder: (context, scale, child) {
-                  return Transform.scale(scale: scale, child: child);
-                },
-                child: GestureDetector(
-                  onTap: () => model.onItemTapped(item, context),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        width: constraints.maxWidth * 0.24,
-                        height: constraints.maxWidth * 0.24,
-                        margin: EdgeInsets.symmetric(
-                          horizontal: constraints.maxWidth * 0.02,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Color(0xFFD9CFCF),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.transparent,
-                            width: 1,
+            return TweenAnimationBuilder<double>(
+              key: model.itemKeys[item.id],
+              tween: Tween(begin: 1.0, end: isSelected ? 0.95 : 1.0),
+              duration: const Duration(milliseconds: 200),
+              builder: (context, scale, child) {
+                return Transform.scale(scale: scale, child: child);
+              },
+              child: GestureDetector(
+                onTap: () => model.onItemTapped(item, context),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      width: constraints.maxHeight,
+                      height: constraints.maxHeight,
+                      decoration: BoxDecoration(
+                        color: Color(0xFFD9CFCF),
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.transparent, width: 1),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 10,
+                            offset: const Offset(0, 5),
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.05),
-                              blurRadius: 10,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child: Padding(
-                            padding: EdgeInsets.all(
-                              constraints.minWidth * 0.02,
-                            ),
-                            child: Image.network(
-                              item.images?.original ?? '',
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, _, _) =>
-                                  const Icon(Icons.error, color: Colors.grey),
-                            ),
+                        ],
+                      ),
+                      child: ClipOval(
+                        clipBehavior: Clip.antiAlias,
+                        child: Padding(
+                          padding: EdgeInsets.all(constraints.minWidth * 0.02),
+                          child: Image.network(
+                            item.images?.original ?? '',
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) =>
+                                const Icon(Icons.error, color: Colors.grey),
                           ),
                         ),
                       ),
+                    ),
 
-                      if (isSelected)
-                        Positioned(
-                          top: 12,
-                          right: 12,
-                          child: Container(
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.check_circle,
-                              color: Colors.green,
-                              size: constraints.maxWidth * 0.05,
-                            ),
+                    if (isSelected)
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.check_circle,
+                            color: Colors.green,
+                            size: constraints.maxWidth * 0.05,
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         );
       },
     );

@@ -91,21 +91,19 @@ class DialogService {
     return showDialog<T>(
       context: _context,
       barrierDismissible: dismissable || actions == null,
-      builder:
-          (BuildContext dialogContext) =>
-              !kIsWeb && Platform.isIOS
-                  ? _buildiOSAlertDialog(
-                    dialogContext,
-                    title,
-                    message,
-                    actionsList: actions,
-                  )
-                  : _buildAndroidAlertDialog(
-                    dialogContext,
-                    title,
-                    message,
-                    actionsList: actions,
-                  ),
+      builder: (BuildContext dialogContext) => !kIsWeb && Platform.isIOS
+          ? _buildiOSAlertDialog(
+              dialogContext,
+              title,
+              message,
+              actionsList: actions,
+            )
+          : _buildAndroidAlertDialog(
+              dialogContext,
+              title,
+              message,
+              actionsList: actions,
+            ),
     );
   }
 
@@ -121,20 +119,18 @@ class DialogService {
       context: _context,
       barrierDismissible: dismissable || actions == null,
       barrierColor: Colors.transparent,
-      builder:
-          (BuildContext dialogContext) =>
-              !kIsWeb && Platform.isIOS
-                  ? _buildiOSAlertDialog(
-                    dialogContext,
-                    '',
-                    message,
-                    actionsList: actions,
-                  )
-                  : _buildAndroidSuccessAlertDialog(
-                    dialogContext,
-                    message,
-                    actionsList: actions,
-                  ),
+      builder: (BuildContext dialogContext) => !kIsWeb && Platform.isIOS
+          ? _buildiOSAlertDialog(
+              dialogContext,
+              '',
+              message,
+              actionsList: actions,
+            )
+          : _buildAndroidSuccessAlertDialog(
+              dialogContext,
+              message,
+              actionsList: actions,
+            ),
     );
   }
 
@@ -159,33 +155,32 @@ class DialogService {
           onPopInvokedWithResult: (didPop, result) {
             if (onPop != null) onPop();
           },
-          child:
-              isAlertDialog
-                  ? Builder(builder: builder)
-                  : Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24.0),
-                      child: Material(
-                        elevation: 4,
-                        borderRadius:
-                            borderRadius ?? AppConstants.dialogBorderRadius,
-                        child: Container(
-                          padding: padding ?? const EdgeInsets.all(24),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius:
-                                borderRadius ?? AppConstants.dialogBorderRadius,
-                          ),
-                          child: Material(
-                            color: Colors.white,
-                            textStyle: Theme.of(context).textTheme.bodyMedium!
-                                .copyWith(color: Color(0xFF7e7e7e)),
-                            child: Builder(builder: builder),
-                          ),
+          child: isAlertDialog
+              ? Builder(builder: builder)
+              : Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24.0),
+                    child: Material(
+                      elevation: 4,
+                      borderRadius:
+                          borderRadius ?? AppConstants.dialogBorderRadius,
+                      child: Container(
+                        padding: padding ?? const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius:
+                              borderRadius ?? AppConstants.dialogBorderRadius,
+                        ),
+                        child: Material(
+                          color: Colors.white,
+                          textStyle: Theme.of(context).textTheme.bodyMedium!
+                              .copyWith(color: Color(0xFF7e7e7e)),
+                          child: Builder(builder: builder),
                         ),
                       ),
                     ),
                   ),
+                ),
         );
       },
       barrierDismissible: barrierDismissible,
@@ -378,21 +373,19 @@ class DialogService {
       context: _context,
       barrierDismissible: dismissable,
       barrierColor: Colors.transparent,
-      builder:
-          (BuildContext dialogContext) =>
-              !kIsWeb && Platform.isIOS
-                  ? _buildiOSAlertDialog(
-                    dialogContext,
-                    title,
-                    message,
-                    actionsList: actions,
-                  )
-                  : _buildAndroidAlertDialog(
-                    dialogContext,
-                    title,
-                    message,
-                    actionsList: actions,
-                  ),
+      builder: (BuildContext dialogContext) => !kIsWeb && Platform.isIOS
+          ? _buildiOSAlertDialog(
+              dialogContext,
+              title,
+              message,
+              actionsList: actions,
+            )
+          : _buildAndroidAlertDialog(
+              dialogContext,
+              title,
+              message,
+              actionsList: actions,
+            ),
     );
   }
 
@@ -436,7 +429,7 @@ class DialogService {
           TextButton(
             onPressed: () => action.onPressed(context),
             child: TextVariant(
-              action.label.toUpperCase(),
+              action.label,
               color: Color(0xFF0E6C93),
               variantType: TextVariantType.labelLarge,
             ),
@@ -446,14 +439,13 @@ class DialogService {
     }
 
     return AlertDialog(
-      title:
-          title != null
-              ? TextVariant(
-                title,
-                variantType: TextVariantType.headlineSmall,
-                color: Color(0xFF000000),
-              )
-              : null,
+      title: title != null
+          ? TextVariant(
+              title,
+              variantType: TextVariantType.headlineSmall,
+              color: Color(0xFF000000),
+            )
+          : null,
       backgroundColor: Colors.white,
       shape: AppConstants.dialogShapeBorder,
       content: TextVariant(

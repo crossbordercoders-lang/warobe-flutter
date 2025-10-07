@@ -162,20 +162,31 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   }
 
   // Method to handle item selection/deselection
-  void onItemTapped(Wardrobe item, BuildContext context) {
+  void onItemTapped(Wardrobe item, BuildContext context) async {
     if (_selectedItems.any((selected) => selected.id == item.id)) {
       _selectedItems.removeWhere((selected) => selected.id == item.id);
     } else {
       if (_selectedItems.length < 10) {
+        bool? addAgain = true;
+
+        if (item.usedInOutfit == true) {
+          final result = await DialogService.of(context).showPrompt(
+            'Information',
+            "The selected item is already part of an existing outfit. Would you like to add it once more?",
+            cancelText: 'No',
+            validText: 'Yes',
+          );
+          addAgain = result;
+        }
+        if (addAgain == null || addAgain == false) return;
+
         _startFlyAnimation(item);
       } else {
-        // ⚡ show feedback (e.g. Snackbar / Toast)
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("You can select up to 10 items only."),
-            duration: Duration(seconds: 2),
-          ),
-        );
+        if (context.mounted) {
+          DialogService.of(
+            context,
+          ).showInfo("You can select a maximum of 10 items.");
+        }
       }
     }
 
