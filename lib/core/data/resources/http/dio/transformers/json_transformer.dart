@@ -1,29 +1,28 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
-/// Dio has already implemented a [DefaultTransformer], and as the default
-/// [Transformer]. If you want to custom the transformation of
-/// request/response data, you can provide a [Transformer] by your self, and
-/// replace the [DefaultTransformer] by setting the [dio.Transformer].
-///
-/// [JsonTransformer] is especially for flutter, by which the json decoding
-/// will be in background with [compute] function.
-/// JsonTransformer
-class JsonTransformer extends DefaultTransformer {
-  ///
-  JsonTransformer()
-      : super(
-          jsonDecodeCallback: _parseJson,
-        );
-}
+/// Modern JSON transformer that parses responses in the background
+/// using Dio's built-in isolate transformer.
+class JsonTransformer extends BackgroundTransformer {
+  JsonTransformer();
 
-// Must be top-level function
-_parseAndDecode(String response) {
-  return jsonDecode(response);
-}
+  /// Override only if you need custom decode logic
+  @override
+  Future<dynamic> transformResponse(
+    RequestOptions options,
+    ResponseBody response,
+  ) async {
+    final data = await super.transformResponse(options, response);
 
-_parseJson(String text) {
-  return compute(_parseAndDecode, text);
+    if (data is String) {
+      try {
+        return jsonDecode(data);
+      } catch (_) {
+        // If it's not valid JSON, return the raw string
+        return data;
+      }
+    }
+    return data;
+  }
 }

@@ -54,10 +54,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
               });
 
               // Optionally refresh user data here
-              if (url.startsWith(successUrl))
+              if (url.startsWith(successUrl)) {
                 _refreshUserData(true);
-              else if (url.startsWith(failureUrl))
+              } else if (url.startsWith(failureUrl)) {
                 _refreshUserData(false);
+              }
             }
             return NavigationDecision.navigate;
           },
@@ -99,7 +100,11 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                       color: Colors.black.withValues(alpha: 0.3),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.close, color: Colors.white, size: 24),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 24,
+                    ),
                   ),
                 ),
               ),

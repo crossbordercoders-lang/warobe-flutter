@@ -13,7 +13,7 @@ class UtilsHelper {
   /// Get random [Color]
   ///
   static Color get randomColor =>
-      Color((Random().nextDouble() * 0xFFFFFF).toInt()).withOpacity(1.0);
+      Color((Random().nextDouble() * 0xFFFFFF).toInt()).withValues(alpha: 1.0);
 
   ///
   /// Convert [hexColorStr] to `Color`

@@ -65,7 +65,7 @@ class DioClient extends DioPlatform {
   ///
   void unlockAll() {}
 
-  _overrideBadCertificateCallback() {
+  void _overrideBadCertificateCallback() {
     (HttpClientAdapter adapter) {
       if (adapter is IOHttpClientAdapter) {
         adapter.createHttpClient = () {

@@ -340,7 +340,7 @@ class AuthenticationService {
       EasyLoading.show(status: 'Recover password...', indicator: Loader());
       await authEndpoint.recover(RecoverRequestDTO(phone!));
       EasyLoading.dismiss();
-       if (context.mounted) {
+      if (context.mounted) {
         await DialogService.of(
           context,
         ).showSuccess('Temporary password sent via SMS.', callback: onClose);
@@ -508,6 +508,18 @@ class AuthenticationService {
 
   Future<void> saveSetup(Setup setup) async {
     await authDAO.saveSetup(setup);
+  }
+
+  ///
+  /// Logout
+  ///
+  Future<void> logoutWithoutConfirmation(
+    BuildContext context, {
+    bool needLogout = true,
+  }) async {
+    await authDAO.drop();
+    authState.clearAll();
+    if (context.mounted) NavigationHelper.navigateToLogin(context);
   }
 }
 

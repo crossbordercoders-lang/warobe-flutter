@@ -7,6 +7,7 @@ import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/app/kernel/routing/app.router.dart';
 import 'package:wardrobe_flutter/core/consts/app.screen.codes.dart';
+import 'package:wardrobe_flutter/core/services/injected/http_interceptor.service.dart';
 import 'package:wardrobe_flutter/ui/screens/wrapper/global.wrapper.dart';
 
 ///
@@ -33,6 +34,8 @@ class _AppState extends State<App> {
   }
 
   void _initialize() {
+    injector<HttpInterceptorService>().startListening();
+
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       widget.onLaunch?.call();
       FlutterNativeSplash.remove();

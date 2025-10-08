@@ -110,7 +110,9 @@ class TextVariant extends StatelessWidget {
       semanticsLabel: semanticsLabel,
       textAlign: textAlign,
       textDirection: textDirection,
-      textScaleFactor: textScaleFactor,
+      textScaler: textScaleFactor != null
+          ? TextScaler.linear(textScaleFactor!)
+          : TextScaler.linear(1.0),
       textWidthBasis: textWidthBasis,
       textHeightBehavior: textHeightBehavior,
     );
@@ -163,7 +165,7 @@ class TextVariant extends StatelessWidget {
       case TextVariantType.custom:
         textStyle = style ?? textTheme.bodyMedium!;
         break;
-      }
+    }
 
     if (color != null) {
       textStyle = textStyle.copyWith(color: color);

@@ -30,6 +30,8 @@ import 'package:wardrobe_flutter/core/services/injected/authentication.service.d
     as _i621;
 import 'package:wardrobe_flutter/core/services/injected/connectivity.service.dart'
     as _i1008;
+import 'package:wardrobe_flutter/core/services/injected/http_interceptor.service.dart'
+    as _i770;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -66,6 +68,9 @@ extension GetItInjectableX on _i174.GetIt {
         dioClient: gh<_i777.DioClient>(),
         authDAO: gh<_i123.AuthDAO>(),
       ),
+    );
+    gh.singleton<_i770.HttpInterceptorService>(
+      () => _i770.HttpInterceptorService(gh<_i661.InterceptorManager>()),
     );
     return this;
   }

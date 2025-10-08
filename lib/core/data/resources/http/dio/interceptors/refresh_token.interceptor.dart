@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
@@ -24,6 +26,9 @@ class RefreshTokenInterceptor extends InterceptorsWrapper
   ///
   final DioClient? dioClient;
 
+  // 👇 Single shared refresh operation (used by all pending requests)
+  static Completer<bool>? _refreshCompleter;
+
   ///
   /// Constructor
   ///
@@ -35,87 +40,96 @@ class RefreshTokenInterceptor extends InterceptorsWrapper
     if (onEmit != null) onEmit!(RefreshTokenInterceptorFailedEvent());
   }
 
-  Future<bool> _handleResfreshToken() async {
+  /// Handles the token refresh logic safely
+  Future<bool> _handleRefreshToken() async {
+    // If a refresh is already in progress, wait for it
+    if (_refreshCompleter != null) {
+      return _refreshCompleter!.future;
+    }
+
+    final completer = Completer<bool>();
+    _refreshCompleter = completer;
+
     final AuthenticationService authenticationService =
         injector<AuthenticationService>();
-    final String? refreshToken = authenticationService.authState.refreshToken;
+    final String? refreshToken = await authenticationService.authDAO
+        .getRefreshToken();
 
     if (refreshToken == null) {
       _emitLogOutEvent();
+      completer.complete(false);
+      _refreshCompleter = null;
       return false;
     }
+
     if (_refreshTried >= 3) {
       _refreshTried = 0;
       _emitLogOutEvent();
+      completer.complete(false);
+      _refreshCompleter = null;
       return false;
     }
+
     try {
       final bool succeed = await authenticationService.refreshToken();
-      if (!succeed) {
-        _emitLogOutEvent();
-      }
+      completer.complete(succeed);
+      _refreshCompleter = null;
+
+      if (!succeed) _emitLogOutEvent();
       return succeed;
-    } on DioException catch (_) {
+    } on DioException {
+      completer.complete(false);
+      _refreshCompleter = null;
       _emitLogOutEvent();
+      return false;
     }
-    return false;
   }
 
   Future<void> _onErrorInterceptor(
-      DioException error, ErrorInterceptorHandler errorInterceptorHandler) async {
-    final Map<String, dynamic> extraData = error.requestOptions.extra;
-    // We check if this route doesn't need to refresh token
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
+    final extraData = error.requestOptions.extra;
     if (extraData.isNotEmpty &&
         (!extraData.containsKey(DioClient.extraDataRefreskTokenNotNeedKey) ||
             extraData[DioClient.extraDataRefreskTokenNotNeedKey] == true)) {
-      errorInterceptorHandler.next(error);
+      handler.next(error);
       return;
     }
 
     if (error.response?.statusCode == 401 &&
         error.requestOptions.baseUrl == Application().parameters.serverUrl) {
-      // Invalid token, it needs to be refreshed
-      //Refreshing token
       try {
-        final bool succeed = await _handleResfreshToken();
+        final bool succeed = await _handleRefreshToken();
 
         if (succeed) {
-          // Successfully refreshed token, unlocking Dio and retrying request
-          await dioClient!
-              .authenticatedRequestWithOptions(error.response!.requestOptions);
-          errorInterceptorHandler.next(error);
+          // ✅ Retry the original request with new token
+          final response = await dioClient!.authenticatedRequestWithOptions(
+            error.response!.requestOptions,
+          );
+          handler.resolve(response);
           return;
         } else {
-          // Finally, returning the error that will logout the user
-          errorInterceptorHandler.reject(error);
+          handler.reject(error);
           return;
         }
       } catch (e) {
-        //
+        handler.reject(error);
       }
     } else {
-      errorInterceptorHandler.next(error);
+      handler.next(error);
     }
   }
 
   void _registerInterceptor() {
-    dioClient!.interceptors.add(QueuedInterceptorsWrapper(
-      onError: _onErrorInterceptor,
-      onRequest:
-          (RequestOptions requestOptions, RequestInterceptorHandler handler) {
-        // Do something with response data
-        return handler.next(requestOptions); // continue
-      },
-      onResponse:
-          (Response<dynamic> response, ResponseInterceptorHandler handler) {
-        // Do something with response data
-        return handler.next(response); // continue
-      },
-    ));
+    dioClient!.interceptors.add(
+      QueuedInterceptorsWrapper(
+        onError: _onErrorInterceptor,
+        onRequest: (options, handler) => handler.next(options),
+        onResponse: (response, handler) => handler.next(response),
+      ),
+    );
   }
 }
 
-///
-/// Error Event emitted when the refresh token failed
-///
 class RefreshTokenInterceptorFailedEvent extends InterceptorEvent<void> {}

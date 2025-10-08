@@ -471,7 +471,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
         contents: [
           TargetContent(
             child: Text(
-              "This area shows the items you’ve added.",
+              "All items you’ve picked for your outfit appear here.",
               style: TextStyle(color: Colors.white, fontSize: 16),
             ),
           ),
@@ -485,7 +485,8 @@ class OutfitGenerateViewModel extends BlockableViewModel {
           TargetContent(
             align: ContentAlign.top,
             child: Text(
-              "See items available in your wardrobe here.",
+              "1. Check out the items you’ve got in your wardrobe !\n\n"
+              "2. Items with a border have already been used in an outfit.",
               style: TextStyle(color: Colors.white, fontSize: 16),
             ),
           ),
@@ -499,7 +500,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
           TargetContent(
             align: ContentAlign.top,
             child: Text(
-              "This is your current credit balance.",
+              "This shows how many credits you currently have.",
               style: TextStyle(color: Colors.white, fontSize: 16),
             ),
           ),
@@ -530,7 +531,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  "Tap here to save your outfits. If an item was already used, it will be indicated.",
+                  "Check out the outfits that have been generated so far.",
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
               ],
@@ -543,6 +544,12 @@ class OutfitGenerateViewModel extends BlockableViewModel {
 
   void displayTutorial(BuildContext context) {
     tutorialCoachMark.show(context: context);
+  }
+
+  @override
+  void dispose() {
+    tutorialCoachMark.finish();
+    super.dispose();
   }
 }
 
