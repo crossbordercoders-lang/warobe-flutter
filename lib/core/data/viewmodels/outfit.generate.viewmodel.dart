@@ -1,9 +1,12 @@
+import 'dart:collection';
 import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
+import 'package:wardrobe_flutter/app/kernel/application.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/storage.interface.dart';
 import 'package:wardrobe_flutter/core/data/models/item.dart';
@@ -82,6 +85,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
   }) {
     return ChangeNotifierProxyProvider<AuthState, OutfitGenerateViewModel>(
       create: (BuildContext context) => OutfitGenerateViewModel()
+        ..initTutorial(context)
         ..init(context)
         ..getCategories(context),
       update: (_, AuthState state, OutfitGenerateViewModel? previous) =>
@@ -149,6 +153,10 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     if (_selectedCategory != null && context.mounted) {
       await fetchItemsByCategory(_selectedCategory!, context);
     }
+
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => tutorialCoachMark.show(context: context),
+    );
   }
 
   final Map<int, List<Wardrobe>> clothingData = <int, List<Wardrobe>>{};
@@ -161,6 +169,8 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     await fetchItemsByCategory(category, context);
   }
 
+  final HashMap<int, bool> usedInOutfitMap = HashMap<int, bool>();
+
   // Method to handle item selection/deselection
   void onItemTapped(Wardrobe item, BuildContext context) async {
     if (_selectedItems.any((selected) => selected.id == item.id)) {
@@ -169,15 +179,14 @@ class OutfitGenerateViewModel extends BlockableViewModel {
       if (_selectedItems.length < 10) {
         bool? addAgain = true;
 
-        if (item.usedInOutfit == true) {
-          final result = await DialogService.of(context).showPrompt(
-            'Information',
-            "The selected item is already part of an existing outfit. Would you like to add it once more?",
-            cancelText: 'No',
-            validText: 'Yes',
-          );
+        bool alertShown = usedInOutfitMap[item.id] ?? false;
+        if (item.usedInOutfit == true && alertShown == false) {
+          final result = await alreadyUsed(context);
           addAgain = result;
         }
+        usedInOutfitMap[item.id!] = addAgain ?? false;
+        notifyListeners();
+
         if (addAgain == null || addAgain == false) return;
 
         _startFlyAnimation(item);
@@ -227,7 +236,12 @@ class OutfitGenerateViewModel extends BlockableViewModel {
         35 +
         (radius * sin(angle));
 
-    final endRect = Rect.fromLTWH(endX, endY, 70, 70);
+    final endRect = Rect.fromLTWH(
+      endX,
+      endY,
+      startBox.size.width,
+      startBox.size.width,
+    );
 
     /**
      * Update item and notify
@@ -242,7 +256,7 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     notifyListeners();
 
     // After animation, clear the animation object
-    Future.delayed(const Duration(milliseconds: 500), () {
+    Future.delayed(const Duration(milliseconds: 400), () {
       currentAnimation = null;
       notifyListeners();
     });
@@ -359,6 +373,177 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     _selectedSuggestion = occasion;
     notifyListeners();
   }
+
+  Future<bool?> alreadyUsed(BuildContext context) async {
+    return await showDialog<bool>(
+      context: context,
+      barrierDismissible: false, // user must tap a button
+      builder: (BuildContext dialogContext) {
+        return AlertDialog(
+          title: Text(Application().parameters.appName ?? 'waRobe'),
+          content: const Text(
+            "The selected item is already part of an existing outfit. Would you like to add it once more?",
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop(false); // return false
+              },
+              child: const Text("No"),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.of(dialogContext).pop(true); // return false
+              },
+              child: const Text("Yes"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  late TutorialCoachMark tutorialCoachMark;
+
+  // Keys for tutorial highlights
+  final GlobalKey keyCategories = GlobalKey();
+  final GlobalKey keySuggestions = GlobalKey();
+  final GlobalKey keyCentralDisplay = GlobalKey();
+  final GlobalKey keyWardrobe = GlobalKey();
+  final GlobalKey keyCredits = GlobalKey();
+  final GlobalKey keySaveOutfits = GlobalKey();
+
+  void initTutorial(BuildContext context) {
+    tutorialCoachMark = TutorialCoachMark(
+      targets: _createTargets(),
+      textSkip: "SKIP",
+      paddingFocus: 0,
+      opacityShadow: 0.6,
+      showSkipInLastTarget: true,
+      skipWidget: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: TextButton(
+          onPressed: () {
+            tutorialCoachMark.finish();
+          },
+          child: Text(
+            "Skip",
+            style: TextStyle(color: Colors.white, fontSize: 14),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<TargetFocus> _createTargets() {
+    return [
+      TargetFocus(
+        identify: "Categories",
+        keyTarget: keyCategories,
+        shape: ShapeLightFocus.RRect,
+        radius: 12,
+        contents: [
+          TargetContent(
+            child: Text(
+              "Select a category to start building your outfit.",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "Suggestions",
+        keyTarget: keySuggestions,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+            child: Text(
+              "Pick your outfit style here.",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "CentralDisplay",
+        keyTarget: keyCentralDisplay,
+        shape: ShapeLightFocus.Circle,
+        contents: [
+          TargetContent(
+            child: Text(
+              "This area shows the items you’ve added.",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "Wardrobe",
+        keyTarget: keyWardrobe,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: Text(
+              "See items available in your wardrobe here.",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "Credits",
+        keyTarget: keyCredits,
+        shape: ShapeLightFocus.RRect,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: Text(
+              "This is your current credit balance.",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            ),
+          ),
+        ],
+      ),
+      TargetFocus(
+        identify: "SaveOutfits",
+        keyTarget: keySaveOutfits,
+        shape: ShapeLightFocus.RRect,
+        radius: 20,
+        contents: [
+          TargetContent(
+            align: ContentAlign.top,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Align(
+                  alignment: Alignment.topRight,
+                  child: TextButton(
+                    onPressed: () {
+                      tutorialCoachMark.finish();
+                    },
+                    child: Text(
+                      "Skip",
+                      style: TextStyle(color: Colors.white, fontSize: 14),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  "Tap here to save your outfits. If an item was already used, it will be indicated.",
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ];
+  }
+
+  void displayTutorial(BuildContext context) {
+    tutorialCoachMark.show(context: context);
+  }
 }
 
 // A helper class to hold information for the animation
@@ -372,43 +557,4 @@ class AnimationInfo {
     required this.startRect,
     required this.endRect,
   });
-}
-
-class DottedCirclePainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double gap;
-
-  DottedCirclePainter({
-    this.color = Colors.red,
-    this.strokeWidth = 1,
-    this.gap = 6,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke;
-
-    final double radius = size.width / 2;
-    const double dashLength = 6;
-    double circum = 2 * pi * radius;
-    double dashCount = circum / (dashLength + gap);
-
-    for (int i = 0; i < dashCount; i++) {
-      double startAngle = (i * (dashLength + gap)) / radius;
-      canvas.drawArc(
-        Rect.fromCircle(center: Offset(radius, radius), radius: radius),
-        startAngle,
-        dashLength / radius,
-        false,
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

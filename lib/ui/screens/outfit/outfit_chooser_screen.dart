@@ -38,7 +38,6 @@ class _Outfit extends StatelessWidget {
           appBar: AppBar(
             backgroundColor: const Color(0xFFF2EDEB),
             elevation: 0,
-            centerTitle: true,
             title: Text(
               'Style Generator',
               style: TextStyle(
@@ -52,7 +51,8 @@ class _Outfit extends StatelessWidget {
             actions: [
               IconButton(
                 onPressed: () {
-                  model.displayInfo();
+                  // model.displayInfo();
+                  model.displayTutorial(context);
                 },
                 icon: const Icon(Icons.info_outlined),
               ),
@@ -77,6 +77,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.categories.isNotEmpty)
                                 SizedBox(
+                                  key: model.keyCategories,
                                   height: maxHeight * 0.0625,
                                   child: _Category(),
                                 ),
@@ -103,6 +104,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.selectedOccasions.isNotEmpty)
                                 SizedBox(
+                                  key: model.keySuggestions,
                                   height: maxHeight * 0.0625,
                                   child: _Suggestions(),
                                 ),
@@ -111,10 +113,11 @@ class _Outfit extends StatelessWidget {
 
                               if (model.clothingData.isNotEmpty)
                                 SizedBox(
-                                  height: maxHeight * 0.55,
+                                  height: maxHeight * 0.57,
                                   child: CentralDisplayArea(
                                     shouldAnimate:
                                         model.selectedItems.isNotEmpty,
+                                    imageSize: maxHeight * 0.0725,
                                   ),
                                 ),
 
@@ -122,12 +125,14 @@ class _Outfit extends StatelessWidget {
 
                               if (model.clothingData.isNotEmpty)
                                 SizedBox(
-                                  height: maxHeight * 0.1,
+                                  key: model.keyWardrobe,
+                                  height: maxHeight * 0.08,
                                   child: _WardrobeItem(),
                                 ),
 
                               // SizedBox(height: maxHeight * 0.005),
                               SizedBox(
+                                key: model.keyCredits,
                                 height: maxHeight * 0.05,
                                 child: Center(
                                   child: Text(
@@ -145,7 +150,11 @@ class _Outfit extends StatelessWidget {
                               SizedBox(height: maxHeight * 0.005),
 
                               // space for saved outfits sheet
-                              SizedBox(height: maxHeight * 0.1),
+                              SizedBox(
+                                key: model.keySaveOutfits,
+                                width: constraints.maxWidth,
+                                height: maxHeight * 0.1,
+                              ),
                             ],
                           ),
 
@@ -342,9 +351,14 @@ class _Suggestions extends StatelessWidget {
 }
 
 class CentralDisplayArea extends StatelessWidget {
-  const CentralDisplayArea({super.key, required this.shouldAnimate});
+  const CentralDisplayArea({
+    super.key,
+    required this.shouldAnimate,
+    required this.imageSize,
+  });
 
   final bool shouldAnimate;
+  final double imageSize;
 
   @override
   Widget build(BuildContext context) {
@@ -362,6 +376,7 @@ class CentralDisplayArea extends StatelessWidget {
         bool hasEssential = model.getEssential();
 
         return Center(
+          key: model.keyCentralDisplay,
           child: Stack(
             key: model.centralAreaKey,
             alignment: Alignment.center,
@@ -382,7 +397,7 @@ class CentralDisplayArea extends StatelessWidget {
               ),
 
               // Orbiting Items
-              ..._buildOrbitingItems(model, size, orbitRadius),
+              ..._buildOrbitingItems(model, imageSize, orbitRadius),
             ],
           ),
         );
@@ -422,27 +437,24 @@ class CentralDisplayArea extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    width: size * 0.14,
-                    height: size * 0.14,
+                    width: size,
+                    height: size,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFD9CFCF),
+                      color: Color(0xFFD9CFCF),
                       shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 8,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
+                      border: Border.all(color: Colors.transparent, width: 1),
                     ),
                     child: ClipOval(
+                      clipBehavior: Clip.antiAlias,
                       child: Image.network(
-                        item.images?.thumb ?? '',
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
+                        item.images?.original ?? '',
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) =>
+                            const Icon(Icons.error, color: Colors.grey),
                       ),
                     ),
                   ),
+
                   Positioned(
                     top: 0,
                     right: 0,
@@ -453,8 +465,8 @@ class CentralDisplayArea extends StatelessWidget {
                       ),
                       child: Icon(
                         Icons.remove_circle,
-                        color: Colors.pink,
-                        size: size * 0.038,
+                        color: Colors.red,
+                        size: size * 0.3,
                       ),
                     ),
                   ),
@@ -512,7 +524,12 @@ class _WardrobeItem extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Color(0xFFD9CFCF),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.transparent, width: 1),
+                        border: Border.all(
+                          color: item.usedInOutfit == true
+                              ? Color(0xFFE18F5A)
+                              : Colors.transparent,
+                          width: item.usedInOutfit == true ? 2 : 0,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.05),
@@ -537,8 +554,8 @@ class _WardrobeItem extends StatelessWidget {
 
                     if (isSelected)
                       Positioned(
-                        top: 4,
-                        right: 4,
+                        top: 0,
+                        right: 0,
                         child: Container(
                           decoration: const BoxDecoration(
                             color: Colors.white,
@@ -547,7 +564,7 @@ class _WardrobeItem extends StatelessWidget {
                           child: Icon(
                             Icons.check_circle,
                             color: Colors.green,
-                            size: constraints.maxWidth * 0.05,
+                            size: constraints.maxHeight * 0.3,
                           ),
                         ),
                       ),

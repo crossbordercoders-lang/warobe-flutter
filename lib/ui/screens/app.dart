@@ -147,13 +147,13 @@ class _AppState extends State<App> {
               dialogTheme: DialogThemeData(
                 backgroundColor: Colors.white,
                 titleTextStyle: TextStyle(
-                  fontFamily: "PlaywriteUSTrad",
+                  fontFamily: "PlaywriteUSModern",
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF171511),
                 ),
                 contentTextStyle: TextStyle(
-                  fontFamily: "PlaywriteUSTrad",
+                  fontFamily: "PlaywriteUSModern",
                   fontSize: 16,
                   color: Color(0xFF171511),
                 ),
@@ -164,7 +164,7 @@ class _AppState extends State<App> {
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(
                   textStyle: const TextStyle(
-                    fontFamily: "PlaywriteUSTrad",
+                    fontFamily: "PlaywriteUSModern",
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                   ),
