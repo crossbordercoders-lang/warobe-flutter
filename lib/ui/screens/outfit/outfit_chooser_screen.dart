@@ -57,7 +57,9 @@ class _Outfit extends StatelessWidget {
                 icon: const Icon(Icons.info_outlined),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  model.navigateSlider(context);
+                },
                 icon: const Icon(Icons.swap_vert_outlined),
               ),
             ],
@@ -78,7 +80,7 @@ class _Outfit extends StatelessWidget {
                               if (model.categories.isNotEmpty)
                                 SizedBox(
                                   key: model.keyCategories,
-                                  height: maxHeight * 0.0625,
+                                  height: maxHeight * 0.05,
                                   child: _Category(),
                                 ),
 
@@ -86,7 +88,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.selectedOccasions.isNotEmpty)
                                 Container(
-                                  height: maxHeight * 0.05,
+                                  height: maxHeight * 0.0475,
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 16.0,
                                   ),
@@ -105,7 +107,7 @@ class _Outfit extends StatelessWidget {
                               if (model.selectedOccasions.isNotEmpty)
                                 SizedBox(
                                   key: model.keySuggestions,
-                                  height: maxHeight * 0.0625,
+                                  height: maxHeight * 0.05,
                                   child: _Suggestions(),
                                 ),
 
@@ -113,7 +115,7 @@ class _Outfit extends StatelessWidget {
 
                               if (model.clothingData.isNotEmpty)
                                 SizedBox(
-                                  height: maxHeight * 0.57,
+                                  height: maxHeight * 0.55,
                                   child: CentralDisplayArea(
                                     shouldAnimate:
                                         model.selectedItems.isNotEmpty,
@@ -133,18 +135,19 @@ class _Outfit extends StatelessWidget {
                               // SizedBox(height: maxHeight * 0.005),
                               SizedBox(
                                 key: model.keyCredits,
-                                height: maxHeight * 0.05,
-                                child: Center(
-                                  child: Text(
-                                    "Credit Balance: ${model.user?.credits}",
-                                    style: TextStyle(
-                                      fontFamily: "PlaywriteUSModern",
-                                      fontSize: size.width * 0.03,
-                                      color: Colors.black87,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
+                                height: maxHeight * 0.0975,
+                                child: CreditsAndGenerateSection(),
+                                // child: Center(
+                                //   child: Text(
+                                //     "Credit Balance: ${model.user?.credits}",
+                                //     style: TextStyle(
+                                //       fontFamily: "PlaywriteUSModern",
+                                //       fontSize: size.width * 0.03,
+                                //       color: Colors.black87,
+                                //       fontWeight: FontWeight.bold,
+                                //     ),
+                                //   ),
+                                // ),
                               ),
 
                               SizedBox(height: maxHeight * 0.005),
@@ -776,5 +779,125 @@ class GenerateText extends StatelessWidget {
         fontSize: size * 0.105, // adjust relative to button size
       ),
     );
+  }
+}
+
+class CreditsAndGenerateSection extends StatelessWidget {
+  const CreditsAndGenerateSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final model = OutfitGenerateViewModel.provide(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SizedBox(
+          height: constraints.maxHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: _buildCreditsSection(
+                      model,
+                      constraints.maxWidth,
+                      () {
+                        model.navigateToCredits(context);
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCreditsSection(
+    OutfitGenerateViewModel model,
+    double maxWidth,
+    GestureTapCallback? onTap,
+  ) {
+    final hasCredits = (model.user?.credits ?? 0) > 0;
+
+    if (hasCredits) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(50),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFFFC107).withValues(alpha: 0.4),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('💰', style: TextStyle(fontSize: maxWidth * 0.04)),
+            const SizedBox(width: 8),
+            Text(
+              '${model.user?.credits} Credits',
+              style: TextStyle(
+                fontSize: maxWidth * 0.035,
+                color: Colors.black87,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      return InkWell(
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFF5C587), Color(0xFFF5C587)],
+            ),
+            borderRadius: BorderRadius.circular(50),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFFFFC107).withValues(alpha: 0.4),
+                blurRadius: 10,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.add_circle_outline,
+                color: Colors.black,
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Buy Credits',
+                style: TextStyle(
+                  fontSize: maxWidth * 0.035,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
   }
 }

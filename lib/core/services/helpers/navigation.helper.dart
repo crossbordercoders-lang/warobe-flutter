@@ -140,4 +140,12 @@ class NavigationHelper {
   static void navigateToForgotPassword(BuildContext context) {
     context.router.root.push(ForgotPasswordRoute());
   }
+
+  static void navigateChooser(BuildContext context) {
+    context.router.root.popAndPush(OutfitChooserRoute());
+  }
+
+  static void navigateSlider(BuildContext context) {
+    context.router.root.popAndPush(OutfitSliderRoute());
+  }
 }

@@ -551,6 +551,12 @@ class OutfitGenerateViewModel extends BlockableViewModel {
     tutorialCoachMark.finish();
     super.dispose();
   }
+
+  void navigateSlider(BuildContext context) {
+    NavigationHelper.navigateSlider(context);
+  }
+
+  void navigateToCredits(BuildContext context) {}
 }
 
 // A helper class to hold information for the animation

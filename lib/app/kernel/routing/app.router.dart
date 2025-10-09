@@ -17,6 +17,7 @@ import 'package:wardrobe_flutter/ui/screens/otp/otp.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.result.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/outfit.slider.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/contact/contact.us.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/edit/edit.profile.screen.dart';
@@ -60,6 +61,7 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(page: MyCreditsRoute.page, path: '/mycredits-screen'),
     AutoRoute(page: OutfitChooserRoute.page, path: '/image-chooser'),
+    AutoRoute(page: OutfitSliderRoute.page, path: '/outfit-gen-slider'),
     AutoRoute(page: OutfitResultRoute.page, path: '/outfit-result'),
     AutoRoute(page: OutfitDetailRoute.page, path: '/outfit-detail'),
     AutoRoute(page: AddWardrobeItemRoute.page, path: '/add-wardrobe-item'),
