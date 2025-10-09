@@ -226,9 +226,7 @@ class _CategoryPageState extends State<CategoryPage> {
           final wardrobe = items[index];
           return GestureDetector(
             onTap: () => model.navigateToDetail(context, wardrobe),
-            child: Hero(
-              tag: 'item-picture-${wardrobe.id}',
-              child: Column(
+            child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   /// Outfit Image with radius + shadow
@@ -279,7 +277,6 @@ class _CategoryPageState extends State<CategoryPage> {
                   ),
                 ],
               ),
-            ),
           );
         },
       ),

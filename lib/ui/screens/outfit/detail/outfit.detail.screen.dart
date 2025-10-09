@@ -65,9 +65,7 @@ class _OutfitDetail extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Hero(
-                tag: 'outfit-picture-${model.outfit?.id}',
-                child: ClipRRect(
+                ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.network(
                     model.outfit?.ai?.original ?? '',
@@ -75,7 +73,6 @@ class _OutfitDetail extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-              ),
               const SizedBox(height: 16),
 
               if (model.outfit?.wardrobeItems?.isNotEmpty == true) ...{
@@ -114,9 +111,7 @@ class _OutfitDetail extends StatelessWidget {
                       onTap: () => model.navigateToAddItemScreen(context, item),
                       splashColor: Colors.grey.withValues(alpha: 0.2),
                       highlightColor: Colors.grey.withValues(alpha: 0.1),
-                      child: Hero(
-                        tag: 'item-picture-${item.id}',
-                        child: Stack(
+                      child: Stack(
                           children: [
                             Container(
                               decoration: BoxDecoration(
@@ -153,7 +148,6 @@ class _OutfitDetail extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ),
                     );
                   },
                 ),

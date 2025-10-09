@@ -97,9 +97,7 @@ class _Outfit extends StatelessWidget {
                           model.navigateToDetail(context, item);
                         }
                       },
-                      child: Hero(
-                        tag: 'item-picture-${item.id}',
-                        child: Column(
+                      child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             /// Outfit Image with radius + shadow
@@ -190,7 +188,6 @@ class _Outfit extends StatelessWidget {
                             ),
                           ],
                         ),
-                      ),
                     );
                   },
                 ),
