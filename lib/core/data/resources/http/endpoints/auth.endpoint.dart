@@ -28,7 +28,7 @@ abstract class AuthEndpoint {
   /// Authentication
   @POST('login')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
   Future<DataResponse> login(@Body() LoginRequestDTO dto);
 
   /// Recover
@@ -49,7 +49,7 @@ abstract class AuthEndpoint {
   @POST('refresh-token')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{DioClient.extraDataAutenticateKey: false})
-  Future<LoginResponseDTO> refreshToken(@Body() RefreshRequestDTO dto);
+  Future<DataResponse> refreshToken(@Body() RefreshRequestDTO dto);
 
   /// Logout
   @POST('/v1/auth/logout')
@@ -69,12 +69,18 @@ abstract class AuthEndpoint {
   // verify
   @PATCH('users/me/verify')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> verify(@Body() OtpRequestDTO dto);
 
   // resend
   @PATCH('users/me/resend')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> resend();
 }

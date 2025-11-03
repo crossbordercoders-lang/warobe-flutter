@@ -19,7 +19,10 @@ class _CategoriesEndpoint implements CategoriesEndpoint {
 
   @override
   Future<DataResponse> categories() async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);

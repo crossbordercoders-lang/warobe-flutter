@@ -25,6 +25,7 @@ abstract class CategoriesEndpoint {
   /// categories
   @GET('categories')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> categories();
 }

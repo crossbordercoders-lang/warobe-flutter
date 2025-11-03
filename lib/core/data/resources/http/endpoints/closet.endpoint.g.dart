@@ -22,7 +22,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     EditWardrobeDTO dto, {
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -60,7 +63,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     File image, {
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'multipart/form-data'};
     _headers.removeWhere((k, v) => v == null);
@@ -106,7 +112,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     EditWardrobeDTO dto, {
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -140,7 +149,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
 
   @override
   Future<void> delete(int id) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -169,7 +181,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     int perPage = 10,
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{
       r'page': page,
       r'per_page': perPage,
@@ -210,7 +225,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     int perPage = 10,
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{
       r'page': page,
       r'per_page': perPage,
@@ -247,7 +265,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
 
   @override
   Future<DataResponse> listWardrobes({String include = 'outfits,items'}) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -283,7 +304,10 @@ class _ClosetEndpoint implements ClosetEndpoint {
     int id, {
     String include = 'outfits,items',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);

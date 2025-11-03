@@ -26,7 +26,10 @@ abstract class ClosetEndpoint {
   /// add outfits
   @POST('wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> createCloset(
     @Body() EditWardrobeDTO dto, {
     @Query('include') String include = 'outfits,items',
@@ -35,7 +38,10 @@ abstract class ClosetEndpoint {
   /// add item image
   @POST('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   @MultiPart()
   Future<DataResponse> closetImage(
     @Path('id') int id,
@@ -46,29 +52,32 @@ abstract class ClosetEndpoint {
   /// add outfits
   @PUT('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> editCloset(
     @Path('id') int closetId,
     @Body() EditWardrobeDTO dto, {
     @Query('include') String include = 'outfits,items',
   });
 
-  // /// add item image
-  // @PUT('outfits/{id}/save')
-  // @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
-  // @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
-  // Future<DataResponse> save();
-  //
   /// delete
   @DELETE('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<void> delete(@Path('id') int id);
 
   /// get outfits
   @GET('wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> getClosets({
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 10,
@@ -78,7 +87,10 @@ abstract class ClosetEndpoint {
   /// get outfits
   @GET('home-wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> getHomeClosets({
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 10,
@@ -88,7 +100,10 @@ abstract class ClosetEndpoint {
   /// get outfits
   @GET('list-wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> listWardrobes({
     @Query('include') String include = 'outfits,items',
   });
@@ -96,7 +111,10 @@ abstract class ClosetEndpoint {
   /// get outfits
   @GET('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<DataResponse> getCloset(
     @Path('id') int id, {
     @Query('include') String include = 'outfits,items',

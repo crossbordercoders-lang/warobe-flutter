@@ -19,7 +19,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> item(AddItemDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -53,7 +56,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> update(int id, AddItemDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -87,7 +93,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> image(int id, File image) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'multipart/form-data'};
     _headers.removeWhere((k, v) => v == null);
@@ -129,7 +138,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> itemToWardrobe(int id, AddToWardrobeDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -163,7 +175,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<void> deleteItem(int id) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -188,7 +203,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
 
   @override
   Future<DataResponse> deleteImage(int id, int imageId) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -225,7 +243,10 @@ class _AddItemEndpoint implements AddItemEndpoint {
     int page = 1,
     int perPage = 15,
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{
       r'category_id': categoryId,
       r'page': page,

@@ -92,7 +92,10 @@ class _UserEndpoint implements UserEndpoint {
 
   @override
   Future<DataResponse> avatar(File avatar) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'multipart/form-data'};
     _headers.removeWhere((k, v) => v == null);
@@ -134,7 +137,10 @@ class _UserEndpoint implements UserEndpoint {
 
   @override
   Future<void> deleteAccount() async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);

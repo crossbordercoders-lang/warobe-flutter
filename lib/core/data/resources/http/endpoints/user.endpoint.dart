@@ -44,14 +44,20 @@ abstract class UserEndpoint {
   /// add item image
   @POST('users/me/avatar')
   @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   @MultiPart()
   Future<DataResponse> avatar(@Part(name: "avatar") File avatar);
 
   /// Delete my account
   @DELETE('users/delete')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
   Future<void> deleteAccount();
 
   /// Authentication

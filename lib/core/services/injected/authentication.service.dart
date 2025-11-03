@@ -380,7 +380,7 @@ class AuthenticationService {
     if (authState.accessToken != null) {
       try {
         final DataResponse response = await userEndpoint.me();
-        _checkRefreshToken();
+        // _checkRefreshToken();
         final User? data = response.data<User>(User.fromJson);
         if (data != null) {
           authState.setUser(data);
@@ -400,41 +400,31 @@ class AuthenticationService {
   /// refresh user tokens
   Future<bool> refreshToken() async {
     final String? refreshToken = await authDAO.getRefreshToken();
+    debugPrint('refreshToken.refreshToken $refreshToken');
+
     if (refreshToken != null) {
       try {
-        LoginResponseDTO? loginResponseDTO = await authEndpoint.refreshToken(
+        final response = await authEndpoint.refreshToken(
           RefreshRequestDTO(refreshToken),
         );
+        LoginResponseDTO? login = response.data(LoginResponseDTO.fromJson);
+        debugPrint('response.refreshToken ${login?.refreshToken}');
 
-        return _processAuthentication(
-          loginResponseDTO.accessToken!,
-          loginResponseDTO.refreshToken!,
-          loginResponseDTO.expiresIn!,
+        if (login == null) return false;
+        return await _processAuthentication(
+          login.accessToken!,
+          login.refreshToken!,
+          login.expiresIn!,
         );
-      } catch (e) {
+      } on DioException catch (e) {
         debugPrint(e.toString());
-        if (e is ErrorResponse) {
-          // Handle error from server
-        }
+        if (e is ErrorResponse) {}
+        return false;
+      } catch (e) {
+        return false;
       }
     }
     return false;
-  }
-
-  void _checkRefreshToken() async {
-    try {
-      final int? expiresTimestamp = await authDAO.getExpiresTimestamp();
-      if (expiresTimestamp != null) {
-        final DateTime expirationTime = DateTime.fromMillisecondsSinceEpoch(
-          expiresTimestamp,
-        );
-        if (DateTime.now().isAfter(expirationTime)) {
-          await refreshToken();
-        }
-      }
-    } catch (e) {
-      debugPrint(e.toString());
-    }
   }
 
   /// check if the user is authenticated
@@ -463,6 +453,9 @@ class AuthenticationService {
             .add(Duration(days: expireDay.toInt()))
             .millisecondsSinceEpoch,
       );
+
+      debugPrint('_processAuthentication.refreshToken $refreshToken');
+
       await reset();
       return await reload();
     } catch (e) {

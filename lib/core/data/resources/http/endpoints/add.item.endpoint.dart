@@ -27,19 +27,22 @@ abstract class AddItemEndpoint {
   /// add items
   @POST('items')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> item(@Body() AddItemDTO dto);
 
   /// add items
   @PUT('items/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> update(@Path('id') int id, @Body() AddItemDTO dto);
 
   /// add item image
   @POST('items/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'multipart/form-data'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   @MultiPart()
   Future<DataResponse> image(
     @Path('id') int id,
@@ -49,7 +52,8 @@ abstract class AddItemEndpoint {
   /// add item image
   @POST('items/{id}/wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> itemToWardrobe(
     @Path('id') int id,
     @Body() AddToWardrobeDTO dto,
@@ -58,13 +62,15 @@ abstract class AddItemEndpoint {
   /// delete item
   @DELETE('items/{item}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<void> deleteItem(@Path('item') int id);
 
   /// delete item image
   @DELETE('items/{item}/image/{image}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> deleteImage(
     @Path('item') int id,
     @Path('image') int imageId,
@@ -73,7 +79,8 @@ abstract class AddItemEndpoint {
   /// delete item image
   @GET('items')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> getItems(
     @Query('category_id') int? categoryId, {
     @Query('page') int page = 1,

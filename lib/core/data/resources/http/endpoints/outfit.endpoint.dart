@@ -24,13 +24,15 @@ abstract class OutfitEndpoint {
   /// add outfits
   @POST('outfits')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> outfits(@Body() OutfitDTO dto);
 
   /// add outfits
   @POST('outfits/{id}/wardrobes')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> outfitToCloset(
     @Path('id') int closetId,
     @Body() AddToWardrobeDTO dto,
@@ -39,13 +41,15 @@ abstract class OutfitEndpoint {
   /// add item image
   @PUT('outfits/{id}/save')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> save();
 
   /// add item image
   @PUT('outfits/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> update(
     @Path('id') int id,
     @Body() AddToWardrobeDTO dto, {
@@ -55,13 +59,15 @@ abstract class OutfitEndpoint {
   /// delete outfits
   @DELETE('outfits/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<void> deleteOutfit(@Path('id') int id);
 
   /// get outfits
   @GET('outfits')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> getOutfits({
     @Query('page') int page = 1,
     @Query('per_page') int perPage = 15,
@@ -71,7 +77,8 @@ abstract class OutfitEndpoint {
   /// get outfits
   @GET('outfits/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
-  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true})
+  @Extra(<String, Object>{DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,})
   Future<DataResponse> outfit(
     @Path('id') int id, {
     @Query('include')

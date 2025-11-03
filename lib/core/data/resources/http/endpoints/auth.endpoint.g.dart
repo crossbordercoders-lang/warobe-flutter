@@ -19,7 +19,7 @@ class _AuthEndpoint implements AuthEndpoint {
 
   @override
   Future<DataResponse> login(LoginRequestDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{'authenticate': false};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -78,14 +78,14 @@ class _AuthEndpoint implements AuthEndpoint {
   }
 
   @override
-  Future<LoginResponseDTO> refreshToken(RefreshRequestDTO dto) async {
+  Future<DataResponse> refreshToken(RefreshRequestDTO dto) async {
     final _extra = <String, dynamic>{'authenticate': false};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(dto.toJson());
-    final _options = _setStreamType<LoginResponseDTO>(
+    final _options = _setStreamType<DataResponse>(
       Options(
             method: 'POST',
             headers: _headers,
@@ -101,9 +101,9 @@ class _AuthEndpoint implements AuthEndpoint {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late LoginResponseDTO _value;
+    late DataResponse _value;
     try {
-      _value = LoginResponseDTO.fromJson(_result.data!);
+      _value = DataResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -183,7 +183,10 @@ class _AuthEndpoint implements AuthEndpoint {
 
   @override
   Future<DataResponse> verify(OtpRequestDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -217,7 +220,10 @@ class _AuthEndpoint implements AuthEndpoint {
 
   @override
   Future<DataResponse> resend() async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);

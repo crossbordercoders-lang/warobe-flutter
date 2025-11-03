@@ -19,7 +19,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
 
   @override
   Future<DataResponse> outfits(OutfitDTO dto) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -56,7 +59,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
     int closetId,
     AddToWardrobeDTO dto,
   ) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -90,7 +96,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
 
   @override
   Future<DataResponse> save() async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -127,7 +136,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
     AddToWardrobeDTO dto, {
     String include = 'seasons,occasions,wardrobes',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -161,7 +173,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
 
   @override
   Future<void> deleteOutfit(int id) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
@@ -190,7 +205,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
     int perPage = 15,
     String include = 'seasons,occasions,wardrobes',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{
       r'page': page,
       r'per_page': perPage,
@@ -230,7 +248,10 @@ class _OutfitEndpoint implements OutfitEndpoint {
     int id, {
     String include = 'seasons,occasions,wardrobe_items,wardrobes',
   }) async {
-    final _extra = <String, dynamic>{'authenticate': true};
+    final _extra = <String, dynamic>{
+      'authenticate': true,
+      'refresh-token-not-need': false,
+    };
     final queryParameters = <String, dynamic>{r'include': include};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
     _headers.removeWhere((k, v) => v == null);
