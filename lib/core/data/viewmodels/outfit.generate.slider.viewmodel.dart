@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 import 'package:wardrobe_flutter/app/injections/injector.dart';
 import 'package:wardrobe_flutter/app/kernel/application.dart';
@@ -41,6 +42,8 @@ class OutfitGenerateSliderViewModel extends BlockableViewModel {
 
   AuthenticationService authenticationService =
       AuthenticationService.injected();
+
+  final SharedPreferences _sharedPreferences = injector<SharedPreferences>();
 
   ///
   User? user;
@@ -157,9 +160,12 @@ class OutfitGenerateSliderViewModel extends BlockableViewModel {
       await fetchItemsByCategory(_selectedCategory!, context);
     }
 
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => tutorialCoachMark.show(context: context),
-    );
+    final tutorialVisited =
+        _sharedPreferences.getBool('tutorial_visited') ?? false;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!tutorialVisited) tutorialCoachMark.show(context: context);
+    });
   }
 
   final Map<int, List<Wardrobe>> clothingData = <int, List<Wardrobe>>{};
@@ -426,6 +432,9 @@ class OutfitGenerateSliderViewModel extends BlockableViewModel {
           ),
         ),
       ),
+      onFinish: () async {
+        await _sharedPreferences.setBool('tutorial_visited', true);
+      },
     );
   }
 

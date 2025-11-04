@@ -51,7 +51,6 @@ class _Outfit extends StatelessWidget {
             actions: [
               IconButton(
                 onPressed: () {
-                  // model.displayInfo();
                   model.displayTutorial(context);
                 },
                 icon: const Icon(Icons.info_outlined),

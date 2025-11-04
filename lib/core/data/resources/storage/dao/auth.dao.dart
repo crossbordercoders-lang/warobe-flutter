@@ -17,6 +17,7 @@ class AuthDAO extends DAO {
   static const String _refreshTokenKey = 'refresh_token';
   static const String _expiresTimestampKey = 'expires_timestamp';
   static const String _customerEmpId = 'customer_vehicleId';
+  static const String _tutorialVisited = 'tutorial_visited';
 
   ///
   /// [StorageInterface]
@@ -42,6 +43,7 @@ class AuthDAO extends DAO {
         await storage.delete(getKey(_expiresTimestampKey)) &&
         await storage.delete(getKey(_authKey)) &&
         await storage.delete(getKey(_customerEmpId)) &&
+        await storage.delete(getKey(_tutorialVisited)) &&
         await storage.delete(getKey(_setupKeys));
   }
 

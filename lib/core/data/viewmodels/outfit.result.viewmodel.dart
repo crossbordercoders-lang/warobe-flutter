@@ -105,8 +105,17 @@ class OutfitResultViewModel extends BlockableViewModel {
         outfit!.id!,
         AddToWardrobeDTO(isLiked: false, review: reason),
       );
-      EasyLoading.showSuccess('Feedback submitted 🎉');
-      if (context.mounted) AutoRouter.of(context).pop();
+
+      if (context.mounted) {
+        await DialogService.of(context)
+            .showSuccess(
+              'The administrator will review your request, and if your reason is approved, the credit will be reinstated to your account. Thank you.',
+              title: 'Feedback submitted 🎉',
+            )
+            .then((void value) {
+              if (context.mounted) AutoRouter.of(context).pop();
+            });
+      }
     } on DioException catch (e) {
       if (context.mounted && e is ErrorResponse) {
         DialogService.of(

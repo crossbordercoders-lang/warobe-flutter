@@ -392,9 +392,13 @@ class DialogService {
   ///
   /// Show success dialog
   ///
-  Future<T?> showSuccess<T>(String message, {VoidCallback? callback}) {
+  Future<T?> showSuccess<T>(
+    String message, {
+    VoidCallback? callback,
+    String? title,
+  }) {
     return showAlert<T>(
-      'Success',
+      title ?? 'Success',
       message,
       actions: <DialogAction<dynamic>>[
         DialogAction<dynamic>(label: 'OK', isDefault: true, callback: callback),
