@@ -59,9 +59,9 @@ class RefreshTokenInterceptor extends InterceptorsWrapper
 
     try {
       final AuthenticationService authenticationService =
-      injector<AuthenticationService>();
-      final String? refreshToken =
-      await authenticationService.authDAO.getRefreshToken();
+          injector<AuthenticationService>();
+      final String? refreshToken = await authenticationService.authDAO
+          .getRefreshToken();
 
       // ❌ No refresh token available
       if (refreshToken == null) {
@@ -96,7 +96,7 @@ class RefreshTokenInterceptor extends InterceptorsWrapper
       _refreshCompleter = null;
 
       return succeed;
-    } on DioException catch (e) {
+    } on DioException catch (_) {
       // ❌ Refresh failed with DioException
       completer.complete(false);
       _refreshCompleter = null;
@@ -113,9 +113,9 @@ class RefreshTokenInterceptor extends InterceptorsWrapper
 
   /// Error interceptor that handles 401 responses
   Future<void> _onErrorInterceptor(
-      DioException error,
-      ErrorInterceptorHandler handler,
-      ) async {
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
     final extraData = error.requestOptions.extra;
 
     // Skip refresh if the request explicitly doesn't need it

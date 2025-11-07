@@ -15,7 +15,7 @@ class GlobalWrapper extends StatelessWidget {
           left: 20,
           child: ValueListenableBuilder<String>(
             valueListenable: FloatingTextController.textNotifier,
-            builder: (_, value, _) => !value.isNotEmpty
+            builder: (_, value, _) => value.isNotEmpty
                 ? Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(

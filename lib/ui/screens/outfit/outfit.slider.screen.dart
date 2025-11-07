@@ -1,11 +1,12 @@
 // lib/outfit_builder_screen.dart
 
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 import 'package:wardrobe_flutter/core/data/viewmodels/outfit.generate.slider.viewmodel.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/sub/saved.outfit.sheet.dart';
-import 'package:wardrobe_flutter/ui/widgets/custom/generate.outfit.overlay.dart';
 import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
@@ -140,10 +141,10 @@ class _Outfit extends StatelessWidget {
           ),
         ),
 
-        if (!model.isFirstTimeTutorial || model.isInfoVisible)
-          GenerateOutfitInfoOverlay(
-            onClose: () => model.updateIsFirstTimeTutorial(),
-          ),
+        // if (!model.isFirstTimeTutorial || model.isInfoVisible)
+        //   GenerateOutfitInfoOverlay(
+        //     onClose: () => model.updateIsFirstTimeTutorial(),
+        //   ),
       ],
     );
   }
@@ -798,6 +799,15 @@ class _GeneratingAnimationState extends State<GeneratingAnimation>
   late Animation<double> _animation2;
   late Animation<double> _animation3;
 
+  final List<String> messages = [
+    "Analyzing inputs…",
+    "Generating outfit…",
+    "Preparing output…",
+  ];
+
+  int currentIndex = 0;
+  Timer? _timer;
+
   @override
   void initState() {
     _dotsController = AnimationController(
@@ -822,12 +832,23 @@ class _GeneratingAnimationState extends State<GeneratingAnimation>
         curve: const Interval(0.4, 1.0, curve: Curves.easeOut),
       ),
     );
+    // Change message every 20 seconds
+    _timer = Timer.periodic(const Duration(seconds: 20), (timer) {
+      if (currentIndex < messages.length - 1) {
+        setState(() {
+          currentIndex++;
+        });
+      } else {
+        _timer?.cancel(); // Stop after last message (60s total)
+      }
+    });
     super.initState();
   }
 
   @override
   void dispose() {
     _dotsController.dispose();
+    _timer?.cancel();
     super.dispose();
   }
 
@@ -863,7 +884,8 @@ class _GeneratingAnimationState extends State<GeneratingAnimation>
         ),
         const SizedBox(width: 4),
         Text(
-          "Generating...",
+          messages[currentIndex],
+          key: ValueKey<String>(messages[currentIndex]),
           style: TextStyle(
             fontFamily: "PlaywriteUSModern",
             color: Colors.black,
@@ -919,7 +941,7 @@ class CreditsAndGenerateSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  flex: 4,
+                  flex: 3,
                   child: Align(
                     alignment: Alignment.center,
                     child: _buildCreditsSection(
