@@ -1,5 +1,5 @@
-// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -45,12 +45,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => injectorModule.sharedPreferences,
       preResolve: true,
     );
+    gh.singleton<_i227.AppRouter>(() => injectorModule.appRouter);
+    gh.singleton<_i777.DioClient>(() => _i777.DioClient());
     gh.singleton<_i1008.ConnectivityService>(
       () => _i1008.ConnectivityService(),
       dispose: (i) => i.dispose(),
     );
-    gh.singleton<_i777.DioClient>(() => _i777.DioClient());
-    gh.singleton<_i227.AppRouter>(() => injectorModule.appRouter);
     gh.singleton<_i151.StorageInterface>(
       () => _i147.LocalStorage(gh<_i460.SharedPreferences>()),
     );

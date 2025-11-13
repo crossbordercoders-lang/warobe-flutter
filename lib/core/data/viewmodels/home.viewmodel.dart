@@ -93,7 +93,7 @@ class HomeViewModel extends BlockableViewModel {
       // Use Future.wait to run all API calls in parallel
       final results = await Future.wait([
         _outfitEndpoint.getOutfits(page: 1, perPage: 4),
-        _closetEndpoint.getClosets(page: 1, perPage: 3),
+        _closetEndpoint.getHomeClosets(page: 1, perPage: 3),
       ]);
 
       outfits = results[0].manyData(Outfit.fromJson) ?? [];

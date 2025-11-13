@@ -85,7 +85,7 @@ class ClosetsViewModel extends BlockableViewModel {
     loading = true;
     toggleBlocking(block: true, notify: true);
     try {
-      final response = await _closetEndpoint.getHomeClosets(page: currentPage);
+      final response = await _closetEndpoint.getClosets(page: currentPage);
       final items = response.manyData(Closet.fromJson) ?? [];
       closets.addAll(
         items.map((e) {
@@ -143,7 +143,7 @@ class ClosetsViewModel extends BlockableViewModel {
   void loadMore(BuildContext context) async {
     toggleBlocking(block: true, notify: true);
     try {
-      final response = await _closetEndpoint.getHomeClosets(page: currentPage);
+      final response = await _closetEndpoint.getClosets(page: currentPage);
       final items = response.manyData(Closet.fromJson) ?? [];
       closets.addAll(
         items.map((e) {
@@ -252,5 +252,11 @@ class ClosetsViewModel extends BlockableViewModel {
 
   void navigateToCreateCloset(BuildContext context) {
     NavigationHelper.navigateToCreateCloset(context, null);
+  }
+
+  Color fromHex(String? hexCode) {
+    return hexCode != null
+        ? Color(int.parse(hexCode.substring(1, 7), radix: 16) + 0xFF000000)
+        : Colors.white;
   }
 }

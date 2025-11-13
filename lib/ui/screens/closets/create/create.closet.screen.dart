@@ -110,12 +110,77 @@ class _CreateCloset extends StatelessWidget {
                               },
                               maxLines: 1,
                             ),
+
+                            SizedBox(height: 16,),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Choose Theme Color',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontFamily: "PlaywriteUSModern",
+                                  color: Colors.black87,
+                                ),
+                                textAlign: TextAlign.left,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 48,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: model.closetColors.length,
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(width: 14),
+                                itemBuilder: (context, index) {
+                                  final color = model.closetColors[index];
+                                  final isSelected =
+                                      color.id == model.selectedColor?.id;
+
+                                  return GestureDetector(
+                                    onTap: () => model.updateColor(color),
+                                    child: AnimatedContainer(
+                                      duration: const Duration(
+                                        milliseconds: 250,
+                                      ),
+                                      width: 32,
+                                      height: 32,
+                                      decoration: BoxDecoration(
+                                        color: model.fromHex(color.code!),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: isSelected
+                                              ? Color(0xFFFDBA74)
+                                              : Colors.grey.shade300,
+                                          width: isSelected ? 3 : 1.5,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.08,
+                                            ),
+                                            blurRadius: 6,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
+                                      ),
+                                      child: isSelected
+                                          ? const Icon(
+                                              Icons.check,
+                                              color: Colors.white,
+                                              size: 20,
+                                            )
+                                          : null,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
                           ],
                         ),
                       ),
                     ),
 
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 24),
 
                     /// Add button
                     SizedBox(

@@ -20,6 +20,12 @@ class EditWardrobeDTO {
   final String? name;
 
   ///
+  /// Wardrobe name
+  ///
+  @JsonKey(name: 'color_id')
+  final int? colorId;
+
+  ///
   /// Outfit IDs
   ///
   final List<int>? outfits;
@@ -32,5 +38,5 @@ class EditWardrobeDTO {
   ///
   /// Constructor
   ///
-  EditWardrobeDTO({this.name, this.outfits, this.items});
+  EditWardrobeDTO({this.name, this.outfits, this.items, this.colorId});
 }

@@ -8,6 +8,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:wardrobe_flutter/core/basics/abstracts/blockable.viewmodel.dart';
+import 'package:wardrobe_flutter/core/data/models/closet.color.dart';
 import 'package:wardrobe_flutter/core/data/models/closets.dart';
 import 'package:wardrobe_flutter/core/data/models/user.model.dart';
 import 'package:wardrobe_flutter/core/data/resources/http/dto/request/edit_wardrobe.dto.dart';
@@ -58,7 +59,8 @@ class ClosetCreateViewModel extends BlockableViewModel {
     Closet? closet,
   }) {
     return ChangeNotifierProxyProvider<AuthState, ClosetCreateViewModel>(
-      create: (BuildContext context) => ClosetCreateViewModel(closet: closet),
+      create: (BuildContext context) =>
+          ClosetCreateViewModel(closet: closet)..getColors(context),
       update: (_, AuthState state, ClosetCreateViewModel? previous) =>
           previous!..update(state),
       builder: builder,
@@ -223,7 +225,10 @@ class ClosetCreateViewModel extends BlockableViewModel {
     try {
       // STEP 1: Add the item's details (name, category, etc.)
       DataResponse response = await _closetEndpoint.createCloset(
-        EditWardrobeDTO(name: textEditingController.text),
+        EditWardrobeDTO(
+          name: textEditingController.text,
+          colorId: selectedColor?.id,
+        ),
       );
 
       // Extract the new item's ID from the response
@@ -254,7 +259,10 @@ class ClosetCreateViewModel extends BlockableViewModel {
       // STEP 1: Add the item's details (name, category, etc.)
       DataResponse response = await _closetEndpoint.editCloset(
         closet!.id!,
-        EditWardrobeDTO(name: textEditingController.text),
+        EditWardrobeDTO(
+          name: textEditingController.text,
+          colorId: selectedColor?.id,
+        ),
       );
 
       // Extract the new item's ID from the response
@@ -278,5 +286,38 @@ class ClosetCreateViewModel extends BlockableViewModel {
       debugPrint("Failed to process update closet $e");
       rethrow;
     }
+  }
+
+  List<ClosetColor> closetColors = [];
+
+  ClosetColor? selectedColor;
+
+  void getColors(BuildContext context) async {
+    try {
+      toggleBlocking(block: true, notify: true);
+      DataResponse response = await _closetEndpoint.getColors();
+      closetColors = response.manyData(ClosetColor.fromJson) ?? [];
+    } on DioException catch (e) {
+      if (context.mounted && e is ErrorResponse) {
+        DialogService.of(
+          context,
+        ).showError(e.handleErrorResponse() ?? e.toString());
+      }
+    } finally {
+      selectedColor = closetColors
+          .where((element) => element.code == closet?.colorCode)
+          .cast<ClosetColor?>()
+          .firstOrNull;
+      toggleBlocking(block: false, notify: true);
+    }
+  }
+
+  Color fromHex(String hexCode) {
+    return Color(int.parse(hexCode.substring(1, 7), radix: 16) + 0xFF000000);
+  }
+
+  void updateColor(ClosetColor color) {
+    selectedColor = color;
+    notifyListeners();
   }
 }

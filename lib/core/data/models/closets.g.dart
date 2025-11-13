@@ -23,6 +23,7 @@ Closet _$ClosetFromJson(Map<String, dynamic> json) => Closet(
   json['images'] == null
       ? null
       : ImageItem.fromJson(json['images'] as Map<String, dynamic>),
+  json['color_code'] as String?,
 );
 
 Map<String, dynamic> _$ClosetToJson(Closet instance) => <String, dynamic>{
@@ -36,4 +37,5 @@ Map<String, dynamic> _$ClosetToJson(Closet instance) => <String, dynamic>{
   'item_count': instance.itemCount,
   'default_image': instance.defaultImage,
   'images': instance.image?.toJson(),
+  'color_code': instance.colorCode,
 };

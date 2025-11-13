@@ -50,6 +50,9 @@ class Closet {
   @JsonKey(includeFromJson: false, includeToJson: false)
   List<ClosetImage>? closetImages;
 
+  @JsonKey(name: 'color_code')
+  final String? colorCode;
+
   Closet(
     this.id,
     this.name,
@@ -61,5 +64,6 @@ class Closet {
     this.outfitCount,
     this.defaultImage,
     this.image,
+    this.colorCode
   );
 }

@@ -15,11 +15,13 @@ EditWardrobeDTO _$EditWardrobeDTOFromJson(Map<String, dynamic> json) =>
       items: (json['items'] as List<dynamic>?)
           ?.map((e) => (e as num).toInt())
           .toList(),
+      colorId: (json['color_id'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$EditWardrobeDTOToJson(EditWardrobeDTO instance) =>
     <String, dynamic>{
       'name': instance.name,
+      'color_id': instance.colorId,
       'outfits': instance.outfits,
       'items': instance.items,
     };

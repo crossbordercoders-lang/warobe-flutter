@@ -94,6 +94,9 @@ class ClosetItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    ClosetsViewModel model = ClosetsViewModel.provide(context);
+
     return InkWell(
       onTap: () {
         NavigationHelper.navigateToClosetDetail(context, closet);
@@ -103,7 +106,7 @@ class ClosetItem extends StatelessWidget {
       highlightColor: Colors.grey.withValues(alpha: 0.1),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: model.fromHex(closet.colorCode),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             // Top shadow

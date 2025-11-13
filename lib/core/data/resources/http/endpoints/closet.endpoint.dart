@@ -50,6 +50,15 @@ abstract class ClosetEndpoint {
   });
 
   /// add outfits
+  @GET('colors')
+  @Headers(<String, dynamic>{'Content-Type': 'application/json'})
+  @Extra(<String, Object>{
+    DioClient.extraDataAutenticateKey: true,
+    DioClient.extraDataRefreskTokenNotNeedKey: false,
+  })
+  Future<DataResponse> getColors();
+
+  /// add outfits
   @PUT('wardrobes/{id}')
   @Headers(<String, dynamic>{'Content-Type': 'application/json'})
   @Extra(<String, Object>{
