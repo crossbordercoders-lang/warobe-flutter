@@ -15,7 +15,7 @@ class GlobalWrapper extends StatelessWidget {
           left: 20,
           child: ValueListenableBuilder<String>(
             valueListenable: FloatingTextController.textNotifier,
-            builder: (_, value, _) => value.isNotEmpty
+            builder: (_, value, _) => !value.isNotEmpty
                 ? Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
@@ -24,11 +24,7 @@ class GlobalWrapper extends StatelessWidget {
                     ),
                     child: Text(
                       value,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   )
                 : SizedBox.shrink(),

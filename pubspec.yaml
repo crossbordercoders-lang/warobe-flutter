@@ -183,6 +183,15 @@ flutter:
           weight: 400
         - asset: assets/fonts/PlaywriteUSModern/PlaywriteUSModern-Thin.ttf
           weight: 100
+
+    - family: Sulphur
+      fonts:
+        - asset: assets/fonts/Sulphur/SulphurPoint-Light.otf
+          weight: 300
+        - asset: assets/fonts/Sulphur/SulphurPoint-Regular.otf
+          weight: 400
+        - asset: assets/fonts/Sulphur/SulphurPoint-Bold.otf
+          weight: 700
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

@@ -17,6 +17,7 @@ import 'package:wardrobe_flutter/ui/screens/otp/otp.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.detail.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/detail/outfit.result.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/my.outfits.screen.dart';
+import 'package:wardrobe_flutter/ui/screens/outfit/outfit.new.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit.slider.screen.dart';
 import 'package:wardrobe_flutter/ui/screens/outfit/outfit_chooser_screen.dart';
 import 'package:wardrobe_flutter/ui/screens/profile/contact/contact.us.screen.dart';
@@ -79,5 +80,6 @@ class AppRouter extends RootStackRouter {
     ),
     AutoRoute(page: ContactUsRoute.page, path: '/contact-us'),
     AutoRoute(page: ForgotPasswordRoute.page, path: '/forgot-password'),
+    AutoRoute(page: OutfitNewRoute.page, path: '/outfit-new'),
   ];
 }

@@ -69,7 +69,7 @@ class NavigationHelper {
   }
 
   static void navigateToCreateOutfit(BuildContext context) {
-    context.router.root.push(OutfitChooserRoute());
+    context.router.root.push(OutfitNewRoute());
   }
 
   static void navigateToOutfitDetail(BuildContext context, Outfit outfit) {

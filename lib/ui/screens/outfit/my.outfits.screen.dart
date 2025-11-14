@@ -8,15 +8,16 @@ import 'package:wardrobe_flutter/ui/widgets/custom/loader.dart';
 
 @RoutePage()
 class MyOutfitScreen extends StatelessWidget {
-  const MyOutfitScreen({super.key, this.closet});
+  const MyOutfitScreen({super.key, this.closet, this.isBottomSheet = false});
 
   final Closet? closet;
+  final bool isBottomSheet;
 
   @override
   Widget build(BuildContext context) {
     return OutfitListViewModel.buildWithProvider(
       builder: (_, _) {
-        return _Outfit();
+        return _Outfit(isBottomSheet: isBottomSheet);
       },
       closet: closet,
     );
@@ -24,6 +25,10 @@ class MyOutfitScreen extends StatelessWidget {
 }
 
 class _Outfit extends StatelessWidget {
+  const _Outfit({required this.isBottomSheet});
+
+  final bool isBottomSheet;
+
   @override
   Widget build(BuildContext context) {
     OutfitListViewModel model = OutfitListViewModel.provide(context);
@@ -34,6 +39,7 @@ class _Outfit extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
+        automaticallyImplyLeading: !isBottomSheet,
         iconTheme: IconThemeData(color: Colors.black87),
         title: const Text(
           "My Outfits",
@@ -53,6 +59,13 @@ class _Outfit extends StatelessWidget {
                     ? MdiIcons.selectOff
                     : MdiIcons.selectAll,
               ),
+              padding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+
+          if (isBottomSheet)
+            IconButton(
+              onPressed: () => AutoRouter.of(context).maybePop(),
+              icon: Icon(MdiIcons.close),
               padding: EdgeInsets.symmetric(horizontal: 16),
             ),
         ],
@@ -127,14 +140,11 @@ class _Outfit extends StatelessWidget {
                                       fit: BoxFit.cover,
                                       width: double.infinity,
                                       errorBuilder:
-                                          (
-                                            context,
-                                            error,
-                                            stackTrace,
-                                          ) => Image.asset(
-                                            "assets/images/placeholder.png",
-                                            fit: BoxFit.cover,
-                                          ),
+                                          (context, error, stackTrace) =>
+                                              Image.asset(
+                                                "assets/images/placeholder.png",
+                                                fit: BoxFit.cover,
+                                              ),
                                     ),
                                   ),
                                 ),
@@ -152,9 +162,7 @@ class _Outfit extends StatelessWidget {
                                                 alpha: 0.4,
                                               )
                                             : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(
-                                          12,
-                                        ),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: isSelected
                                           ? const Center(

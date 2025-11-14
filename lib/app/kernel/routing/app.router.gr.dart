@@ -329,12 +329,20 @@ class MyItemsRouteArgs {
 /// generated route for
 /// [MyOutfitScreen]
 class MyOutfitRoute extends PageRouteInfo<MyOutfitRouteArgs> {
-  MyOutfitRoute({Key? key, Closet? closet, List<PageRouteInfo>? children})
-    : super(
-        MyOutfitRoute.name,
-        args: MyOutfitRouteArgs(key: key, closet: closet),
-        initialChildren: children,
-      );
+  MyOutfitRoute({
+    Key? key,
+    Closet? closet,
+    bool isBottomSheet = false,
+    List<PageRouteInfo>? children,
+  }) : super(
+         MyOutfitRoute.name,
+         args: MyOutfitRouteArgs(
+           key: key,
+           closet: closet,
+           isBottomSheet: isBottomSheet,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'MyOutfitRoute';
 
@@ -344,32 +352,40 @@ class MyOutfitRoute extends PageRouteInfo<MyOutfitRouteArgs> {
       final args = data.argsAs<MyOutfitRouteArgs>(
         orElse: () => const MyOutfitRouteArgs(),
       );
-      return MyOutfitScreen(key: args.key, closet: args.closet);
+      return MyOutfitScreen(
+        key: args.key,
+        closet: args.closet,
+        isBottomSheet: args.isBottomSheet,
+      );
     },
   );
 }
 
 class MyOutfitRouteArgs {
-  const MyOutfitRouteArgs({this.key, this.closet});
+  const MyOutfitRouteArgs({this.key, this.closet, this.isBottomSheet = false});
 
   final Key? key;
 
   final Closet? closet;
 
+  final bool isBottomSheet;
+
   @override
   String toString() {
-    return 'MyOutfitRouteArgs{key: $key, closet: $closet}';
+    return 'MyOutfitRouteArgs{key: $key, closet: $closet, isBottomSheet: $isBottomSheet}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! MyOutfitRouteArgs) return false;
-    return key == other.key && closet == other.closet;
+    return key == other.key &&
+        closet == other.closet &&
+        isBottomSheet == other.isBottomSheet;
   }
 
   @override
-  int get hashCode => key.hashCode ^ closet.hashCode;
+  int get hashCode => key.hashCode ^ closet.hashCode ^ isBottomSheet.hashCode;
 }
 
 /// generated route for
@@ -493,6 +509,22 @@ class OutfitDetailRouteArgs {
 
   @override
   int get hashCode => key.hashCode ^ outfit.hashCode;
+}
+
+/// generated route for
+/// [OutfitNewScreen]
+class OutfitNewRoute extends PageRouteInfo<void> {
+  const OutfitNewRoute({List<PageRouteInfo>? children})
+    : super(OutfitNewRoute.name, initialChildren: children);
+
+  static const String name = 'OutfitNewRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const OutfitNewScreen();
+    },
+  );
 }
 
 /// generated route for
