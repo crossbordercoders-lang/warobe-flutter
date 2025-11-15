@@ -129,7 +129,7 @@ class _CreateCloset extends StatelessWidget {
                               child: ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 itemCount: model.closetColors.length,
-                                separatorBuilder: (_, __) =>
+                                separatorBuilder: (_, _) =>
                                     const SizedBox(width: 14),
                                 itemBuilder: (context, index) {
                                   final color = model.closetColors[index];

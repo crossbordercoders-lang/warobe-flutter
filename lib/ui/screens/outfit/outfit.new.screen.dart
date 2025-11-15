@@ -129,61 +129,8 @@ class _Outfit extends StatelessWidget {
                               SizedBox(
                                 key: model.keyCredits,
                                 height: maxHeight * 0.1,
-                                child: CreditsAndSavedOutfitSection(),
+                                child: SavedOutfitSection(),
                               ),
-
-                              // SizedBox(height: maxHeight * 0.005),
-                              //
-                              // if (model.categories.isNotEmpty)
-                              //   SizedBox(
-                              //     key: model.keyCategories,
-                              //     height: maxHeight * 0.05,
-                              //     child: _Category(),
-                              //   ),
-                              //
-                              // SizedBox(height: maxHeight * 0.0175),
-                              //
-                              // if (model.clothingData.isNotEmpty)
-                              //   SizedBox(
-                              //     key: model.keyWardrobe,
-                              //     height: maxHeight * 0.08,
-                              //     child: _WardrobeItem(),
-                              //   ),
-                              //
-                              // SizedBox(height: maxHeight * 0.005),
-                              //
-                              // if (model.clothingData.isNotEmpty)
-                              //   SizedBox(
-                              //     height: maxHeight * 0.55,
-                              //     child: CentralDisplayArea(
-                              //       shouldAnimate:
-                              //           model.selectedItems.isNotEmpty,
-                              //     ),
-                              //   ),
-                              //
-                              // SizedBox(height: maxHeight * 0.0175),
-                              //
-                              // if (model.selectedOccasions.isNotEmpty)
-                              //   SizedBox(
-                              //     key: model.keySuggestions,
-                              //     height: maxHeight * 0.05,
-                              //     child: _Suggestions(),
-                              //   ),
-                              //
-                              // SizedBox(
-                              //   key: model.keyCredits,
-                              //   height: maxHeight * 0.12,
-                              //   child: CreditsAndSavedOutfitSection(),
-                              // ),
-                              //
-                              // SizedBox(height: maxHeight * 0.005),
-                              //
-                              // // space for saved outfits sheet
-                              // SizedBox(
-                              //   key: model.keySaveOutfits,
-                              //   width: constraints.maxWidth,
-                              //   height: maxHeight * 0.1,
-                              // ),
                             ],
                           ),
 
@@ -967,8 +914,8 @@ class GenerateText extends StatelessWidget {
   }
 }
 
-class CreditsAndSavedOutfitSection extends StatelessWidget {
-  const CreditsAndSavedOutfitSection({super.key});
+class SavedOutfitSection extends StatelessWidget {
+  const SavedOutfitSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -985,19 +932,6 @@ class CreditsAndSavedOutfitSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Expanded(
-                //   child: Align(
-                //     alignment: Alignment.center,
-                //     child: _buildCreditsSection(
-                //       model,
-                //       constraints.maxWidth,
-                //       () {
-                //         model.navigateToCredits(context);
-                //       },
-                //     ),
-                //   ),
-                // ),
-                // const SizedBox(width: 16),
                 Expanded(
                   child: Align(
                     alignment: Alignment.center,
@@ -1014,87 +948,6 @@ class CreditsAndSavedOutfitSection extends StatelessWidget {
         );
       },
     );
-  }
-
-  Widget _buildCreditsSection(
-    OutfitGenerateNewViewModel model,
-    double maxWidth,
-    GestureTapCallback? onTap,
-  ) {
-    final hasCredits = (model.user?.credits ?? 0) > 0;
-
-    if (hasCredits) {
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(50),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFFFFC107).withValues(alpha: 0.4),
-              blurRadius: 10,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('💰', style: TextStyle(fontSize: maxWidth * 0.04)),
-            const SizedBox(width: 8),
-            Text(
-              '${model.user?.credits} Credits',
-              style: TextStyle(
-                fontSize: maxWidth * 0.035,
-                color: Colors.black87,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-      );
-    } else {
-      return InkWell(
-        onTap: onTap,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFFF5C587), Color(0xFFF5C587)],
-            ),
-            borderRadius: BorderRadius.circular(50),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFFFFC107).withValues(alpha: 0.4),
-                blurRadius: 10,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.add_circle_outline,
-                color: Colors.black,
-                size: 22,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Buy Credits',
-                style: TextStyle(
-                  fontSize: maxWidth * 0.035,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
   }
 
   Widget _buildSavedOutfitButton(
@@ -1210,12 +1063,16 @@ class _CentralDisplayAreaState extends State<CentralDisplayArea>
                       child: _buildCreditsSection(
                         model,
                         constraints.maxWidth,
-                        () {},
+                        () {
+                          model.navigateToCredits(context);
+                        },
                       ),
                     ),
                     SizedBox(width: 8),
                     Expanded(
-                      child: _buildTopUp(model, constraints.maxWidth, () {}),
+                      child: _buildTopUp(model, constraints.maxWidth, () {
+                        model.navigateToCredits(context);
+                      }),
                     ),
                   ],
                 ),
@@ -1398,7 +1255,7 @@ class _CentralDisplayAreaState extends State<CentralDisplayArea>
                   child: Image.network(
                     item.images?.original ?? "",
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (_, _, _) => Container(
                       color: const Color(0xFFF5F5F5),
                       child: const Center(
                         child: Icon(

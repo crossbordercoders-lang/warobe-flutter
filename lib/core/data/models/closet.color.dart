@@ -1,8 +1,4 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:wardrobe_flutter/core/data/models/closet.image.dart';
-import 'package:wardrobe_flutter/core/data/models/image.item.dart';
-import 'package:wardrobe_flutter/core/data/models/outfit.dart';
-import 'package:wardrobe_flutter/core/data/models/wardrobe.item.dart';
 
 part 'closet.color.g.dart';
 

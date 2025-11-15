@@ -41,8 +41,8 @@ class _Outfit extends StatelessWidget {
         centerTitle: true,
         automaticallyImplyLeading: !isBottomSheet,
         iconTheme: IconThemeData(color: Colors.black87),
-        title: const Text(
-          "My Outfits",
+        title: Text(
+          isBottomSheet ? "Saved Outfits" : "My Outfits",
           style: TextStyle(
             fontFamily: "PlaywriteUSTrad",
             fontWeight: FontWeight.bold,
