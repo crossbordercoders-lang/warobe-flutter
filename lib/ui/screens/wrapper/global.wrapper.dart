@@ -11,7 +11,7 @@ class GlobalWrapper extends StatelessWidget {
       children: [
         child, // The current screen
         Positioned(
-          bottom: 88,
+          bottom: 89,
           left: 20,
           child: ValueListenableBuilder<String>(
             valueListenable: FloatingTextController.textNotifier,
